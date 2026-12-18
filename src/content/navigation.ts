@@ -67,6 +67,16 @@ export const loginLink: NavLink = {
   href: process.env.NEXT_PUBLIC_LOGIN_URL || "http://app.repskill.ai/",
 };
 
+/**
+ * Terms of Service dan Privacy Policy: teksnya ada di aplikasi (satu sumber), situs ini hanya menautkannya. Asal aplikasi
+ * diambil dari alamat login di atas. Tampil di footer hanya bila `showLegalLinks` menyala (`src/config/visibility.ts`).
+ */
+const appOrigin = new URL(loginLink.href).origin;
+export const legalLinks: NavLink[] = [
+  { label: "Terms of Service", href: `${appOrigin}/terms` },
+  { label: "Privacy Policy", href: `${appOrigin}/privacy` },
+];
+
 export const mainNav: NavItem[] = [
   { label: "Features", href: "/features/", children: features, layout: "row" },
   // Tanpa dropdown: daftar klien tampil sebagai kartu di halaman /success-stories/. Disembunyikan lewat `showSuccessStories`.
