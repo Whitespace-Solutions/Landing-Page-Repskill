@@ -153,6 +153,10 @@ memakai `tone="light"`.
 Contoh pola dari situs lama ada di `docs/legacy/pages/*.html`. Pakai sebagai referensi tata letak, lalu tulis ulang
 memakai token dan komponen di repo ini.
 
+## Link Terms & Privacy di footer
+
+Teks Terms of Service dan Privacy Policy dimiliki aplikasi (satu sumber: `frontend/src/content/legal.ts` repo aplikasi); footer hanya menautkan `app.repskill.ai/terms` dan `/privacy` (`legalLinks` di `src/content/navigation.ts`). Saklar `showLegalLinks` (`src/config/visibility.ts`) menyembunyikannya sampai kedua dokumen terbit di aplikasi.
+
 ## Menyembunyikan Success Stories & Our Clients
 
 Saklar ada di `src/config/visibility.ts` (`showSuccessStories`, `showClients`). Saat `false`: menu header/footer, section Success Stories dan Our Clients di Home, tombol "Read Success Stories" di CTA, serta sitemap hilang. Halaman `/success-stories/` disembunyikan dengan folder `src/app/(site)/_success-stories` (awalan `_` = bukan rute). Untuk menampilkan lagi: ubah saklar jadi `true` dan ganti nama folder itu jadi `success-stories`.

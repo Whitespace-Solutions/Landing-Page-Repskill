@@ -4,7 +4,8 @@ import logoReverse from "@/assets/brand/repskill-logo-reverse.png";
 import { Container } from "@/components/ui/container";
 import { Wireframe } from "@/components/ui/wireframe";
 import { siteConfig } from "@/config/site";
-import { footerNav } from "@/content/navigation";
+import { showLegalLinks } from "@/config/visibility";
+import { footerNav, legalLinks } from "@/content/navigation";
 
 export function SiteFooter() {
   return (
@@ -47,9 +48,20 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        {/* Tambahkan link Privacy Policy / Terms di sini setelah halamannya dibuat. */}
-        <div className="mt-14 border-t border-white/10 pt-6 text-sm text-line/60">
-          © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/10 pt-6 text-sm text-line/60">
+          <span>
+            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+          </span>
+          {/* Teks hukum dimiliki aplikasi; link tampil hanya saat saklar `showLegalLinks` menyala. */}
+          {showLegalLinks && (
+            <nav className="flex gap-6" aria-label="Legal">
+              {legalLinks.map((link) => (
+                <a key={link.href} href={link.href} className="transition-colors hover:text-white">
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          )}
         </div>
       </Container>
     </footer>
