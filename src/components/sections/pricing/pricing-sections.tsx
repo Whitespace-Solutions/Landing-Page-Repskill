@@ -1,12 +1,8 @@
 import { Reveal } from "@/components/motion/reveal";
-import { ButtonLink } from "@/components/ui/button";
-import { RichText } from "@/components/ui/rich-text";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
-import { pricingPage, type PricingPlan } from "@/content/pricing";
+import { pricingPage } from "@/content/pricing";
 import { cn } from "@/lib/cn";
-import { PlanCheck, PlanTag } from "./plan-parts";
-import { TokenAddOnCard } from "./token-addon";
 
 /** Centang di dalam lingkaran untuk tabel perbandingan */
 function Check({ className }: { className?: string }) {
@@ -25,74 +21,6 @@ function Check({ className }: { className?: string }) {
     >
       <path d="M5 12l5 5L20 7" />
     </svg>
-  );
-}
-
-/**
- * Satu panel putih langsung di bawah hero (tanpa judul terlihat), dibagi 3 kolom dengan garis tipis: Monthly · Annual
- * (langganan) · Add-on token. Mulai `lg` berjejer; di bawahnya bertumpuk. Warna minimal: hanya tombol paket `badge`
- * (Annual) yang oranye.
- */
-export function PricingPlans() {
-  const { plans } = pricingPage;
-  return (
-    // Plans dan Feature Comparison sama-sama `surface`: padding bawah Plans saja yang jadi jarak (Comparison tanpa padding atas)
-    <Section id="plans" tone="surface" containerClassName="pb-12 lg:pb-20">
-      {/* Judul hanya untuk pembaca layar; secara visual panel langsung tampil di bawah hero */}
-      <h2 className="sr-only">{plans.title}</h2>
-      <Reveal className="grid divide-y divide-line overflow-hidden rounded-panel border border-line bg-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-        {plans.items.map((plan) => (
-          <PlanColumn key={plan.name} plan={plan} />
-        ))}
-        <TokenAddOnCard addOn={plans.addOn} />
-      </Reveal>
-    </Section>
-  );
-}
-
-function PlanColumn({ plan }: { plan: PricingPlan }) {
-  const featured = Boolean(plan.badge);
-  return (
-    <article className="flex min-w-0 flex-col p-6 sm:p-8 lg:p-7 xl:p-8">
-      {/* Satu label per kolom supaya nama + label tetap satu baris: badge (Recommended) menggantikan eyebrow */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-h3 text-brand-grey">{plan.name}</h3>
-        {plan.badge ? <PlanTag strong>{plan.badge}</PlanTag> : <PlanTag>{plan.eyebrow}</PlanTag>}
-      </div>
-
-      <p className="mt-5 flex flex-wrap items-baseline gap-x-1 text-brand-grey">
-        <span className="text-base font-bold">{plan.currency}</span>
-        <span className="text-h2">{plan.price}</span>
-        <span className="text-sm text-brand-charcoal">{plan.period}</span>
-      </p>
-      <p className="mt-1 text-sm text-brand-charcoal">
-        {/* Spasi sungguhan (bukan margin) supaya baris bisa patah di antara bagian-bagiannya */}
-        {plan.billing.was && <s className="whitespace-nowrap">{plan.billing.was}</s>}{" "}
-        {plan.billing.total && (
-          <strong className="whitespace-nowrap text-brand-grey">{plan.billing.total}</strong>
-        )}{" "}
-        {plan.billing.text}
-        {plan.savings && <span className="block font-semibold text-brand-grey">{plan.savings}</span>}
-      </p>
-
-      <ul className="mt-6 flex flex-col gap-3 border-t border-line pt-6">
-        {plan.features.map((feature) => (
-          <li key={feature} className="flex items-start gap-2.5 text-sm text-brand-charcoal">
-            <PlanCheck />
-            <span>
-              <RichText text={feature} />
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-auto flex flex-col items-center gap-2.5 pt-8">
-        <ButtonLink href={plan.cta.href} variant={featured ? "primary" : "outline"} className="w-full">
-          {plan.cta.label}
-        </ButtonLink>
-        <span className="text-caption text-brand-charcoal">{plan.note}</span>
-      </div>
-    </article>
   );
 }
 
