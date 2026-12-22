@@ -59,7 +59,7 @@ export const bookDemoPage = {
    * Kosong = build gagal.
    */
   booking: {
-    calLink: "",
+    calLink: "repskill-demo/30min",
     skip: "Skip for now, contact me by email",
   },
 };
