@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Cal from "@calcom/embed-react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE_OUT } from "@/components/motion/reveal";
@@ -84,13 +84,26 @@ export function DemoForm() {
   const panel = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
 
-  // Setelah pindah langkah, fokus ke judul langkah (pembaca layar & keyboard) dan pastikan panel terlihat di HP
-  useEffect(() => {
-    if (!moved.current) return;
-    panel.current?.querySelector<HTMLElement>("[data-step-title]")?.focus({ preventScroll: true });
+  const showPanel = useCallback(() => {
     const top = panel.current?.getBoundingClientRect().top ?? 0;
-    if (top < 0) panel.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [step, done]);
+    // 72px = tinggi header yang menempel di atas
+    if (top < 72) panel.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
+
+  // Dipanggil saat judul langkah baru terpasang (sesudah animasi keluar langkah lama): fokus ke judul (pembaca layar &
+  // keyboard) dan pastikan panel terlihat di HP
+  const onStepTitle = useCallback(
+    (title: HTMLHeadingElement | null) => {
+      if (!title || !moved.current) return;
+      title.focus({ preventScroll: true });
+      showPanel();
+    },
+    [showPanel],
+  );
+
+  useEffect(() => {
+    if (done) showPanel();
+  }, [done, showPanel]);
 
   const set = <K extends Field>(field: K, value: Values[K]) => {
     setValues((v) => ({ ...v, [field]: value }));
@@ -151,18 +164,21 @@ export function DemoForm() {
               transition={{ duration: 0.3, ease: EASE_OUT }}
             >
               {step === 2 ? (
-                <div className="flex flex-col gap-6">
-                  <StepTitle>{form.steps[2]}</StepTitle>
-                  <Cal
-                    calLink={booking.calLink}
-                    config={{
-                      name: leadPayload(values).name,
-                      email: leadPayload(values).email,
-                      layout: "month_view",
-                      theme: "light",
-                    }}
-                    className="min-h-[560px] w-full overflow-auto"
-                  />
+                <div data-booking className="flex flex-col gap-6">
+                  <StepTitle ref={onStepTitle}>{form.steps[2]}</StepTitle>
+                  {/* Tinggi dipesan sejak awal: Cal.com kosong sampai skripnya dimuat, dan posisi panel dihitung sebelum itu */}
+                  <div className="min-h-[560px]">
+                    <Cal
+                      calLink={booking.calLink}
+                      config={{
+                        name: leadPayload(values).name,
+                        email: leadPayload(values).email,
+                        layout: "month_view",
+                        theme: "light",
+                      }}
+                      className="w-full"
+                    />
+                  </div>
                   <button
                     type="button"
                     onClick={onSkip}
@@ -175,7 +191,7 @@ export function DemoForm() {
                 <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5 lg:gap-4">
                   {step === 0 ? (
                     <>
-                      <StepTitle>{form.contact.title}</StepTitle>
+                      <StepTitle ref={onStepTitle}>{form.contact.title}</StepTitle>
                       <TextField
                         label="Work Email"
                         name="email"
@@ -221,7 +237,7 @@ export function DemoForm() {
                     </>
                   ) : (
                     <>
-                      <StepTitle>{form.team.title}</StepTitle>
+                      <StepTitle ref={onStepTitle}>{form.team.title}</StepTitle>
                       <SelectField
                         label={form.team.businessModel.label}
                         name="businessModel"
@@ -287,9 +303,9 @@ export function DemoForm() {
   );
 }
 
-function StepTitle({ children }: { children: React.ReactNode }) {
+function StepTitle({ children, ref }: { children: React.ReactNode; ref: React.Ref<HTMLHeadingElement> }) {
   return (
-    <h2 data-step-title tabIndex={-1} className="text-h3 outline-none">
+    <h2 ref={ref} tabIndex={-1} className="text-h3 outline-none">
       {children}
     </h2>
   );
