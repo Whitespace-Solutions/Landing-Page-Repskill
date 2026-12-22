@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { JsonLd } from "@/components/seo/json-ld";
 import { companyName, contactEmail, siteConfig } from "@/config/site";
 import "./globals.css";
 
 // Typeface resmi brand (brand guideline hal. 23)
-const jakarta = Plus_Jakarta_Sans({
+const jakarta = localFont({
+  // Plus Jakarta Sans (lisensi OFL), disimpan di repo supaya build tidak bergantung pada server Google
+  src: "../assets/fonts/plus-jakarta-sans-latin.woff2",
   variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "200 800",
   display: "swap",
 });
 

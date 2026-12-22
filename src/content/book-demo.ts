@@ -38,7 +38,14 @@ export const bookDemoPage = {
       },
       source: {
         label: "How did you hear about us?",
-        options: ["Google search", "LinkedIn", "Instagram", "Friend or colleague", "Event or webinar", "Other"],
+        options: [
+          "Google search",
+          "LinkedIn",
+          "Instagram",
+          "Friend or colleague",
+          "Event or webinar",
+          "Other",
+        ],
       },
       back: "Back",
       submit: "Get a Demo",

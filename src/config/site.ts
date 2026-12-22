@@ -3,7 +3,7 @@ export const siteConfig = {
   name: "Repskill",
   tagline: "Make Sales Expertise Scalable",
   description:
-    "AI sales training for Indonesian teams. Reps practice real sales calls with an AI buyer in Bahasa Indonesia or English and get scored on your own playbook.",
+    "AI sales training for Indonesian teams. Reps practice real sales calls with an AI buyer in Bahasa Indonesia or English and see what to fix after every call.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://repskill.ai",
   locale: "en_US",
 } as const;

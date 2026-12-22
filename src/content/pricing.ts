@@ -166,7 +166,7 @@ export const pricingPage: {
       {
         question: "Do credits expire?",
         answer:
-          "Credits included in a plan are for that plan's period. Top-up credits do not expire monthly; they stay as long as your subscription is active.",
+          "Plan credits are for one month, and unused ones expire at the end of it. On Annual, one-twelfth is released each month. Top-up credits do not expire monthly; they stay while your subscription is active and end with it.",
       },
       {
         question: "How do we start?",

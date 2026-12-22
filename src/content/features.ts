@@ -60,13 +60,13 @@ export const practicePage: FeaturePage = {
   metadata: {
     title: "Practice — AI Sales Roleplay & Reflection",
     description:
-      "Rehearse the meeting before it happens with an AI buyer that knows your products, review the real one after it happens, and score every call against your own playbook.",
+      "Rehearse the meeting before it happens with an AI buyer that knows your products, review the real one after it happens, and score every call on clear criteria, including your own.",
   },
   hero: {
     eyebrow: "Features · Practice & Reflect",
     title: "Practice Before It Matters",
     highlight: "Before It Matters",
-    lead: "Rehearse the meeting before it happens, with an AI buyer that knows your products. Review the real one after it happens. Every score traces back to your own playbook.",
+    lead: "Rehearse the meeting before it happens, with an AI buyer that knows your products. Review the real one after it happens. Every call is scored on clear sales criteria, plus the ones you add from your playbook.",
     visual: {
       type: "persona-scene",
       image: practicePortrait,
@@ -124,7 +124,7 @@ export const practicePage: FeaturePage = {
       id: "you-vs-ai",
       eyebrow: "You vs AI",
       title: "Practice the call live with an AI buyer before it counts",
-      body: "You play the rep. The AI plays a believable buyer who pushes back, then scores the call on your playbook.",
+      body: "You play the rep. The AI plays a believable buyer who pushes back, then scores the call on your criteria.",
       points: [
         "Practice out loud in Bahasa Indonesia or English",
         "Buyers know your playbooks, not the grading rules",
@@ -269,8 +269,8 @@ export const capturePage: FeaturePage = {
       title: "Drop it in and let AI draft it for you to check",
       body: "Upload what you already have. AI turns it into review-ready articles and suggests the details.",
       points: [
-        "Documents, audio, and video, one by one or in bulk",
-        "Audio and video get a transcript and AI summary",
+        "Documents and videos, one by one or in bulk",
+        "Videos get a transcript and an AI summary",
         "Review every AI suggestion before you submit",
       ],
       visual: {
@@ -326,13 +326,13 @@ export const learnPage: FeaturePage = {
   metadata: {
     title: "Learn Knowledge — Knowledge Universe & Learning Path",
     description:
-      "Your playbook in one place, an AI chat grounded in your company's knowledge, and learning paths that end in a test or a graded roleplay.",
+      "Your playbook in one place, an AI chat grounded in your company's knowledge, and learning paths with tests and graded roleplays.",
   },
   hero: {
     eyebrow: "Features · Learn Knowledge",
     title: "Turn Knowledge Into Learning People Can Build On",
     highlight: "Learning",
-    lead: "A knowledge base and an e-learning platform in one place: your playbook, an AI chat grounded in your company's knowledge, and learning paths that end in real practice.",
+    lead: "A knowledge base and an e-learning platform in one place: your playbook, an AI chat grounded in your company's knowledge, and learning paths with tests and real practice.",
     visual: {
       type: "persona-scene",
       image: capturePortrait,
@@ -363,7 +363,7 @@ export const learnPage: FeaturePage = {
         "Search in plain language",
         "Articles, videos, and audio in folders you control",
         "Powers learning paths, roleplays, and scorecards",
-        "Only approved content is ever visible",
+        "Your team sees only approved content",
       ],
       visual: {
         type: "tour",
@@ -382,7 +382,7 @@ export const learnPage: FeaturePage = {
       title: "An AI chat that knows your company",
       body: "Reps ask in plain language and get answers from your approved knowledge by default.",
       points: [
-        "Every answer shows its sources and how well they match",
+        "Answers from your knowledge show their sources and how well they match",
         "General knowledge is clearly labeled",
         "Specialists like Negotiation Coach and ROI Advisor",
         "Speak or type in Bahasa Indonesia or English",
@@ -407,7 +407,7 @@ export const learnPage: FeaturePage = {
       id: "learning-path",
       eyebrow: "Learning Path",
       title: "What every new hire must master",
-      body: "Assign a path built from your knowledge. Each module ends in a test or roleplay.",
+      body: "Assign a path built from your knowledge. Add a test or a graded roleplay to any module.",
       points: [
         "Content, tests, and graded roleplays in one path",
         "Due dates with automatic reminders",

@@ -62,12 +62,24 @@ export const enterprisePage: {
         ],
       },
       { label: "You get", values: ["The Repskill platform", "The platform, plus what we build for you"] },
-      { label: "Setup", values: ["You set it up with our guide", "We plan and run the rollout with you"] },
+      {
+        label: "Setup",
+        values: [
+          "We open your workspace; you add content with our guide",
+          "We plan and run the rollout with you",
+        ],
+      },
       {
         label: "Pricing",
         values: ["Published monthly or annual price", "Implementation fee, then license and maintenance"],
       },
-      { label: "Support", values: ["Chat and email", "A maintenance agreement written for your scope"] },
+      {
+        label: "Support",
+        values: [
+          "Chat and email, with priority support on Annual",
+          "A maintenance agreement written for your scope",
+        ],
+      },
     ],
   },
   build: {
@@ -117,7 +129,7 @@ export const enterprisePage: {
       },
       {
         title: "Approval before the AI uses it",
-        body: "Unapproved content stays out of answers, role plays, and scores.",
+        body: "Articles and files stay out of answers, role plays, and scores until they are approved.",
       },
       {
         title: "Roles and folder access",
@@ -125,7 +137,7 @@ export const enterprisePage: {
       },
       {
         title: "Secure sign-in",
-        body: "Google or Microsoft sign-in, and two-factor authentication.",
+        body: "Sign in with Google or Microsoft, or with a password and optional two-factor.",
       },
       {
         title: "A record of decisions",
@@ -159,7 +171,7 @@ export const enterprisePage: {
       {
         question: "Is our knowledge visible to other companies?",
         answer:
-          "No. Each company has a separate store, and only people in your workspace can open your content.",
+          "No. Each company has a separate knowledge store, and other companies cannot open your content. Authorized Repskill staff can access a workspace for support.",
       },
     ],
   },

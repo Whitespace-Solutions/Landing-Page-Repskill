@@ -123,7 +123,7 @@ export const differentiators = {
       items: [
         {
           title: "Bahasa-native voices",
-          body: "Buyers speak natural Indonesian and address your rep as Pak or Bu, just like a real customer would.",
+          body: "Buyers speak natural Indonesian and can address your rep as Pak or Bu.",
         },
         {
           title: "Bilingual end to end",
@@ -135,7 +135,7 @@ export const differentiators = {
         },
         {
           title: "Your company's voice",
-          body: "Every AI feature draws on your approved knowledge and follows the rules you set for it.",
+          body: "AI features use your approved knowledge and follow the rules you set.",
         },
       ],
     },
@@ -148,11 +148,11 @@ export const differentiators = {
         },
         {
           title: "Approval gates the AI",
-          body: "Unapproved content never appears in any answer, roleplay, or score, so reps learn only what you trust.",
+          body: "Articles and files stay out of answers, role plays, and scores until they are approved.",
         },
         {
           title: "Roles and secure sign-in",
-          body: "Set what the AI must never say, assign five roles, and sign in with Google or Microsoft plus two-factor.",
+          body: "Set what the AI must never say, assign five roles, and sign in with Google, Microsoft, or a password with optional two-factor.",
         },
         {
           title: "Practice is private by default",
@@ -187,7 +187,7 @@ export const homeFaq: FaqData = {
     {
       question: "Do we need training material before we start?",
       answer:
-        "No. The AI can interview your top performers by voice and draft articles from what they say. You can also upload documents, audio, and video you already have.",
+        "No. The AI can interview your top performers by voice and draft articles from what they say. You can also upload documents and videos you already have.",
     },
     {
       question: "Can managers listen to practice calls?",

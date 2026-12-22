@@ -60,8 +60,8 @@ export function Hero() {
             </span>
           </motion.h1>
           <motion.p variants={rise} className="max-w-[620px] text-lead text-pretty text-brand-charcoal">
-            Your reps practice real sales calls with an AI buyer, in Bahasa Indonesia or English, and get
-            scored on what your best people already know.
+            Your reps practice real sales calls with an AI buyer, in Bahasa Indonesia or English, and see what
+            to fix after every call.
           </motion.p>
           <motion.div
             variants={rise}
