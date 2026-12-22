@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Cal from "@calcom/embed-react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE_OUT } from "@/components/motion/reveal";
 import { ArrowRight } from "@/components/ui/button";
@@ -11,8 +12,8 @@ import { submitForm } from "@/lib/submit-form";
 
 const SOURCE = "repskill.ai/book-demo";
 
-// Iframe dengan src kosong memuat halaman ini sendiri: lebih baik build gagal daripada langkah 3 rusak di situs publik.
-if (!bookDemoPage.booking.url) throw new Error("bookDemoPage.booking.url is empty: paste the Google Calendar booking page link");
+// Tanpa link Cal.com langkah 3 kosong: lebih baik build gagal daripada situs publik menampilkan langkah yang rusak.
+if (!bookDemoPage.booking.calLink) throw new Error("bookDemoPage.booking.calLink is empty: paste the Cal.com link, e.g. repskill/intro-call");
 
 type Values = {
   email: string;
@@ -69,7 +70,8 @@ function leadPayload(v: Values) {
 }
 
 /**
- * Book Demo tiga langkah: (1) email & nama → (2) pertanyaan tim → kirim lead → (3) halaman booking Google Calendar.
+ * Book Demo tiga langkah: (1) email & nama → (2) pertanyaan tim → kirim lead → (3) halaman booking Cal.com, nama dan
+ * email sudah terisi dari langkah 1.
  * Lead sudah terkirim di akhir langkah 2, jadi tidak hilang walau pengunjung tidak memilih jadwal.
  */
 export function DemoForm() {
@@ -118,7 +120,7 @@ export function DemoForm() {
     const lead = leadPayload(values);
     const ok = await submitForm(
       SOURCE,
-      { stage: "Demo request (the time is booked on the Google booking page)", ...lead },
+      { stage: "Demo request (the time is booked on Cal.com)", ...lead },
       { subject: `New demo request: ${lead.name}, ${lead.company}`, replyTo: lead.email },
     );
     if (ok) go(2);
@@ -151,10 +153,15 @@ export function DemoForm() {
               {step === 2 ? (
                 <div className="flex flex-col gap-6">
                   <StepTitle>{form.steps[2]}</StepTitle>
-                  <iframe
-                    src={booking.url}
-                    title={booking.frameTitle}
-                    className="h-[680px] w-full rounded-card border border-line bg-white"
+                  <Cal
+                    calLink={booking.calLink}
+                    config={{
+                      name: leadPayload(values).name,
+                      email: leadPayload(values).email,
+                      layout: "month_view",
+                      theme: "light",
+                    }}
+                    className="min-h-[560px] w-full overflow-auto"
                   />
                   <button
                     type="button"

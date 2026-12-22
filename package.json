@@ -12,6 +12,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@calcom/embed-react": "1.5.3",
     "clsx": "^2.1.1",
     "motion": "^14.0.0",
     "next": "16.3.8",

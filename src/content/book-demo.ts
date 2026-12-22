@@ -53,13 +53,13 @@ export const bookDemoPage = {
     },
   },
   /**
-   * Langkah 3: halaman booking Google Calendar milik akun yang memandu demo. Jam yang tampil = jam kosong di kalender
-   * itu; acara 30 menit, link Google Meet dan email konfirmasi dibuat oleh Google. Kosong = build gagal.
-   * Link: Google Calendar → halaman booking → Share → Website embed → salin isi `src` (berakhiran `?gv=true`).
+   * Langkah 3: halaman booking Cal.com (terhubung ke Google Calendar yang memandu demo). Jam yang tampil = jam kosong di
+   * kalender itu; acara 30 menit, link Google Meet, email konfirmasi dan link ganti jadwal/batal dibuat oleh Cal.com.
+   * `calLink` = bagian link setelah `cal.com/`, mis. `https://cal.com/repskill/intro-call` → `repskill/intro-call`.
+   * Kosong = build gagal.
    */
   booking: {
-    url: "",
-    frameTitle: "Pick a time with the Repskill team",
+    calLink: "",
     skip: "Skip for now, contact me by email",
   },
 };
