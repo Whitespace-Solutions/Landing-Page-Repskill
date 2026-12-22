@@ -132,7 +132,7 @@ export const practicePage: FeaturePage = {
       body: "Upload a real meeting. AI breaks it down, and weak spots become your next practice scenario.",
       points: [
         "Sales presentations: strengths, gaps, and key moments",
-        "Coaching 1-on-1s: private feedback for the coach",
+        "Coaching 1-on-1s: feedback the person you coached never sees",
         "Team meetings: decisions and action items, no scores",
         "Ask the AI anything about the session",
       ],
@@ -154,7 +154,7 @@ export const practicePage: FeaturePage = {
       points: [
         "Assign learning paths with due dates and reminders",
         "See who is improving and who has stalled",
-        "Supervisors see ratings and transcripts; recordings stay private unless your company allows listening",
+        "Supervisors see ratings, transcripts, and uploaded calls; practice recordings stay private unless your company allows listening",
       ],
       visual: {
         type: "video",
@@ -254,8 +254,8 @@ export const capturePage: FeaturePage = {
     {
       id: "content-manager",
       eyebrow: "Content Manager",
-      title: "Nothing goes live without review",
-      body: "Every change waits for approval, hidden from your team and the AI until then.",
+      title: "A content manager approves what goes live",
+      body: "Submissions stay hidden from your team and the AI until they are approved.",
       points: [
         "Approve, or send back with a written reason",
         "Unanswered chat questions become content requests",
@@ -287,13 +287,13 @@ export const learnPage: FeaturePage = {
   metadata: {
     title: "Learn Knowledge — Knowledge Universe & Learning Path",
     description:
-      "Your playbook in one place, an AI chat that only knows your company, and learning paths that end in a test or a graded roleplay.",
+      "Your playbook in one place, an AI chat grounded in your company's knowledge, and learning paths that end in a test or a graded roleplay.",
   },
   hero: {
     eyebrow: "Features · Learn Knowledge",
     title: "Turn Knowledge Into Learning People Can Build On",
     highlight: "Learning",
-    lead: "A knowledge base and an e-learning platform in one place: your playbook, an AI chat that only knows your company, and learning paths that end in real practice.",
+    lead: "A knowledge base and an e-learning platform in one place: your playbook, an AI chat grounded in your company's knowledge, and learning paths that end in real practice.",
     visual: {
       type: "persona-scene",
       image: capturePortrait,
@@ -339,8 +339,8 @@ export const learnPage: FeaturePage = {
     {
       id: "chat",
       eyebrow: "AI Chat",
-      title: "Like AI Chat, but it only knows your company",
-      body: "Reps ask in plain language and get answers from your approved knowledge only.",
+      title: "An AI chat that knows your company",
+      body: "Reps ask in plain language and get answers from your approved knowledge by default.",
       points: [
         "Every answer shows its sources and confidence",
         "General knowledge is clearly labeled",

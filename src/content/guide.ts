@@ -48,13 +48,13 @@ export const guides: Guide[] = [
                 items: [
                   "Accept your invite and set an admin password, or sign in with **Google** or **Microsoft**.",
                   "Name the workspace and set your default language to **Bahasa Indonesia** or English.",
-                  "Complete the **Business profile**, which tells the AI who your company is and what you sell. This grounds every answer and role-play.",
+                  "Complete the **Business profile**: your industry and the rules your AI must follow.",
                 ],
               },
               {
                 type: "callout",
                 label: "Tip",
-                text: "Fill the Business profile once, properly. It is the single biggest lever on answer quality across the whole product.",
+                text: "Put your products, prices, and policies in the Knowledge Universe. Every answer and role-play draws on the knowledge you approve there.",
               },
             ],
           },
@@ -83,7 +83,7 @@ export const guides: Guide[] = [
                 visual: {
                   type: "checklist",
                   title: "Members",
-                  meta: "4 people · invite-only",
+                  meta: "4 people",
                   items: [
                     { label: "Rina Pratama", meta: "Supervisor · Joined", status: "done" },
                     { label: "Dimas Saputra", meta: "Employee · Joined", status: "done" },
@@ -94,7 +94,7 @@ export const guides: Guide[] = [
               },
               {
                 type: "p",
-                text: "Each member's record shows how they joined, so you always know who was added and how.",
+                text: "Each member's record shows when they joined and which invitation they used, if any.",
               },
             ],
           },
@@ -109,7 +109,7 @@ export const guides: Guide[] = [
             blocks: [
               {
                 type: "p",
-                text: "Access is role-based by design. Everyone practices and learns; a supervisor also follows their own team; a content manager owns the knowledge base. A topic is open to everyone until you limit it to chosen groups or people. After that, chat never uses it to answer anyone else, except admins, who always see everything.",
+                text: "Access is role-based by design. Everyone practices and learns; a supervisor also follows their own team; a content manager owns the knowledge base. By default a topic is open to everyone, and you can limit it to chosen groups or people. Chat then never uses it to answer anyone else, except admins, who can read every topic.",
               },
               {
                 type: "steps",
@@ -117,23 +117,23 @@ export const guides: Guide[] = [
                   "**Employee** — runs role-plays, asks chat, follows learning paths, and uploads their own calls.",
                   "**Contributor** — everything an employee can do, plus adds content for approval.",
                   "**Content manager** — adds, reviews, and approves knowledge, and builds learning paths.",
-                  "**Supervisor** — everything an employee can do, plus sees the ratings, transcripts, and uploaded calls of the people on their team.",
-                  "**Admin** — manages members, roles, billing, and the workspace, and can open the team's ratings, transcripts, and uploaded calls.",
+                  "**Supervisor** — everything an employee can do, plus sees the ratings, transcripts, uploaded calls, and Ask AI chats of the people on their team.",
+                  "**Admin** — manages members, roles, billing, and the workspace, and can open the team's ratings, transcripts, uploaded calls, and Ask AI chats.",
                 ],
               },
             ],
           },
           {
             slug: "invite-history",
-            title: "Invite-only join and history",
+            title: "Joining and invitations",
             blocks: [
               {
                 type: "p",
-                text: "Your workspace is closed to the public. People join with an invitation, or with your company code and their work email.",
+                text: "Your workspace is closed to the public. People join with an invitation, or with your company code and a work email, once you list your email domains.",
               },
               {
                 type: "p",
-                text: "**Invitations** lists every invitation and shows whether it is active, used, expired, or revoked. Open a member's record to see how they joined, edit their role, or remove their access.",
+                text: "**Invitations** lists every invitation and shows whether it is active, used, expired, or revoked. Open a member's record to see when they joined, edit their role, or remove their access.",
               },
             ],
           },
@@ -199,7 +199,7 @@ export const guides: Guide[] = [
             blocks: [
               {
                 type: "p",
-                text: "Nothing reaches your team until a content manager approves it. This keeps the Knowledge Universe trustworthy.",
+                text: "Articles and files stay hidden from your team until a content manager approves them. This keeps the Knowledge Universe trustworthy.",
               },
               {
                 type: "steps",
@@ -261,7 +261,7 @@ export const guides: Guide[] = [
                   "**AI Chat** — ask anything and get a grounded, cited answer.",
                   "**Scenario Studio** — practice a buyer role-play.",
                   "**Reflection Studio** — upload a real call for coaching.",
-                  "**Learning Path** — follow the path your supervisor assigned.",
+                  "**Learning Path** — follow the paths assigned to you.",
                 ],
               },
             ],
@@ -348,7 +348,7 @@ export const guides: Guide[] = [
               {
                 type: "callout",
                 label: "Who can see it",
-                text: "Your supervisor and company admins can open your uploaded calls and their results, and every opening is recorded. Your private notes stay yours. Deleting an analysis deletes its recording too.",
+                text: "Your supervisor and company admins can open your uploaded calls, their results, and your Ask AI chats, and openings are recorded. Your private notes stay yours. Deleting an analysis also deletes its recording, unless another analysis still uses it.",
               },
             ],
           },
