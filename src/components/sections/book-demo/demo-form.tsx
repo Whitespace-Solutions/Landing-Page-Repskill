@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Cal from "@calcom/embed-react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE_OUT } from "@/components/motion/reveal";
 import { ArrowRight } from "@/components/ui/button";
 import { FormError, FormSuccess, SelectField, TextField } from "@/components/ui/form-field";
-import { bookDemoPage, demoSchedule } from "@/content/book-demo";
-import { type CalendarEvent, downloadIcs, googleCalendarUrl } from "@/lib/calendar";
+import { bookDemoPage } from "@/content/book-demo";
 import { cn } from "@/lib/cn";
 import { submitForm } from "@/lib/submit-form";
-import { DemoScheduler, formatSlot } from "./demo-scheduler";
 
 const SOURCE = "repskill.ai/book-demo";
+
+// Tanpa link Cal.com langkah 3 kosong: lebih baik build gagal daripada situs publik menampilkan langkah yang rusak.
+if (!bookDemoPage.booking.calLink) throw new Error("bookDemoPage.booking.calLink is empty: paste the Cal.com link, e.g. repskill/intro-call");
 
 type Values = {
   email: string;
@@ -68,17 +70,17 @@ function leadPayload(v: Values) {
 }
 
 /**
- * Book Demo tiga langkah: (1) email & nama → (2) pertanyaan tim → kirim lead → (3) pilih jadwal → kirim booking.
+ * Book Demo tiga langkah: (1) email & nama → (2) pertanyaan tim → kirim lead → (3) halaman booking Cal.com, nama dan
+ * email sudah terisi dari langkah 1.
  * Lead sudah terkirim di akhir langkah 2, jadi tidak hilang walau pengunjung tidak memilih jadwal.
  */
 export function DemoForm() {
-  const { form, meeting } = bookDemoPage;
+  const { form, booking } = bookDemoPage;
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "error">("idle");
-  const [done, setDone] = useState<{ title: string; body: string; event?: CalendarEvent } | null>(null);
-  const [added, setAdded] = useState(false);
+  const [done, setDone] = useState<{ title: string; body: string } | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
 
@@ -118,59 +120,11 @@ export function DemoForm() {
     const lead = leadPayload(values);
     const ok = await submitForm(
       SOURCE,
-      { stage: "Demo request (time not picked yet)", ...lead },
+      { stage: "Demo request (the time is booked on Cal.com)", ...lead },
       { subject: `New demo request: ${lead.name}, ${lead.company}`, replyTo: lead.email },
     );
     if (ok) go(2);
     else setState("error");
-  }
-
-  async function onBook(slot: Date, timeZone: string) {
-    const lead = leadPayload(values);
-    const visitorTime = formatSlot(slot, timeZone);
-    const hostTime = formatSlot(slot, demoSchedule.hostTimeZone);
-    // Untuk tim: klik link di email → Save di Google Calendar → undangan otomatis terkirim ke pengunjung
-    const teamEvent: CalendarEvent = {
-      title: `Repskill Demo · ${lead.company}`,
-      start: slot,
-      durationMinutes: demoSchedule.durationMinutes,
-      details: [
-        `Demo with ${lead.name} (${lead.email}), ${lead.company}.`,
-        `Business model: ${lead.businessModel}`,
-        `Industry: ${lead.industry}`,
-        `Sales reps: ${lead.customerFacingReps}`,
-        lead.heardFrom && `Heard from: ${lead.heardFrom}`,
-      ]
-        .filter(Boolean)
-        .join("\n"),
-      guests: [lead.email],
-    };
-    const ok = await submitForm(
-      SOURCE,
-      {
-        stage: "Demo booked",
-        meetingTime: hostTime,
-        visitorTime,
-        meetingStartUtc: slot.toISOString(),
-        addToGoogleCalendar: googleCalendarUrl(teamEvent),
-        ...lead,
-      },
-      { subject: `Demo booked: ${lead.name}, ${lead.company} · ${hostTime}`, replyTo: lead.email },
-    );
-    if (ok) {
-      moved.current = true;
-      setDone({
-        title: form.booked.title,
-        body: form.booked.body(visitorTime, lead.email),
-        event: {
-          title: meeting.title,
-          start: slot,
-          durationMinutes: demoSchedule.durationMinutes,
-          details: meeting.calendarDetails,
-        },
-      });
-    }
-    return ok;
   }
 
   function onSkip() {
@@ -184,52 +138,7 @@ export function DemoForm() {
       className="scroll-mt-28 rounded-panel border border-line bg-white p-6 shadow-float sm:p-10 lg:p-8"
     >
       {done ? (
-        <FormSuccess title={done.title} body={done.body} className="min-h-[420px]">
-          {done.event && (
-            <div className="mt-2 flex flex-col items-center gap-4">
-              {/* Setelah diklik: state "selesai" (amber + centang); tetap bisa diklik lagi */}
-              <a
-                href={googleCalendarUrl(done.event)}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setAdded(true)}
-                className={cn(
-                  "inline-flex items-center justify-center gap-2 rounded-button px-5 py-3 text-base font-semibold transition-colors",
-                  added
-                    ? "bg-brand-amber text-brand-grey"
-                    : "bg-brand-orange text-white hover:bg-brand-orange-hover",
-                )}
-              >
-                {added && (
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden
-                  >
-                    <path d="M5 12l5 5L20 7" />
-                  </svg>
-                )}
-                {added ? meeting.addedToGoogle : meeting.addToGoogle}
-              </a>
-              <p className="text-sm text-brand-charcoal">
-                {meeting.icsHint}{" "}
-                <button
-                  type="button"
-                  onClick={() => downloadIcs(done.event!)}
-                  className="font-semibold text-brand-grey underline underline-offset-4 hover:text-brand-orange"
-                >
-                  {meeting.downloadIcs}
-                </button>
-              </p>
-            </div>
-          )}
-        </FormSuccess>
+        <FormSuccess title={done.title} body={done.body} className="min-h-[420px]" />
       ) : (
         <div className="flex flex-col gap-8 lg:gap-6">
           <StepIndicator steps={form.steps} current={step} />
@@ -244,7 +153,23 @@ export function DemoForm() {
               {step === 2 ? (
                 <div className="flex flex-col gap-6">
                   <StepTitle>{form.steps[2]}</StepTitle>
-                  <DemoScheduler onConfirm={onBook} onSkip={onSkip} />
+                  <Cal
+                    calLink={booking.calLink}
+                    config={{
+                      name: leadPayload(values).name,
+                      email: leadPayload(values).email,
+                      layout: "month_view",
+                      theme: "light",
+                    }}
+                    className="min-h-[560px] w-full overflow-auto"
+                  />
+                  <button
+                    type="button"
+                    onClick={onSkip}
+                    className="self-center text-sm font-semibold text-brand-charcoal underline-offset-4 hover:text-brand-grey hover:underline"
+                  >
+                    {booking.skip}
+                  </button>
                 </div>
               ) : (
                 <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5 lg:gap-4">
