@@ -40,7 +40,7 @@ export const guides: Guide[] = [
             blocks: [
               {
                 type: "p",
-                text: "Your workspace is your company's private space. Everything in it, knowledge, role-plays, and call analyses, is isolated to your tenant, and the AI only ever sees your company's data.",
+                text: "Your workspace is your company's private space. Everything in it, knowledge, role-plays, and call analyses, stays separate from every other company's, and the AI never sees another company's data.",
               },
               { type: "h2", text: "Steps" },
               {
@@ -48,13 +48,13 @@ export const guides: Guide[] = [
                 items: [
                   "Accept your invite and set an admin password, or sign in with **Google** or **Microsoft**.",
                   "Name the workspace and set your default language to **Bahasa Indonesia** or English.",
-                  "Complete the **Tenant Profile**, seven short sections describing what you sell. This grounds every answer and role-play.",
+                  "Complete the **Business profile**, which tells the AI who your company is and what you sell. This grounds every answer and role-play.",
                 ],
               },
               {
                 type: "callout",
                 label: "Tip",
-                text: "Fill the Tenant Profile once, properly. It is the single biggest lever on answer quality across the whole product.",
+                text: "Fill the Business profile once, properly. It is the single biggest lever on answer quality across the whole product.",
               },
             ],
           },
@@ -64,37 +64,37 @@ export const guides: Guide[] = [
             blocks: [
               {
                 type: "p",
-                text: "You can invite people one at a time or in bulk from **User Management**, and give each person a role that decides what they can see and do.",
+                text: "You can invite people one at a time or in bulk from **Workspace Admin → Members**, and give each person a role that decides what they can see and do.",
               },
               { type: "h2", text: "Steps" },
               {
                 type: "steps",
                 items: [
-                  "Open **User Management** and go to the **Users** tab.",
-                  "Click **Invite users** and add work emails, individually or by pasting a list.",
-                  "Pick a role for each: Seller, Manager, or Content manager.",
+                  "Open **Workspace Admin** and go to **Members**.",
+                  "Click **Invite people** and add work emails, or create one link to share with a group.",
+                  "Pick a role for each: Employee, Contributor, Content manager, Supervisor, or Admin.",
                   "Send. Invitees set up their account and land straight in their workspace.",
                 ],
               },
               {
                 type: "shot",
-                label: "User Management → Users",
-                caption: "Invite users and assign roles",
+                label: "Workspace Admin → Members",
+                caption: "Invite people and assign roles",
                 visual: {
                   type: "checklist",
-                  title: "Users",
+                  title: "Members",
                   meta: "4 people · invite-only",
                   items: [
-                    { label: "Rina Pratama", meta: "Manager · Joined", status: "done" },
-                    { label: "Dimas Saputra", meta: "Seller · Joined", status: "done" },
+                    { label: "Rina Pratama", meta: "Supervisor · Joined", status: "done" },
+                    { label: "Dimas Saputra", meta: "Employee · Joined", status: "done" },
                     { label: "Sari Wulandari", meta: "Content manager · Invited", status: "now" },
-                    { label: "Budi Hartono", meta: "Seller · Pending", status: "todo" },
+                    { label: "Budi Hartono", meta: "Contributor · Invited", status: "todo" },
                   ],
                 },
               },
               {
                 type: "p",
-                text: "Every invite and change is recorded in the join history, so you always know who was added and when.",
+                text: "Each member's record shows how they joined, so you always know who was added and how.",
               },
             ],
           },
@@ -109,15 +109,16 @@ export const guides: Guide[] = [
             blocks: [
               {
                 type: "p",
-                text: "Access is role-based by design. A seller sees their own practice and private reflections; a manager sees their team's scores; a content manager owns the knowledge base. A sales user can never retrieve another department's information through chat.",
+                text: "Access is role-based by design. Everyone practices and learns; a supervisor also follows their own team; a content manager owns the knowledge base. A topic is open to everyone until you limit it to chosen groups or people. After that, chat never uses it to answer anyone else, except admins, who always see everything.",
               },
               {
                 type: "steps",
                 items: [
-                  "**Seller** — runs role-plays, asks chat, uploads their own calls. Reflections are private to them.",
-                  "**Manager** — sees team scores and coaching in Manager Studio.",
-                  "**Content manager** — extracts, reviews, and approves knowledge.",
-                  "**Admin** — manages users, roles, and the workspace.",
+                  "**Employee** — runs role-plays, asks chat, follows learning paths, and uploads their own calls.",
+                  "**Contributor** — everything an employee can do, plus adds content for approval.",
+                  "**Content manager** — adds, reviews, and approves knowledge, and builds learning paths.",
+                  "**Supervisor** — everything an employee can do, plus sees the ratings, transcripts, and uploaded calls of the people on their team.",
+                  "**Admin** — manages members, roles, billing, and the workspace, and can open the team's ratings, transcripts, and uploaded calls.",
                 ],
               },
             ],
@@ -128,11 +129,11 @@ export const guides: Guide[] = [
             blocks: [
               {
                 type: "p",
-                text: "There is no open sign-up. People join only by invitation, which keeps your workspace closed and auditable.",
+                text: "Your workspace is closed to the public. People join with an invitation, or with your company code and their work email.",
               },
               {
                 type: "p",
-                text: "The **join history** logs every invitation, acceptance, role change, and removal, with a timestamp. Open a member's record to edit their role or revoke access.",
+                text: "**Invitations** lists every invitation and shows whether it is active, used, expired, or revoked. Open a member's record to see how they joined, edit their role, or remove their access.",
               },
             ],
           },
@@ -198,14 +199,14 @@ export const guides: Guide[] = [
             blocks: [
               {
                 type: "p",
-                text: "Nothing reaches sellers until a content manager approves it. This keeps the Knowledge Universe trustworthy.",
+                text: "Nothing reaches your team until a content manager approves it. This keeps the Knowledge Universe trustworthy.",
               },
               {
                 type: "steps",
                 items: [
-                  "Open the **Content** queue to see pending drafts.",
+                  "Open **Manage Content → Content Approval** to see pending drafts.",
                   "Review a draft, edit if needed, and check its tags and category.",
-                  "**Approve** to publish, or **Request changes** to send it back with a note.",
+                  "**Approve & publish** to make it live, or **Send back** with a note.",
                 ],
               },
               {
@@ -223,7 +224,7 @@ export const guides: Guide[] = [
     id: "user",
     label: "User Guide",
     audience: "For sales teams",
-    description: "Get set up, rehearse with AI role-plays, and get private coaching on your real calls.",
+    description: "Get set up, rehearse with AI role-plays, and get coaching on your real calls.",
     sections: [
       {
         title: "Getting started",
@@ -241,7 +242,7 @@ export const guides: Guide[] = [
                 items: [
                   "Open the invite and click **Accept**.",
                   "Set a password, or continue with **Google** or **Microsoft**.",
-                  "Confirm your name so your coach and manager see the right person.",
+                  "Confirm your name so your supervisor sees the right person.",
                 ],
               },
             ],
@@ -260,7 +261,7 @@ export const guides: Guide[] = [
                   "**AI Chat** — ask anything and get a grounded, cited answer.",
                   "**Scenario Studio** — practice a buyer role-play.",
                   "**Reflection Studio** — upload a real call for coaching.",
-                  "**Learning Path** — follow the sequence your manager set.",
+                  "**Learning Path** — follow the path your supervisor assigned.",
                 ],
               },
             ],
@@ -284,7 +285,7 @@ export const guides: Guide[] = [
                 items: [
                   "Open **Scenario Studio** and describe the situation, the meeting, the pressure, the deal stage.",
                   "The AI generates a realistic script tuned to it.",
-                  "Switch to **voice** and practice live, in Bahasa. The AI holds the persona.",
+                  "Switch to **voice** and practice live, in Bahasa Indonesia or English. The AI holds the persona.",
                   "End the session to get your review.",
                 ],
               },
@@ -321,29 +322,6 @@ export const guides: Guide[] = [
               },
             ],
           },
-          {
-            slug: "linkedin-persona",
-            title: "Practice against a LinkedIn persona",
-            blocks: [
-              {
-                type: "p",
-                text: "You can rehearse against the actual person you're about to meet.",
-              },
-              {
-                type: "steps",
-                items: [
-                  "In setup, choose **Persona from LinkedIn**.",
-                  "Paste the buyer's profile URL.",
-                  "The AI builds a persona from their role, seniority, and industry, then plays them.",
-                ],
-              },
-              {
-                type: "callout",
-                label: "Why",
-                text: "The objections a skeptical CFO raises are not the ones a friendly champion raises. Practising the right persona is the whole point.",
-              },
-            ],
-          },
         ],
       },
       {
@@ -355,22 +333,22 @@ export const guides: Guide[] = [
             blocks: [
               {
                 type: "p",
-                text: "Upload a recording of a real call and Reflection Studio coaches you on it, privately.",
+                text: "Upload a recording of a real call and Reflection Studio coaches you on it.",
               },
               { type: "h2", text: "Steps" },
               {
                 type: "steps",
                 items: [
                   "Open **Reflection Studio** and upload the call recording.",
-                  "Pick the **deal stage** (first call, late-stage, renewal) so it grades against the right rubric.",
+                  "Say what kind of conversation it was and answer two short questions, so the review is read in the right light.",
                   "Confirm the speaker labels when asked.",
                   "Wait for the analysis, accuracy matters more than speed, so it thinks for a moment.",
                 ],
               },
               {
                 type: "callout",
-                label: "Private",
-                text: "Reflections are private to you. Audio is processed then deleted; only the transcript and scores are kept.",
+                label: "Who can see it",
+                text: "Your supervisor and company admins can open your uploaded calls and their results, and every opening is recorded. Your private notes stay yours. Deleting an analysis deletes its recording too.",
               },
             ],
           },

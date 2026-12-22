@@ -172,8 +172,8 @@ export const differentiators = {
           body: "Set what the AI must never say, assign five roles, and sign in with Google or Microsoft plus two-factor.",
         },
         {
-          title: "Practice stays private",
-          body: "No role can listen to practice recordings, not even an admin, so reps can practice without fear.",
+          title: "Practice is private by default",
+          body: "Only the rep can play their practice recordings. If your company lets supervisors and admins listen, reps are told before the call starts.",
         },
       ],
     },

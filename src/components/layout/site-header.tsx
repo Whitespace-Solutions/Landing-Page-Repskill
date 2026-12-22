@@ -55,12 +55,12 @@ export function SiteHeader() {
         )}
       >
         {/* Logo kiri; di lg+ menu utama rata kanan, langsung bersebelahan dengan Log in + Book Demo */}
-        <Container className="flex h-[72px] items-center gap-6">
+        <Container className="relative flex h-[72px] items-center gap-3 sm:gap-6">
           <Link href="/" onClick={closeAll} aria-label="Repskill home" className="flex-none">
-            <Image src={logo} alt="Repskill" priority className="h-auto w-[126px]" />
+            <Image src={logo} alt="Repskill" priority className="h-auto w-[126px] max-[359px]:w-[104px]" />
           </Link>
 
-          <nav className="ml-auto hidden items-center gap-0.5 lg:flex xl:gap-2" aria-label="Main">
+          <nav className="ml-auto hidden h-full items-center gap-0.5 lg:flex xl:gap-2" aria-label="Main">
             {mainNav.map((item) =>
               item.children ? (
                 <DesktopDropdown
@@ -179,11 +179,26 @@ function DesktopDropdown({
   const count = item.children?.length ?? 0;
   const row = item.layout === "row";
   const twoColumns = !row && count > 3;
+
+  // Di document: menu yang terbuka lewat hover belum punya fokus, tapi Esc tetap harus menutupnya
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onOpenChange(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, onOpenChange]);
+
+  // Panel diposisikan terhadap Container header (satu-satunya `relative` di atasnya), rata kanan di tepi isi halaman
+  // (`right-16` = `lg:px-16` Container). Jangan beri `relative` di nav atau pembungkus ini: panel 760px akan keluar layar.
   return (
     <div
-      className="relative"
+      className="flex h-full items-center"
       onMouseEnter={() => onOpenChange(true)}
       onMouseLeave={() => onOpenChange(false)}
+      onBlur={(e) => {
+        // Tab keluar dari menu menutupnya; pindah fokus di dalam menu tidak
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) onOpenChange(false);
+      }}
     >
       <button
         type="button"
@@ -220,7 +235,7 @@ function DesktopDropdown({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute top-full -left-3 z-60 origin-top-left pt-3.5"
+            className="absolute top-full right-16 z-60 origin-top"
           >
             <div
               className={cn(

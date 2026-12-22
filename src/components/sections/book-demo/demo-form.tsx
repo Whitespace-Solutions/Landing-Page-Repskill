@@ -56,6 +56,14 @@ function validateTeam(v: Values) {
   return errors;
 }
 
+/** Paket yang diklik di halaman Pricing (`?plan=`); nilai lain diabaikan supaya URL tidak bisa menyisipkan teks ke email. */
+const PLAN_NAMES: Record<string, string> = { monthly: "Monthly", annual: "Annual", topup: "Credit top-up" };
+
+function interestedPlan(): string | undefined {
+  const plan = new URLSearchParams(window.location.search).get("plan") ?? "";
+  return Object.hasOwn(PLAN_NAMES, plan) ? PLAN_NAMES[plan] : undefined;
+}
+
 /** Data lead sebagai teks datar untuk email. */
 function leadPayload(v: Values) {
   return {
@@ -131,9 +139,10 @@ export function DemoForm() {
 
     setState("sending");
     const lead = leadPayload(values);
+    const plan = interestedPlan();
     const ok = await submitForm(
       SOURCE,
-      { stage: "Demo request (the time is booked on Cal.com)", ...lead },
+      { stage: "Demo request (the time is booked on Cal.com)", ...lead, ...(plan && { interestedPlan: plan }) },
       { subject: `New demo request: ${lead.name}, ${lead.company}`, replyTo: lead.email },
     );
     if (ok) go(2);
