@@ -134,7 +134,7 @@ export function buildPlanColumns(pricing: PublishedPricing, copy: PricingCopy): 
       billing: { text: words.billing, was, total },
       savings,
       features: [fill(words.credits, { credits: formatCredits(plan.credits) }), ...plan.features],
-      cta: { label: words.cta, href: copy.href },
+      cta: { label: words.cta, href: `${copy.href}?plan=${plan.id}` },
       note,
     };
   });
@@ -151,7 +151,7 @@ export function buildPlanColumns(pricing: PublishedPricing, copy: PricingCopy): 
       rate: sameRate ? fill(copy.addOn.rate, { rate: formatIdr(perCredit[0]) }) : undefined,
       options: pricing.topups.map((t) => ({ credits: formatCredits(t.credits), price: `${copy.currency} ${formatIdr(t.priceIdr)}` })),
       ctaLabel: copy.addOn.ctaLabel,
-      href: copy.href,
+      href: `${copy.href}?plan=topup`,
       note,
     },
   };

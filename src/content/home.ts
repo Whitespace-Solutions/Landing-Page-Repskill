@@ -152,7 +152,7 @@ export const differentiators = {
         },
         {
           title: "Your company's voice",
-          body: "Describe the company once. Every AI feature then sells your real products, in your way and tone.",
+          body: "Every AI feature draws on your approved knowledge and follows the rules you set for it.",
         },
       ],
     },
@@ -172,8 +172,8 @@ export const differentiators = {
           body: "Set what the AI must never say, assign five roles, and sign in with Google or Microsoft plus two-factor.",
         },
         {
-          title: "Practice stays private",
-          body: "No role can listen to practice recordings, not even an admin, so reps can practice without fear.",
+          title: "Practice is private by default",
+          body: "By default, only the rep can play their practice recordings, unless they share a copy. If your company lets supervisors and admins listen, reps are told before the call starts.",
         },
       ],
     },

@@ -20,6 +20,13 @@
 	@html not path /_next/static/*
 	header @html Cache-Control "public, max-age=0, must-revalidate"
 
+	# 302, not 308: browsers cache a 308 for good, and /features/ may become a real page later.
+	redir /features /features/capture-knowledge/ 302
+	redir /features/ /features/capture-knowledge/ 302
+
+	# This guide article is gone (the feature is not live); its indexed URL goes to the User Guide.
+	redir /guide/user/linkedin-persona* /guide/user/ 302
+
 	file_server
 
 	# repskill.ai is the marketing site; the product lives on app.repskill.ai. Anything this site
