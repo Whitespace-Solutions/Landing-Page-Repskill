@@ -17,8 +17,12 @@ export default function BookDemoPage() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/0 from-30% to-surface"
         aria-hidden
       />
-      <Container className="relative grid items-start gap-12 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16 lg:py-8">
-        <Stagger className="flex flex-col gap-6 lg:sticky lg:top-28 lg:gap-5" stagger={0.1}>
+      {/* Langkah 3 (`data-booking` di DemoForm): intro disembunyikan dan panel selebar halaman, supaya Cal.com tampil tiga kolom */}
+      <Container className="group relative grid items-start gap-12 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16 lg:py-8 lg:has-[[data-booking]]:grid-cols-1">
+        <Stagger
+          className="flex flex-col gap-6 group-has-[[data-booking]]:hidden lg:sticky lg:top-28 lg:gap-5"
+          stagger={0.1}
+        >
           <StaggerItem className="text-center lg:text-left">
             <Eyebrow>{page.eyebrow}</Eyebrow>
           </StaggerItem>
