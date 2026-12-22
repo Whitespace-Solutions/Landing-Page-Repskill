@@ -5,6 +5,7 @@ import { showSuccessStories } from "@/config/visibility";
 import type { VisualCtaLayout } from "@/components/sections/shared/visual-cta";
 import type { CtaData, Link, PageHeroData } from "./types";
 
+/** Satu kolom paket yang siap dirender; angka dan fitur datang dari daftar harga yang dipublikasikan (lihat `src/lib/public-pricing.ts`). */
 export type PricingPlan = {
   /** Label kecil di kanan nama, mis. "Subscription" */
   eyebrow: string;
@@ -16,7 +17,7 @@ export type PricingPlan = {
   period: string;
   /** Baris di bawah harga; `was` dicoret, `total` tebal, lalu `text` */
   billing: { text: string; was?: string; total?: string };
-  /** Baris hemat di bawah billing, mis. "You save Rp 7.200.000 a year" */
+  /** Baris hemat di bawah billing */
   savings?: string;
   /** Boleh memakai `**tebal**` */
   features: string[];
@@ -24,23 +25,53 @@ export type PricingPlan = {
   note: string;
 };
 
-/** Kartu ketiga: beli credits tambahan sekali bayar, pilih salah satu paket (radio). Field `tokens` = jumlah credits. */
+/** Kartu ketiga siap render: beli credits tambahan sekali bayar, pilih salah satu paket (radio). */
 export type TokenAddOn = {
   eyebrow: string;
   title: string;
   body: string;
-  /** Harga per token, sama untuk semua paket; tampil sekali di bawah deskripsi */
-  rate: string;
-  options: { tokens: string; price: string }[];
-  /** `{tokens}` diganti jumlah token paket yang dipilih */
+  /** Harga per credit, hanya bila semua paket sama; tampil sekali di bawah judul */
+  rate?: string;
+  options: { credits: string; price: string }[];
+  /** `{credits}` diganti jumlah credits paket yang dipilih */
   ctaLabel: string;
   href: string;
   note: string;
 };
 
+/** Kata-kata kartu harga. Tidak ada angka di sini: harga, credits, diskon, dan PPN datang dari backend (Super Admin → Plans & prices). */
+export type PricingCopy = {
+  monthly: { name: string; billing: string; credits: string; cta: string };
+  annual: { name: string; billing: string; credits: string; cta: string };
+  eyebrow: string;
+  recommended: string;
+  currency: string;
+  period: string;
+  /** `{amount}` rupiah hemat setahun, `{pct}` persen */
+  saveYear: string;
+  /** Promo bulanan: `{pct}` persen */
+  savePct: string;
+  /** `{pct}` = tarif PPN; tanpa tarif memakai `noteNoRate` */
+  note: string;
+  noteNoRate: string;
+  addOn: { eyebrow: string; title: string; body: string; rate: string; ctaLabel: string };
+  href: string;
+};
+
+/** Kartu pengganti harga (belum dipublikasikan atau gagal dimuat): jalur Book a demo, bukan angka lama. */
+export type PricingUnavailable = {
+  title: string;
+  body: string;
+  cta: Link;
+  /** Alasan sebenarnya ditampilkan di bawah tombol */
+  notPublished: string;
+  /** `{reason}` = alasan dari server atau browser */
+  failed: string;
+};
+
 export const pricingPage: {
   hero: PageHeroData;
-  plans: { title: string; items: PricingPlan[]; addOn: TokenAddOn };
+  plans: { title: string; copy: PricingCopy; loadingLabel: string; unavailable: PricingUnavailable };
   comparison: {
     eyebrow: string;
     title: string;
@@ -60,56 +91,43 @@ export const pricingPage: {
   },
   plans: {
     title: "Pricing",
-    items: [
-      {
-        eyebrow: "Subscription",
+    loadingLabel: "Loading prices",
+    unavailable: {
+      title: "Prices for your team",
+      body: "Tell us about your team and we will send you the current prices.",
+      cta: { label: "Talk to Sales", href: "/book-demo/" },
+      notPublished: "Prices are not published yet.",
+      failed: "Could not load prices: {reason}",
+    },
+    copy: {
+      eyebrow: "Subscription",
+      recommended: "Recommended",
+      currency: "Rp",
+      period: "/mth",
+      monthly: {
         name: "Monthly",
-        currency: "Rp",
-        price: "5.000.000",
-        period: "/mth",
-        billing: { text: "Billed monthly" },
-        features: [
-          "**1,000** credits per month",
-          "Up to **15** team members",
-          "Knowledge Universe & Learning Path",
-          "Role Play & Reflection Studio",
-          "Standard chat and email support",
-        ],
-        cta: { label: "Choose Monthly", href: "/book-demo/" },
-        note: "Prices before PPN",
+        billing: "Billed monthly",
+        credits: "**{credits}** credits per month",
+        cta: "Choose Monthly",
       },
-      {
-        eyebrow: "Subscription",
+      annual: {
         name: "Annual",
-        badge: "Recommended",
-        currency: "Rp",
-        price: "4.050.000",
-        period: "/mth",
-        billing: { was: "Rp 60.000.000", total: "Rp 48.600.000", text: "billed yearly" },
-        savings: "You save Rp 11.400.000 a year (19%)",
-        features: [
-          "**13,000** credits per year, one-twelfth to use each month",
-          "Everything in Monthly, plus:",
-          "Team Dashboard & usage analytics",
-          "Priority support & onboarding call",
-        ],
-        cta: { label: "Choose Annual", href: "/book-demo/" },
-        note: "Prices before PPN",
+        billing: "billed yearly",
+        credits: "**{credits}** credits per year, one-twelfth to use each month",
+        cta: "Choose Annual",
       },
-    ],
-    addOn: {
-      eyebrow: "Add-on",
-      title: "Need more credits?",
-      body: "Credits land in your balance as soon as payment is recorded. Top-up credits do not expire monthly; they stay as long as your subscription is active.",
-      rate: "Rp 5.000 per credit",
-      options: [
-        { tokens: "100", price: "Rp 500.000" },
-        { tokens: "200", price: "Rp 1.000.000" },
-        { tokens: "1,000", price: "Rp 5.000.000" },
-      ],
-      ctaLabel: "Buy {tokens} credits",
+      saveYear: "You save Rp {amount} a year ({pct}%)",
+      savePct: "You save {pct}%",
+      note: "Prices before PPN ({pct}%)",
+      noteNoRate: "Prices before PPN",
+      addOn: {
+        eyebrow: "Add-on",
+        title: "Need more credits?",
+        body: "Credits land in your balance as soon as payment is recorded. Top-up credits do not expire monthly; they stay as long as your subscription is active.",
+        rate: "Rp {rate} per credit",
+        ctaLabel: "Buy {credits} credits",
+      },
       href: "/book-demo/",
-      note: "Prices before PPN",
     },
   },
   comparison: {

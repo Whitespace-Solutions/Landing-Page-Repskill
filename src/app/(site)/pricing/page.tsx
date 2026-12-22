@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { FeatureComparison, PricingPlans } from "@/components/sections/pricing/pricing-sections";
+import { PricingPlans } from "@/components/sections/pricing/pricing-plans";
+import { FeatureComparison } from "@/components/sections/pricing/pricing-sections";
 import { PageHero } from "@/components/sections/shared/page-hero";
 import { VisualCta } from "@/components/sections/shared/visual-cta";
 import { pricingPage } from "@/content/pricing";
