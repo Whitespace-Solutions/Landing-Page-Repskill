@@ -13,7 +13,8 @@ import { submitForm } from "@/lib/submit-form";
 const SOURCE = "repskill.ai/book-demo";
 
 // Tanpa link Cal.com langkah 3 kosong: lebih baik build gagal daripada situs publik menampilkan langkah yang rusak.
-if (!bookDemoPage.booking.calLink) throw new Error("bookDemoPage.booking.calLink is empty: paste the Cal.com link, e.g. repskill/intro-call");
+if (!bookDemoPage.booking.calLink)
+  throw new Error("bookDemoPage.booking.calLink is empty: paste the Cal.com link, e.g. repskill/intro-call");
 
 type Values = {
   email: string;
@@ -57,7 +58,12 @@ function validateTeam(v: Values) {
 }
 
 /** Paket yang diklik di halaman Pricing (`?plan=`); nilai lain diabaikan supaya URL tidak bisa menyisipkan teks ke email. */
-const PLAN_NAMES: Record<string, string> = { monthly: "Monthly", annual: "Annual", topup: "Credit top-up" };
+const PLAN_NAMES: Record<string, string> = {
+  monthly: "Monthly",
+  annual: "Annual",
+  topup: "Credit top-up",
+  enterprise: "Enterprise / custom solution",
+};
 
 function interestedPlan(): string | undefined {
   const plan = new URLSearchParams(window.location.search).get("plan") ?? "";
@@ -142,7 +148,11 @@ export function DemoForm() {
     const plan = interestedPlan();
     const ok = await submitForm(
       SOURCE,
-      { stage: "Demo request (the time is booked on Cal.com)", ...lead, ...(plan && { interestedPlan: plan }) },
+      {
+        stage: "Demo request (the time is booked on Cal.com)",
+        ...lead,
+        ...(plan && { interestedPlan: plan }),
+      },
       { subject: `New demo request: ${lead.name}, ${lead.company}`, replyTo: lead.email },
     );
     if (ok) go(2);
@@ -238,7 +248,7 @@ export function DemoForm() {
                       />
                       <button
                         type="submit"
-                        className="mt-2 inline-flex items-center justify-center gap-2 self-start rounded-button bg-brand-orange px-6 py-4 text-base font-semibold lg:py-3.5 text-white transition-colors hover:bg-brand-orange-hover"
+                        className="mt-2 inline-flex items-center justify-center gap-2 self-start rounded-button bg-brand-orange px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-brand-orange-hover lg:py-3.5"
                       >
                         {form.contact.next}
                         <ArrowRight />
@@ -286,14 +296,14 @@ export function DemoForm() {
                         <button
                           type="button"
                           onClick={() => go(0)}
-                          className="rounded-button border-[1.5px] border-line px-6 py-4 text-base font-semibold lg:py-3.5 text-brand-grey transition-colors hover:border-brand-grey"
+                          className="rounded-button border-[1.5px] border-line px-6 py-4 text-base font-semibold text-brand-grey transition-colors hover:border-brand-grey lg:py-3.5"
                         >
                           {form.team.back}
                         </button>
                         <button
                           type="submit"
                           disabled={state === "sending"}
-                          className="inline-flex items-center justify-center gap-2 rounded-button bg-brand-orange px-6 py-4 text-base font-semibold lg:py-3.5 text-white transition-colors hover:bg-brand-orange-hover disabled:opacity-60"
+                          className="inline-flex items-center justify-center gap-2 rounded-button bg-brand-orange px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-brand-orange-hover disabled:opacity-60 lg:py-3.5"
                         >
                           {state === "sending" ? form.sending : form.team.submit}
                           {state !== "sending" && <ArrowRight />}

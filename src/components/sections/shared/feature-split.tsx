@@ -30,7 +30,7 @@ export function FeatureSplit({
   centerOnMobile = false,
 }: FeatureSplitProps) {
   // Rekaman layar & screenshot butuh ruang lebih: kolom visual lebih lebar dan bingkai panel lebih tipis.
-  const isScreen = visual.type === "video" || visual.type === "screenshot";
+  const isScreen = visual.type === "tour" || visual.type === "screenshot";
   return (
     // Blok lanjutan menempel ke blok sebelumnya: jarak antar blok = padding bawah blok sebelumnya saja.
     <Section id={id} tone={tone} containerClassName={cn(continued && "pt-0 lg:pt-0")}>

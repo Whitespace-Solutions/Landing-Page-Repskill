@@ -85,15 +85,9 @@ export type MockupData =
     }
   | { type: "structure"; title: string; status: string; fields: { label: string; value: string }[] }
   | {
-      /** Rekaman layar produk (MP4 di `public/media/`, diputar otomatis tanpa suara, berulang) */
-      type: "video";
-      /** Path di `public/`, tanpa basePath, mis. "/media/practice-reflection-studio.mp4" */
-      src: string;
-      poster: StaticImageData;
-      width: number;
-      height: number;
-      /** Deskripsi isi video untuk pembaca layar */
-      label: string;
+      /** Layar aplikasi berurutan (WebP di `src/assets/images/app/`), lihat `ProductTour` */
+      type: "tour";
+      steps: { label: string; image: StaticImageData; alt: string }[];
     }
   | {
       /** Pemakaian token per area, meniru kartu "Where tokens go" di halaman Team tokens platform */
@@ -106,7 +100,7 @@ export type MockupData =
       action?: string;
     }
   | {
-      /** Screenshot produk (WebP di `src/assets/images/mockups/`) */
+      /** Screenshot produk (WebP di `src/assets/images/app/`) */
       type: "screenshot";
       image: StaticImageData;
       /** Deskripsi isi screenshot untuk pembaca layar */
@@ -137,6 +131,8 @@ export type FeatureBlockData = {
   /** Lanjutan blok sebelumnya di halaman fitur: latar & sisi visual sama, tanpa jarak atas penuh (mis. You vs AI setelah Scenario Studio) */
   continued?: boolean;
 };
+
+export type FaqData = { eyebrow: string; title: string; items: { question: string; answer: string }[] };
 
 /** CTA penutup (`FinalCta`). `primary` default ke `primaryCta` (Book Demo). */
 export type CtaData = {

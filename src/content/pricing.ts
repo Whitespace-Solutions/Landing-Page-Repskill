@@ -3,7 +3,7 @@ import type { StaticImageData } from "next/image";
 import learnPortrait from "@/assets/images/cta/learn-portrait.webp";
 import { showSuccessStories } from "@/config/visibility";
 import type { VisualCtaLayout } from "@/components/sections/shared/visual-cta";
-import type { CtaData, Link, PageHeroData } from "./types";
+import type { CtaData, FaqData, Link, PageHeroData } from "./types";
 
 /** Satu kolom paket yang siap dirender; angka dan fitur datang dari daftar harga yang dipublikasikan (lihat `src/lib/public-pricing.ts`). */
 export type PricingPlan = {
@@ -79,6 +79,7 @@ export const pricingPage: {
     columns: [string, string];
     rows: { label: string; values: [boolean | string, boolean | string] }[];
   };
+  faq: FaqData;
   cta: CtaData;
   ctaVisual: { image: StaticImageData; layout: VisualCtaLayout };
 } = {
@@ -86,7 +87,7 @@ export const pricingPage: {
     eyebrow: "Pricing",
     title: "Build Sales Capability Around Your Organization",
     highlight: "Your Organization",
-    lead: "One plan, two ways to pay. Every team gets the full Repskill toolkit. Pick the billing rhythm that suits you.",
+    lead: "One price for the whole company, with unlimited team members. Pay monthly, or pay yearly and save.",
     layout: "side",
   },
   plans: {
@@ -142,6 +143,36 @@ export const pricingPage: {
       { label: "Feedback after every practice session", values: [false, true] },
       { label: "Reflection after real meetings", values: [false, true] },
       { label: "Continuous, not a one-off event", values: [false, true] },
+    ],
+  },
+  faq: {
+    eyebrow: "Questions",
+    title: "How pricing works",
+    items: [
+      {
+        question: "Do we pay per person?",
+        answer: "No. The price is for your whole company, and you can add as many team members as you need.",
+      },
+      {
+        question: "What is a credit?",
+        answer:
+          "Credits pay for the AI's work, such as chat answers, voice practice, call analysis, and content drafts. Longer work uses more credits: a voice call uses more than a short chat answer.",
+      },
+      {
+        question: "What happens when we run out of credits?",
+        answer:
+          "The AI pauses and shows a message that says why. It works again as soon as credits are added. Your content and results stay where they are.",
+      },
+      {
+        question: "Do credits expire?",
+        answer:
+          "Credits included in a plan are for that plan's period. Top-up credits do not expire monthly; they stay as long as your subscription is active.",
+      },
+      {
+        question: "How do we start?",
+        answer:
+          "Choose a plan above and book a short call. We answer your questions, set up your workspace, and invite your first admin.",
+      },
     ],
   },
   cta: {

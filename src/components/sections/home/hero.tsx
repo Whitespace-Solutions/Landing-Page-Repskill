@@ -31,7 +31,7 @@ export function Hero() {
         className="pointer-events-none absolute -top-32 -right-32 size-[360px] rounded-full bg-brand-orange opacity-7 blur-[100px] lg:-top-48 lg:-right-40 lg:size-[640px] lg:blur-[140px]"
         aria-hidden
       />
-      <Container className="relative grid items-center gap-2 pt-14 pb-12 sm:pt-20 sm:pb-20 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:gap-12 lg:pt-26 lg:pb-28">
+      <Container className="relative grid items-center gap-2 pt-14 pb-12 sm:pt-20 sm:pb-20 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:gap-12 lg:pt-20 lg:pb-20">
         <motion.div
           variants={intro}
           initial="hidden"
@@ -60,8 +60,8 @@ export function Hero() {
             </span>
           </motion.h1>
           <motion.p variants={rise} className="max-w-[620px] text-lead text-pretty text-brand-charcoal">
-            Repskill is AI sales coaching that turns your best people’s knowledge into sales skills your whole
-            team can build.
+            Your reps practice real sales calls with an AI buyer, in Bahasa Indonesia or English, and get
+            scored on what your best people already know.
           </motion.p>
           <motion.div
             variants={rise}
