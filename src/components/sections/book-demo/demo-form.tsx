@@ -19,6 +19,7 @@ type Values = {
   lastName: string;
   company: string;
   businessModel: string;
+  industry: string;
   reps: string;
   heardFrom: string;
 };
@@ -31,6 +32,7 @@ const EMPTY: Values = {
   lastName: "",
   company: "",
   businessModel: "",
+  industry: "",
   reps: "",
   heardFrom: "",
 };
@@ -47,6 +49,7 @@ function validateContact(v: Values) {
 function validateTeam(v: Values) {
   const errors: Errors = {};
   if (!v.businessModel) errors.businessModel = "Please choose your business model.";
+  if (!v.industry) errors.industry = "Please choose your industry.";
   if (!v.reps) errors.reps = "Please choose the size of your team.";
   return errors;
 }
@@ -58,8 +61,9 @@ function leadPayload(v: Values) {
     email: v.email.trim(),
     company: v.company.trim(),
     businessModel: v.businessModel,
+    industry: v.industry,
     customerFacingReps: v.reps,
-    heardFrom: v.heardFrom.trim(),
+    heardFrom: v.heardFrom,
   };
 }
 
@@ -133,6 +137,7 @@ export function DemoForm() {
       details: [
         `Demo with ${lead.name} (${lead.email}), ${lead.company}.`,
         `Business model: ${lead.businessModel}`,
+        `Industry: ${lead.industry}`,
         `Sales reps: ${lead.customerFacingReps}`,
         lead.heardFrom && `Heard from: ${lead.heardFrom}`,
       ]
@@ -301,6 +306,14 @@ export function DemoForm() {
                         onChange={(v) => set("businessModel", v)}
                       />
                       <SelectField
+                        label={form.team.industry.label}
+                        name="industry"
+                        options={form.team.industry.options}
+                        value={values.industry}
+                        error={errors.industry}
+                        onChange={(v) => set("industry", v)}
+                      />
+                      <SelectField
                         label={form.team.reps.label}
                         name="reps"
                         options={form.team.reps.options}
@@ -308,10 +321,11 @@ export function DemoForm() {
                         error={errors.reps}
                         onChange={(v) => set("reps", v)}
                       />
-                      <TextField
+                      <SelectField
                         label={form.team.source.label}
                         name="heardFrom"
                         optional
+                        options={form.team.source.options}
                         value={values.heardFrom}
                         onChange={(v) => set("heardFrom", v)}
                       />

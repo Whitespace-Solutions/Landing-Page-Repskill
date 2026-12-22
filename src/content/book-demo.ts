@@ -19,11 +19,27 @@ export const bookDemoPage = {
         label: "Business model",
         options: ["B2B", "B2C", "Both B2B and B2C"],
       },
+      industry: {
+        label: "Industry",
+        options: [
+          "Automotive",
+          "Property",
+          "Insurance",
+          "Healthcare & medical devices",
+          "Food & beverage",
+          "Retail & consumer goods",
+          "Financial services",
+          "Other",
+        ],
+      },
       reps: {
         label: "Number of sales reps",
         options: ["1–10", "11–30", "31–100", "101–500", "500+"],
       },
-      source: { label: "How did you hear about us?" },
+      source: {
+        label: "How did you hear about us?",
+        options: ["Google search", "LinkedIn", "Instagram", "Friend or colleague", "Event or webinar", "Other"],
+      },
       back: "Back",
       submit: "Get a Demo",
     },
