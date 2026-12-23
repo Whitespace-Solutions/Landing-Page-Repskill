@@ -135,6 +135,8 @@ export type FeatureBlockData = {
   visual: MockupData;
   /** Lanjutan blok sebelumnya di halaman fitur: latar & sisi visual sama, tanpa jarak atas penuh (mis. Scenario Studio setelah AI Role Play) */
   continued?: boolean;
+  /** Contoh panggilan yang bisa diputar, tepat di bawah gambarnya (`CallSample`) */
+  callSample?: boolean;
 };
 
 export type FaqData = { eyebrow: string; title: string; items: { question: string; answer: string }[] };

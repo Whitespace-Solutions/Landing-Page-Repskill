@@ -84,6 +84,7 @@ export const practicePage: FeaturePage = {
         "See what the call will be scored on before you start",
         "Or start from a scenario your team already approved",
       ],
+      callSample: true,
       visual: {
         type: "tour",
         steps: [

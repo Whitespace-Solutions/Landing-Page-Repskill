@@ -1,3 +1,4 @@
+import { CallSample } from "@/components/mockups/call-sample";
 import { Mockup } from "@/components/mockups/mockup";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { ArrowRight } from "@/components/ui/button";
@@ -25,6 +26,7 @@ export function FeatureSplit({
   link,
   visual,
   continued = false,
+  callSample = false,
   tone = "white",
   reverse = false,
   centerOnMobile = false,
@@ -106,6 +108,7 @@ export function FeatureSplit({
           >
             <Mockup data={visual} />
           </div>
+          {callSample && <CallSample />}
         </Reveal>
       </div>
     </Section>
