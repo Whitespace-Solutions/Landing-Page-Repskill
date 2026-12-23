@@ -66,7 +66,7 @@ Grafik garis poligon (komponen `Wireframe`, diambil dari referensi Whitespace Ta
 Foto orang di situasi kerja (tim sales, coaching), pencahayaan natural, tanpa filter berwarna. Letakkan di
 `src/assets/images/` dan import statis (supaya ukuran & `basePath` benar).
 
-- **Hero Home:** tiga potret berbingkai heksagon (PNG transparan, sumber `Logo Final Repskill/Image *.png`) di
+- **Hero Home:** tiga potret berbingkai heksagon (WebP transparan, sumber `Logo Final Repskill/Image *.png`) di
   `src/assets/images/hero/`, masing-masing dipasangkan dengan kartu keterangan putih (ikon `FeatureIcon` dalam kotak
   oranye + judul + satu baris penjelasan). Urutan Capture (kiri atas) → Learn (kiri bawah) → Practice (kanan). Foto, kartu, dan heksagon **tidak boleh menabrak wireframe** yang berputar: kartu ditempatkan di sudut-sudut di luar lingkarannya (jarak ±20px di desktop), dan tiap kartu sedikit menumpuk fotonya (Capture di kanan atas foto, Learn di kanan bawah, Practice di bawah foto). Di mobile wireframe dikecilkan ke 64% supaya kartu tetap renggang. Di bawah layar `xl` kartu hanya menampilkan judul. Seluruh ilustrasi (termasuk kartu Practice) tetap di dalam batas lebar konten `Container` — di `lg` wadahnya 82% lebar kolom dan digeser 6% dari kiri — dan heksagon abu berada di luar ring orbit oranye.
 - **Hero halaman fitur (mockup `persona-scene`, contoh desain 2026-10-13; Capture, Learn, Practice):** mulai `sm` komposisi ini **satu
