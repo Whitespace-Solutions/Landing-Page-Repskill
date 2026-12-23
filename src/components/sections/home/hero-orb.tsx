@@ -7,6 +7,7 @@ import { Orb } from "@/components/sections/shared/orb";
 import { HexOutline } from "@/components/ui/wireframe";
 import { heroNotes } from "@/content/home";
 import { cn } from "@/lib/cn";
+import { type CallSample, CallSampleTranscript } from "./call-sample";
 
 /** Kartu keterangan menempel di tepi ponsel, hanya menumpuk ±20px supaya isi layarnya tetap terbaca. Mulai `xl` (di bawah itu tidak muat). */
 const noteLayout = [
@@ -20,14 +21,15 @@ const noteLayout = [
  * Semua bergeser mengikuti kursor (parallax, `mx`/`my` = -0.5…0.5) dan berhenti saat "reduce motion".
  * Seluruh ilustrasi dekoratif (`aria-hidden`): isinya sudah dijelaskan oleh judul, paragraf, dan section Practice.
  */
-export function HeroOrb({ mx, my }: Pointer) {
+export function HeroOrb({ mx, my, sample }: Pointer & { sample: CallSample }) {
   return (
     <Orb
       mx={mx}
       my={my}
       front={
-        <div className="w-[214px] overflow-hidden rounded-[30px] border-[6px] border-brand-grey bg-brand-grey shadow-pop sm:w-[240px] lg:w-[clamp(220px,18.5vw,264px)]">
+        <div className="@container relative w-[214px] overflow-hidden rounded-[30px] border-[6px] border-brand-grey bg-brand-grey shadow-pop sm:w-[240px] lg:w-[clamp(220px,18.5vw,264px)]">
           <Image src={liveCall} alt="" priority className="block h-auto w-full rounded-[24px]" />
+          {sample.started && <CallSampleTranscript time={sample.time} />}
         </div>
       }
     >

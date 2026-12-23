@@ -9,6 +9,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { RotatingWords } from "@/components/ui/rotating-words";
 import { heroHeadline } from "@/content/home";
 import { primaryCta } from "@/content/navigation";
+import { CallSampleButton, useCallSample } from "./call-sample";
 import { HeroOrb } from "./hero-orb";
 
 const intro: Variants = {
@@ -23,6 +24,7 @@ const rise: Variants = {
 
 export function Hero() {
   const { mx, my, handlers } = usePointerParallax();
+  const sample = useCallSample();
 
   return (
     <section className="relative overflow-hidden bg-white" {...handlers}>
@@ -91,7 +93,8 @@ export function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.25, ease: EASE_OUT }}
         >
-          <HeroOrb mx={mx} my={my} />
+          <HeroOrb mx={mx} my={my} sample={sample} />
+          <CallSampleButton sample={sample} />
         </motion.div>
       </Container>
     </section>
