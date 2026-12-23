@@ -25,6 +25,7 @@ import practiceReady from "@/assets/images/app/practice-ready.webp";
 import practiceReview from "@/assets/images/app/practice-review.webp";
 import practiceReviewPhone from "@/assets/images/app/practice-review-phone.webp";
 import practiceScenario from "@/assets/images/app/practice-scenario.webp";
+import practiceScenarioPhone from "@/assets/images/app/practice-scenario-phone.webp";
 import reflectionResult from "@/assets/images/app/reflection-result.webp";
 import reflectionResultPhone from "@/assets/images/app/reflection-result-phone.webp";
 import reflectionScorecard from "@/assets/images/app/reflection-scorecard.webp";
@@ -85,6 +86,7 @@ export const screens = {
   },
   scenarioStart: {
     image: practiceScenario,
+    phone: practiceScenarioPhone,
     alt: "Repskill Scenario Studio: play the seller against an AI customer, or play the customer and challenge the AI.",
   },
   scenarioCreate: {
