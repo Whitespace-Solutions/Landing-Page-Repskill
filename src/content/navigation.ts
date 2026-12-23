@@ -6,7 +6,6 @@ import type { FeatureIconName } from "@/components/ui/feature-icon";
 import { contactEmail } from "@/config/site";
 import { showSuccessStories } from "@/config/visibility";
 import { guideRoutes } from "./guide";
-import { successStories } from "./success-stories";
 
 export type NavLink = {
   label: string;
@@ -51,13 +50,10 @@ export const features: NavLink[] = [
   },
 ];
 
-export const stories: NavLink[] = successStories.map((s) => ({
-  label: s.name,
-  href: `/success-stories/${s.slug}/`,
-  description: s.industry,
-}));
-
 export const primaryCta: NavLink = { label: "Book Demo", href: "/book-demo/" };
+
+/** Pesan lewat email, sengaja terpisah dari Book Demo (pilih jadwal di kalender). */
+export const talkToUs: NavLink = { label: "Talk to Us", href: "/enterprise/#talk" };
 
 /**
  * Login ke aplikasi Repskill. Alamatnya diatur lewat env `NEXT_PUBLIC_LOGIN_URL`
@@ -88,7 +84,7 @@ export const mainNav: NavItem[] = [
 export const footerNav: { title: string; links: NavLink[] }[] = [
   { title: "FEATURES", links: features },
   ...(showSuccessStories
-    ? [{ title: "SUCCESS STORIES", links: [{ label: "All stories", href: "/success-stories/" }, ...stories] }]
+    ? [{ title: "SUCCESS STORIES", links: [{ label: "All stories", href: "/success-stories/" }] }]
     : []),
   {
     title: "COMPANY",
@@ -109,11 +105,11 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
   },
 ];
 
-/** Semua URL statis untuk sitemap.xml. Halaman success story ditambahkan otomatis. */
+/** Semua URL statis untuk sitemap.xml. Halaman tiap success story ditambahkan di `src/app/sitemap.ts`. */
 export const allRoutes: string[] = [
   "/",
   ...features.map((f) => f.href),
-  ...(showSuccessStories ? ["/success-stories/", ...stories.map((s) => s.href)] : []),
+  ...(showSuccessStories ? ["/success-stories/"] : []),
   "/enterprise/",
   "/pricing/",
   "/about/",

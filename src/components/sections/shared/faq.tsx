@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/seo/json-ld";
 import { Reveal } from "@/components/motion/reveal";
+import { RichText } from "@/components/ui/rich-text";
 import { Section, type SectionTone } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import type { FaqData } from "@/content/types";
@@ -15,7 +16,7 @@ export function Faq({ eyebrow, title, items, tone = "white" }: FaqData & { tone?
           mainEntity: items.map((item) => ({
             "@type": "Question",
             name: item.question,
-            acceptedAnswer: { "@type": "Answer", text: item.answer },
+            acceptedAnswer: { "@type": "Answer", text: item.answer.replaceAll("**", "") },
           })),
         }}
       />
@@ -41,8 +42,8 @@ export function Faq({ eyebrow, title, items, tone = "white" }: FaqData & { tone?
                     <path d="M12 5v14M5 12h14" />
                   </svg>
                 </summary>
-                <p className="max-w-[65ch] pb-6 text-base leading-relaxed text-brand-charcoal">
-                  {item.answer}
+                <p className="max-w-[65ch] pb-6 text-base leading-relaxed whitespace-pre-line text-brand-charcoal">
+                  <RichText text={item.answer} />
                 </p>
               </details>
             ))}

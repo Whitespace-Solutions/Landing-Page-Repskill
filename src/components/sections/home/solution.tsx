@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 
 const { tour, sampleNote, ...header } = solutionSection;
 
-/** Tur produk besar di Home, tepat di bawah hero: daftar langkah di kiri, layar aplikasi yang sesungguhnya di kanan. */
+/** Tur produk besar di Home, tepat di bawah hero: daftar langkah di kiri, layar aplikasi yang sesungguhnya di kanan (di HP: layar dulu). */
 export function Solution() {
   const { ref, index, select } = useTour(tour.length);
   const active = tour[index];
@@ -64,7 +64,7 @@ export function Solution() {
             })}
           </ol>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 max-lg:order-first">
             <AppScreen image={active.image} alt={active.alt} />
             <p className="text-caption text-brand-charcoal">{sampleNote}</p>
           </div>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { FormError, FormSuccess, TextAreaField, TextField } from "@/components/ui/form-field";
+import { FormError, FormSuccess, showErrors, TextAreaField, TextField } from "@/components/ui/form-field";
 import type { MessageFormData } from "@/content/types";
 import { submitForm } from "@/lib/submit-form";
 
@@ -39,8 +39,7 @@ export function MessageForm({ copy }: { copy: MessageFormData }) {
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const found = validate(values, copy);
-    setErrors(found);
-    if (Object.keys(found).length) return;
+    if (Object.keys(found).length) return showErrors(event.currentTarget, () => setErrors(found));
 
     setState("sending");
     const name = values.name.trim();

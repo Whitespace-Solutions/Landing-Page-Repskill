@@ -18,6 +18,7 @@ type ButtonLinkProps = React.ComponentProps<typeof Link> & {
   withArrow?: boolean;
 };
 
+/** Tautan berbentuk tombol. Tujuan dengan `#bagian` memakai `<a>` biasa: `Link` tidak menggulir lagi bila alamatnya sudah sama. */
 export function ButtonLink({
   variant = "primary",
   size = "md",
@@ -26,8 +27,9 @@ export function ButtonLink({
   children,
   ...props
 }: ButtonLinkProps) {
+  const Anchor = (typeof props.href === "string" && props.href.includes("#") ? "a" : Link) as typeof Link;
   return (
-    <Link
+    <Anchor
       className={cn(
         "group inline-flex items-center justify-center gap-2.5 rounded-button font-semibold transition-colors duration-200 active:translate-y-px",
         variants[variant],
@@ -38,7 +40,7 @@ export function ButtonLink({
     >
       {children}
       {withArrow && <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" />}
-    </Link>
+    </Anchor>
   );
 }
 

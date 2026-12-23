@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 
-/** Teks dengan `**tebal**` → <strong> (Shadow Grey). Dipakai Guide dan kartu harga. */
+/** Teks dengan `**tebal**` → <strong> (Shadow Grey). Dipakai Guide, kartu harga, dan tanya-jawab. */
 export function RichText({ text }: { text: string }) {
   return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
     i % 2 ? (

@@ -5,7 +5,7 @@ import Cal from "@calcom/embed-react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE_OUT } from "@/components/motion/reveal";
 import { ArrowRight } from "@/components/ui/button";
-import { FormError, FormSuccess, SelectField, TextField } from "@/components/ui/form-field";
+import { FormError, FormSuccess, SelectField, showErrors, TextField } from "@/components/ui/form-field";
 import { bookDemoPage } from "@/content/book-demo";
 import { cn } from "@/lib/cn";
 import { submitForm } from "@/lib/submit-form";
@@ -133,14 +133,13 @@ export function DemoForm() {
     event.preventDefault();
     if (step === 0) {
       const found = validateContact(values);
-      setErrors(found);
-      if (!Object.keys(found).length) go(1);
+      if (Object.keys(found).length) return showErrors(event.currentTarget, () => setErrors(found));
+      go(1);
       return;
     }
 
     const found = validateTeam(values);
-    setErrors(found);
-    if (Object.keys(found).length) return;
+    if (Object.keys(found).length) return showErrors(event.currentTarget, () => setErrors(found));
 
     setState("sending");
     const lead = leadPayload(values);
@@ -206,7 +205,7 @@ export function DemoForm() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5 lg:gap-4">
+                <form method="post" onSubmit={onSubmit} noValidate className="flex flex-col gap-5 lg:gap-4">
                   {step === 0 ? (
                     <>
                       <StepTitle ref={onStepTitle}>{form.contact.title}</StepTitle>

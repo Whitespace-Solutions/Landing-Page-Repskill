@@ -3,6 +3,7 @@ import type { StaticImageData } from "next/image";
 import learnPortrait from "@/assets/images/cta/learn-portrait.webp";
 import { showSuccessStories } from "@/config/visibility";
 import type { VisualCtaLayout } from "@/components/sections/shared/visual-cta";
+import { primaryCta, talkToUs } from "./navigation";
 import type { CtaData, FaqData, Link, PageHeroData } from "./types";
 
 /** Satu kolom paket yang siap dirender; angka dan fitur datang dari daftar harga yang dipublikasikan (lihat `src/lib/public-pricing.ts`). */
@@ -96,7 +97,7 @@ export const pricingPage: {
     unavailable: {
       title: "Prices for your team",
       body: "Tell us about your team and we will send you the current prices.",
-      cta: { label: "Talk to Sales", href: "/book-demo/" },
+      cta: talkToUs,
       notPublished: "Prices are not published yet.",
       failed: "Could not load prices: {reason}",
     },
@@ -186,7 +187,7 @@ export const pricingPage: {
     title: "Build Sales Capability Around Your Organization",
     highlight: "Your Organization",
     body: "Tell us about your team and goals.",
-    primary: { label: "Talk to Sales", href: "/book-demo/" },
+    primary: primaryCta,
     secondary: showSuccessStories ? { label: "Read Success Stories", href: "/success-stories/" } : undefined,
   },
   ctaVisual: { image: learnPortrait, layout: "learn" },

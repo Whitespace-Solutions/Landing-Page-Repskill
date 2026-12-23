@@ -48,7 +48,7 @@ Secara visual, stage 01–04 memakai Amber Gold (dot/garis), sedangkan stage 05 
 - Judul memakai Title Case dan **tidak diakhiri titik** ("From Expertise to Capability"). Titik di tengah judul tetap
   boleh ("Capture expertise. Build skills. Scale capability"). Keputusan 2026-10-07.
 - Eyebrow: UPPERCASE, 1–4 kata ("HOW REPSKILL WORKS").
-- CTA utama: **Book Demo** (tombol di form: "Request My Demo"; di Pricing: "Talk to Sales"). CTA sekunder: "Explore …", "See …", "View …".
+- CTA utama: **Book Demo** (pilih jadwal di kalender). **Talk to Us** = kirim pesan lewat email (`/enterprise/#talk`). CTA sekunder: "Explore …", "See …", "View …".
 - Jangan menulis angka/hasil customer yang belum terverifikasi. Pakai placeholder yang jelas ("Placeholder — publish with
   verified results only.").
 

@@ -4,12 +4,11 @@
  * klien lain cukup ditambahkan di `otherClients`. Simpan logonya di src/assets/clients/.
  */
 import type { StaticImageData } from "next/image";
-import whitespaceLogo from "@/assets/clients/whitespace.png";
 import { successStories } from "./success-stories";
 
 export type Client = { name: string; logo: StaticImageData; href?: string };
 
-const otherClients: Client[] = [{ name: "Whitespace Solutions", logo: whitespaceLogo }];
+const otherClients: Client[] = [];
 
 export const clients: Client[] = [
   ...successStories.map((s) => ({ name: s.name, logo: s.logo, href: `/success-stories/${s.slug}/` })),

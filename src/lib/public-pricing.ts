@@ -63,9 +63,9 @@ function parseFaq(v: unknown): PublishedPricing["faq"] {
         isRecord(i) &&
         typeof i.question === "string" &&
         typeof i.answer === "string" &&
-        i.question &&
-        i.answer
-          ? { question: i.question, answer: i.answer }
+        i.question.trim() &&
+        i.answer.trim()
+          ? { question: i.question.trim(), answer: i.answer.trim() }
           : null,
       )
     : [null];
@@ -84,7 +84,7 @@ function parse(body: unknown): PricingResult {
   }
   const plans = body.plans.map(parsePlan);
   const topups = body.topups.map((t) =>
-    isRecord(t) && isNum(t.credits) && isNum(t.priceIdr)
+    isRecord(t) && isNum(t.credits) && t.credits > 0 && isNum(t.priceIdr)
       ? { credits: t.credits, priceIdr: t.priceIdr }
       : null,
   );

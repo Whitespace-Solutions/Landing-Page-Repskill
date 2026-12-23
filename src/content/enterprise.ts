@@ -5,10 +5,8 @@
  */
 import dashboardShot from "@/assets/images/app/team-roleplays.webp";
 import { contactEmail } from "@/config/site";
+import { talkToUs } from "./navigation";
 import type { FaqData, Link, MessageFormData, PageHeroData } from "./types";
-
-/** Pesan lewat email, sengaja terpisah dari Book Demo (pilih jadwal di kalender). */
-const talk: Link = { label: "Talk to Us", href: "/enterprise/#talk" };
 
 export const enterpriseBand = {
   title: "Need Repskill built around your company?",
@@ -49,7 +47,7 @@ export const enterprisePage: {
     title: "Repskill, Built Around Your Company",
     highlight: "Your Company",
     lead: "For sales organizations that need more than a standard subscription. The team that builds Repskill adapts it to your process, rolls it out with you, and maintains it.",
-    primary: talk,
+    primary: talkToUs,
     secondary: { label: "View Pricing", href: "/pricing/" },
     visual: {
       type: "screenshot",
