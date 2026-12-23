@@ -15,9 +15,9 @@ const PANEL = "overflow-hidden rounded-panel border border-line bg-white";
 
 /**
  * Satu panel putih langsung di bawah hero (tanpa judul terlihat), dibagi kolom dengan garis tipis: Monthly · Annual
- * (langganan) · Add-on credits. Mulai `lg` berjejer; di bawahnya bertumpuk. Harga dimuat dari backend di browser
- * (`src/lib/public-pricing.ts`); selama memuat tampil kerangka, dan bila belum ada harga yang dipublikasikan atau
- * backend gagal, panel diganti kartu Book a demo dengan alasan sebenarnya. Warna minimal: hanya tombol paket `badge`
+ * (langganan) · Add-on credits. Mulai `lg` berjejer; di bawahnya bertumpuk. Harga dimuat dari backend saat build dan
+ * sekali lagi di browser (`src/lib/public-pricing.ts`); selama memuat tampil harga dari build, atau kerangka bila build
+ * tidak membawanya. Bila belum ada harga yang dipublikasikan atau backend gagal, panel diganti kartu Book a demo dengan alasan sebenarnya. Warna minimal: hanya tombol paket `badge`
  * (Annual) yang oranye.
  */
 export function PricingPlans() {
@@ -53,7 +53,8 @@ function ReadyPlans({ result }: { result: Extract<PricingResult, { status: "read
       {plans.map((plan) => (
         <PlanColumn key={plan.name} plan={plan} />
       ))}
-      {addOn && <TokenAddOnCard addOn={addOn} />}
+      {/* key: pilihan paket kembali ke awal bila daftar terbaru berbeda dari yang dibangun */}
+      {addOn && <TokenAddOnCard key={addOn.options.map((o) => o.credits).join()} addOn={addOn} />}
     </Reveal>
   );
 }

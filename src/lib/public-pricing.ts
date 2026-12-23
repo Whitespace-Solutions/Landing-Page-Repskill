@@ -1,7 +1,8 @@
 /**
  * Harga paket dibaca langsung dari backend Repskill: `GET /api/public/pricing`, daftar harga yang Super Admin
- * publikasikan di Plans & prices. Tidak ada angka harga di situs ini, jadi tidak ada salinan kedua yang bisa basi.
- * Situs ini static export, jadi harga dimuat di browser; mengubah harga di Super Admin langsung tampil tanpa rebuild.
+ * publikasikan di Plans & prices. Tidak ada angka harga di kode situs ini. Harga dimuat dua kali: saat build, supaya ada
+ * di HTML untuk mesin pencari, lalu di browser, supaya perubahan di Super Admin langsung tampil bagi pengunjung tanpa
+ * rebuild. Angka di HTML sendiri baru berubah saat deploy berikutnya.
  *
  * Bila belum ada daftar yang dipublikasikan atau backend gagal, hasilnya `unavailable` dengan alasan sebenarnya
  * (halaman menampilkan jalur Book a demo, bukan angka lama).
