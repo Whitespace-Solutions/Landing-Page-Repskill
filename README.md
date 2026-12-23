@@ -135,7 +135,7 @@ Caddy memakai `Caddyfile`). Project Railway: **repskill-landing**, service **lan
 
 - Variable service `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_LOGIN_URL`, `NEXT_PUBLIC_FORM_ENDPOINT`, `NEXT_PUBLIC_WEB3FORMS_KEY`
   dipakai saat build (sama dengan GitHub variable di atas). Ubah variable lalu **redeploy**, karena nilainya ditanam saat build.
-- Harga di `/pricing/` tidak ada di kode: dimuat di browser dari `GET https://app.repskill.ai/api/public/pricing` (daftar harga yang Super Admin publikasikan). Untuk menunjuk ke backend lain (mis. staging) isi `NEXT_PUBLIC_PRICING_API_URL` saat build atau dev; belum ada harga yang dipublikasikan = halaman menampilkan Talk to Us.
+- Harga di `/pricing/` tidak ada di kode: dimuat dari `GET https://app.repskill.ai/api/public/pricing` (daftar harga yang Super Admin publikasikan), sekali saat build (supaya ada di HTML untuk mesin pencari) dan sekali di browser (supaya pengunjung selalu melihat harga terbaru). Setelah harga diubah, deploy ulang supaya angka di HTML ikut berubah. Backend tidak terjangkau saat build = build tetap jalan, HTML tanpa angka. Untuk menunjuk ke backend lain (mis. staging) isi `NEXT_PUBLIC_PRICING_API_URL` saat build atau dev; belum ada harga yang dipublikasikan = halaman menampilkan Talk to Us.
 - Deploy manual dari komputer: `railway up --service landing`.
 - Jalankan container lokal: `docker build -t repskill-web . && docker run -p 8080:8080 repskill-web`.
 

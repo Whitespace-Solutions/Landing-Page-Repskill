@@ -7,20 +7,31 @@ import { fetchPublicPricing, type PricingResult } from "@/lib/public-pricing";
 
 const PricingContext = createContext<PricingResult | null>(null);
 
-/** Hasil `GET /api/public/pricing`; `null` selama memuat. */
+/** Hasil `GET /api/public/pricing`; `null` selama memuat bila build tidak membawa harga. */
 export const usePublicPricing = () => useContext(PricingContext);
 
-/** Satu kali muat untuk seluruh halaman Pricing: kartu harga dan tanya-jawab membaca jawaban yang sama. */
-export function PricingData({ children }: { children: ReactNode }) {
-  const [result, setResult] = useState<PricingResult | null>(null);
+/** Batas tunggu harga terbaru, supaya harga dari saat build tidak bertahan di layar bila backend menggantung. */
+const LIVE_TIMEOUT_MS = 15_000;
+
+/**
+ * Satu kali muat untuk seluruh halaman Pricing: kartu harga dan tanya-jawab membaca jawaban yang sama. `initial` = harga
+ * dari saat build, tampil sampai jawaban terbaru datang; jawaban itu selalu menggantikannya, juga bila gagal.
+ */
+export function PricingData({ initial, children }: { initial: PricingResult | null; children: ReactNode }) {
+  const [result, setResult] = useState(initial);
 
   useEffect(() => {
     const controller = new AbortController();
+    const timeout = setTimeout(
+      () => controller.abort(new DOMException("it took too long to answer", "TimeoutError")),
+      LIVE_TIMEOUT_MS,
+    );
     fetchPublicPricing(controller.signal)
       .then(setResult)
       .catch((err: unknown) => {
         if (!(err instanceof DOMException && err.name === "AbortError")) throw err;
-      });
+      })
+      .finally(() => clearTimeout(timeout));
     return () => controller.abort();
   }, []);
 
