@@ -58,15 +58,15 @@ export type FeaturePage = {
 
 export const practicePage: FeaturePage = {
   metadata: {
-    title: "Practice — AI Sales Roleplay & Reflection",
+    title: "AI Sales Role Play in Bahasa Indonesia and English",
     description:
-      "Rehearse the meeting before it happens with an AI buyer that knows your products, review the real one after it happens, and score every call on clear criteria, including your own.",
+      "Reps sell to an AI buyer out loud, in Bahasa Indonesia or English, then see a score, what to fix first, and the moment in the call where it happened.",
   },
   hero: {
     eyebrow: "Features · Practice & Reflect",
     title: "Practice Before It Matters",
     highlight: "Before It Matters",
-    lead: "Rehearse the meeting before it happens, with an AI buyer that knows your products. Review the real one after it happens. Every call is scored on clear sales criteria, plus the ones you add from your playbook.",
+    lead: "Rehearse the meeting before it happens, with an AI buyer that knows your products. Review the real one after it happens. Every call your reps lead is scored on clear sales criteria, plus the ones you add from your playbook.",
     visual: {
       type: "persona-scene",
       image: practicePortrait,
@@ -210,9 +210,9 @@ export const practicePage: FeaturePage = {
 
 export const capturePage: FeaturePage = {
   metadata: {
-    title: "Capture Knowledge — Extraction Studio",
+    title: "Capture Your Top Sales Reps' Knowledge With AI",
     description:
-      "Interview your top performers, turn any file into review-ready content, and approve everything before your team or the AI uses it.",
+      "An AI interviews your best salespeople by voice and drafts articles from what they say. A content manager approves each one before anyone uses it.",
   },
   hero: {
     eyebrow: "Features · Capture Knowledge",
@@ -324,9 +324,9 @@ export const capturePage: FeaturePage = {
 
 export const learnPage: FeaturePage = {
   metadata: {
-    title: "Learn Knowledge — Knowledge Universe & Learning Path",
+    title: "Sales Learning Paths and AI Chat on Your Own Playbook",
     description:
-      "Your playbook in one place, an AI chat grounded in your company's knowledge, and learning paths with tests and graded roleplays.",
+      "Reps get answers from your approved knowledge with the source shown, and follow learning paths with tests and graded role plays.",
   },
   hero: {
     eyebrow: "Features · Learn Knowledge",
