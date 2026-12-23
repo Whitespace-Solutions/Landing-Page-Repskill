@@ -87,7 +87,7 @@ export type MockupData =
   | {
       /** Layar aplikasi berurutan (WebP di `src/assets/images/app/`), lihat `ProductTour` */
       type: "tour";
-      steps: { label: string; image: StaticImageData; alt: string }[];
+      steps: TourStep[];
     }
   | {
       /** Pemakaian token per area, meniru kartu "Where tokens go" di halaman Team tokens platform */
@@ -106,6 +106,11 @@ export type MockupData =
       /** Deskripsi isi screenshot untuk pembaca layar */
       alt: string;
     };
+
+/** Satu layar aplikasi (daftarnya di `screens.ts`). `phone` = versi persegi untuk layar kecil; tanpa ini `image` dipotong dari kiri atas. */
+export type AppScreenData = { image: StaticImageData; phone?: StaticImageData; alt: string };
+
+export type TourStep = AppScreenData & { label: string };
 
 export type PageHeroData = {
   eyebrow: string;

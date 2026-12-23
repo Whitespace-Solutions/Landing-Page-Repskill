@@ -3,19 +3,21 @@
 import { motion, useTransform } from "motion/react";
 import type { Pointer } from "@/components/motion/parallax";
 import { Wireframe } from "@/components/ui/wireframe";
+import { cn } from "@/lib/cn";
 
 /**
  * Inti ilustrasi hero: cahaya oranye berdenyut, ring orbit, dan wireframe oranye yang berputar pelan + "bernapas",
- * bergeser mengikuti kursor (parallax). `center` (opsional) tampil di tengah wireframe, tidak ikut berputar.
+ * bergeser mengikuti kursor (parallax). `front` (opsional) tampil di depan wireframe, tidak ikut berputar, dan boleh
+ * lebih tinggi dari lingkarannya (wadah ikut memanjang).
  * `children` = elemen yang melayang di sekelilingnya (posisi % dari wadah ini, pakai `Floating`).
- * Dipakai `HeroOrb` (Home, logo Repskill + foto) dan `ClientOrb` (Success Stories, logo klien). Dekoratif.
+ * Dipakai `HeroOrb` (Home, layar panggilan live) dan `ClientOrb` (Success Stories, logo klien). Dekoratif.
  */
 export function Orb({
   mx,
   my,
-  center,
+  front,
   children,
-}: Pointer & { center?: React.ReactNode; children?: React.ReactNode }) {
+}: Pointer & { front?: React.ReactNode; children?: React.ReactNode }) {
   const wx = useTransform(mx, (v) => v * 24);
   const wy = useTransform(my, (v) => v * 24);
 
@@ -36,14 +38,21 @@ export function Orb({
         <ellipse cx="200" cy="200" rx="70" ry="194" stroke="currentColor" strokeOpacity={0.16} />
       </svg>
 
-      <motion.div className="relative z-1 w-[64%] sm:w-[min(72%,332px)]" style={{ x: wx, y: wy }}>
+      <motion.div
+        className={cn(
+          "relative z-1 [grid-area:1/1]",
+          // Di belakang `front` wireframe dibesarkan supaya tetap terlihat di kiri-kanannya
+          front ? "w-full max-w-[440px] opacity-45" : "w-[64%] sm:w-[min(72%,332px)]",
+        )}
+        style={{ x: wx, y: wy }}
+      >
         <div className="motion-safe:animate-orb-spin">
           <div className="motion-safe:animate-orb-breathe">
             <Wireframe className="block h-auto w-full text-brand-orange" />
           </div>
         </div>
-        {center && <div className="absolute inset-0 grid place-items-center">{center}</div>}
       </motion.div>
+      {front && <div className="relative z-2 [grid-area:1/1]">{front}</div>}
 
       {children}
     </div>

@@ -15,6 +15,8 @@ export type NavLink = {
   kicker?: string;
   /** Ikon di sub menu (lihat `FeatureIcon`) */
   icon?: FeatureIconName;
+  /** Fitur di dalam halaman ini (tautan ke bagiannya), tampil sebagai daftar di menu Features */
+  parts?: { label: string; href: string }[];
 };
 
 export type NavItem = NavLink & {
@@ -25,7 +27,7 @@ export type NavItem = NavLink & {
   layout?: "row";
 };
 
-// Urutan baku alur produk: Capture → Learn → Practice.
+// Urutan baku alur produk: Capture → Learn → Practice → Reflect. Tiap anchor di `parts` harus sama dengan `id` section di features.ts.
 export const features: NavLink[] = [
   {
     kicker: "CAPTURE",
@@ -33,6 +35,11 @@ export const features: NavLink[] = [
     label: "Capture Knowledge",
     href: "/features/capture-knowledge/",
     description: "Capture and structure the expertise of your best people.",
+    parts: [
+      { label: "Extraction Studio", href: "/features/capture-knowledge/#extraction-studio" },
+      { label: "Add Content", href: "/features/capture-knowledge/#add-content" },
+      { label: "Content Approval", href: "/features/capture-knowledge/#content-approval" },
+    ],
   },
   {
     kicker: "LEARN",
@@ -40,13 +47,23 @@ export const features: NavLink[] = [
     label: "Learn Knowledge",
     href: "/features/learn-knowledge/",
     description: "Turn approved company knowledge into structured learning.",
+    parts: [
+      { label: "Knowledge Universe", href: "/features/learn-knowledge/#knowledge-universe" },
+      { label: "AI Chat", href: "/features/learn-knowledge/#chat" },
+      { label: "Learning Path", href: "/features/learn-knowledge/#learning-path" },
+    ],
   },
   {
     kicker: "PRACTICE & REFLECT",
     icon: "practice",
     label: "Practice",
     href: "/features/practice/",
-    description: "Roleplay real sales situations with AI, then reflect and improve.",
+    description: "Role play real sales calls with AI, then reflect and improve.",
+    parts: [
+      { label: "AI Role Play", href: "/features/practice/#ai-role-play" },
+      { label: "Reflection Studio", href: "/features/practice/#reflection-studio" },
+      { label: "Team Dashboard", href: "/features/practice/#team-dashboard" },
+    ],
   },
 ];
 

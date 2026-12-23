@@ -46,9 +46,8 @@ animasi khusus, misalnya visual hero.
 
 - **Hero Home:** eyebrow, judul, paragraf, dan tombol masuk berurutan (fade + naik). Ilustrasi `HeroOrb` masuk dengan fade +
   skala 0.9 → 1 (0.9 dtk, jeda 0.25 dtk), lalu terus bergerak pelan: wireframe berputar dan "bernapas", glow berdenyut,
-  dua heksagon garis melayang sambil berputar sedikit (`animate-hex-float`, 9 / 7.5 dtk). Logo Repskill di tengah
-  **tidak ikut berputar**, hanya naik-turun pelan (`animate-float-soft`, 7 dtk, 10px). Tiga foto + kartu Capture / Learn /
-  Practice juga `animate-float-soft` dengan durasi berbeda (8 / 9.5 / 8.5 dtk). Dengan mouse, semua elemen bergeser
+  dua heksagon garis melayang sambil berputar sedikit (`animate-hex-float`, 9 / 7.5 dtk). Ponsel di depannya **diam**
+  supaya teksnya terbaca; dua kartu keterangan `animate-float-soft` (8 / 9.5 dtk). Dengan mouse, wireframe, kartu, dan heksagon bergeser
   mengikuti kursor dengan kedalaman berbeda (parallax, spring `stiffness 60, damping 20`). Parallax mati di layar sentuh dan saat "reduce motion"; animasi CSS memakai
   `motion-safe:` sehingga ikut berhenti.
 - **Parallax + melayang (`src/components/motion/parallax.tsx`):** `usePointerParallax()` memberi `mx`/`my` dan handler
