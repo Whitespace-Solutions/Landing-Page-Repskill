@@ -162,7 +162,7 @@ export const pricingPage: {
       {
         question: "What uses the most credits?",
         answer:
-          "Voice role plays. A live voice call usually uses more credits than a chat answer or a written draft, and a longer call uses more than a short one.",
+          "Live voice calls, such as voice role plays and voice interviews. A live voice call usually uses more credits than a chat answer or a written draft, and a longer call uses more than a short one.",
       },
       {
         question: "What happens when we run out of credits?",
