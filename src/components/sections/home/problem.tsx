@@ -5,9 +5,9 @@ import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { problemSection } from "@/content/home";
 
-/** Section masalah di Home: tiga kartu "where it hurts" lalu satu kalimat penutup. */
+/** Section masalah di Home: tiga kartu "where it hurts" lalu panel "the usual fixes don't stick". */
 export function Problem() {
-  const { pains, closing, ...header } = problemSection;
+  const { pains, fixesLabel, fixes, closing, ...header } = problemSection;
 
   return (
     <Section id="problem" tone="white">
@@ -26,8 +26,34 @@ export function Problem() {
         ))}
       </Stagger>
 
-      <Reveal className="mt-8 lg:mt-10">
-        <p className="text-h3 text-balance text-brand-grey max-lg:text-center">
+      <Reveal className="mt-4 rounded-card border border-line bg-white p-6 sm:p-7">
+        <span className="text-caption font-bold tracking-[0.12em] text-brand-charcoal">{fixesLabel}</span>
+        <ul className="mt-4 grid gap-4 md:grid-cols-3">
+          {fixes.map((fix) => (
+            <li key={fix.label} className="flex gap-3">
+              <span className="flex size-7 flex-none items-center justify-center rounded-full bg-surface text-brand-charcoal">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </span>
+              <span className="flex flex-col gap-0.5">
+                <span className="text-sm font-semibold text-brand-charcoal">{fix.label}</span>
+                <span className="font-bold text-brand-grey">{fix.verdict}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 border-t border-line pt-5 text-h3 text-brand-grey">
           <HighlightText text={closing.text} highlight={closing.highlight} />
         </p>
       </Reveal>

@@ -80,7 +80,7 @@ Foto orang di situasi kerja (tim sales, coaching), pencahayaan natural, tanpa fi
   versi bertumpuk dengan ukuran teks tetap (px). Untuk mengubah posisi, ubah angka `cqw`/`%` di `PersonaSceneMockup`.
   Foto dan isi per halaman: Capture = pria dengan laptop (`cta/learn-portrait`), kartu kutipan top performer; Learn =
   wanita dengan laptop (`cta/capture-portrait`), kartu AI Chat + sumber, pop-up Learning Path & Test passed; Practice =
-  wanita berhijab dengan tablet (`cta/practice-portrait`), kartu AI buyer + coach tip, pop-up Live roleplay & Scorecard.
+  wanita berhijab dengan tablet (`cta/practice-portrait`), kartu AI buyer + coach tip, pop-up Live role play & Scorecard.
   Kartu (`SceneQuote`) diisi data: `badge` (teks di lingkaran), `kicker`, `role`, `parts`, `quoted`, `footerLabel`, `tags`.
   Ikon pop-up: `mic` · `document` · `path` · `check` · `chart`. Jaga `role` cukup pendek agar satu baris.
 - **CTA halaman fitur (`VisualCta`):** potret heksagon besar (sumber sama: `Image Capture.png`, `Image Learn.png`,

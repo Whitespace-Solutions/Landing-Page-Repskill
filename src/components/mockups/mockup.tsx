@@ -592,7 +592,7 @@ const POPUP_ICONS: Record<
   Extract<MockupData, { type: "persona-scene" }>["popups"][number]["icon"],
   React.ReactNode
 > = {
-  // Mikrofon: wawancara/roleplay suara
+  // Mikrofon: wawancara/role play suara
   mic: (
     <>
       <rect x="9" y="3" width="6" height="11" rx="3" />

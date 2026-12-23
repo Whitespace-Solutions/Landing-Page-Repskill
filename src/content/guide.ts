@@ -233,7 +233,7 @@ export const guides: Guide[] = [
               {
                 type: "steps",
                 items: [
-                  "**Team** — people with an overdue path or who never practiced come first. **Remind** nudges them about an overdue path.",
+                  "**Team** — people with an overdue path or who never practiced come first. **Remind** nudges your own reports, and people you assigned, about an overdue or stalled path.",
                   "**Learning paths** — how each path is going.",
                   "**Role plays** — finished practice calls, each compared with the previous attempt.",
                   "**Monthly report** — each person's month, which you can export as a PDF.",
@@ -342,8 +342,8 @@ export const guides: Guide[] = [
                 items: [
                   "Open **Learning Path**. Paths assigned to you show a due date, in red when it has passed.",
                   "Open the path and continue from the first item you haven't finished.",
-                  "Mark each item done to count it. A lock shows what to finish first.",
-                  "Finish the test or the graded role play to complete the module.",
+                  "Mark readings and videos done to count them. A lock shows what to finish first.",
+                  "Pass the test or the graded role play to complete that item.",
                 ],
               },
             ],
@@ -451,7 +451,7 @@ export const guides: Guide[] = [
                 type: "steps",
                 items: [
                   "**Your rating** — Strong, Solid, Fair, or Needs work, with how many criteria passed. When you have an earlier sales call, it also says whether you're up, steady, or down.",
-                  "**Fix first** and **Keep doing** — the few points that matter most, each linked to the moment in the call.",
+                  "**Fix first** and **Keep doing** — the few points that matter most, usually with the moment in the call.",
                   "**Scorecard** — every criterion, passed or not, and what to say next time.",
                   "**Key moments** — objections and buying signals in time order, with what was said and a better way.",
                   "**Find what fixes these gaps** — the knowledge in your library that closes the gap.",

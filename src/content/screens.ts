@@ -28,6 +28,7 @@ import practiceScenario from "@/assets/images/app/practice-scenario.webp";
 import reflectionResult from "@/assets/images/app/reflection-result.webp";
 import reflectionResultPhone from "@/assets/images/app/reflection-result-phone.webp";
 import reflectionScorecard from "@/assets/images/app/reflection-scorecard.webp";
+import reflectionScorecardPhone from "@/assets/images/app/reflection-scorecard-phone.webp";
 import teamDashboard from "@/assets/images/app/team-dashboard.webp";
 import teamDashboardPhone from "@/assets/images/app/team-dashboard-phone.webp";
 import teamRoleplays from "@/assets/images/app/team-roleplays.webp";
@@ -70,7 +71,7 @@ export const screens = {
   path: {
     image: learnPath,
     phone: learnPathPhone,
-    alt: "Repskill Learning Path: a reading and a video finished, then a test and a graded role play still to do, due in 5 days.",
+    alt: "Repskill Learning Path: a reading and a video finished, then a test and a graded role play still to do, with a due date.",
   },
   aiCustomer: {
     image: practiceAiCustomer,
@@ -106,7 +107,8 @@ export const screens = {
   },
   reflectionScorecard: {
     image: reflectionScorecard,
-    alt: "Repskill Reflection Studio scorecard: each criterion marked pass or fail next to the transcript of the call.",
+    phone: reflectionScorecardPhone,
+    alt: "Repskill Reflection Studio scorecard: 11 of 15 sales criteria passed, grouped from opening to closing, each marked pass or fail.",
   },
   team: {
     image: teamDashboard,

@@ -81,7 +81,7 @@ export const practicePage: FeaturePage = {
       body: "It is a real voice conversation. You sell, the AI plays a buyer who pushes back, and your call gets a score.",
       points: [
         "Speak out loud in Bahasa Indonesia or English",
-        "Buyers know your playbook, not the grading rules",
+        "Buyers draw on your own articles, not a generic script",
         "Switch seats: you play the customer, the AI plays the sales rep",
         "See what to fix first and the exact moment it happened",
       ],
@@ -191,7 +191,7 @@ export const capturePage: FeaturePage = {
       },
       popups: [
         { icon: "mic", label: "Extraction Studio", text: "Voice interview in progress", live: true },
-        { icon: "document", label: "Draft article ready", text: "Sent to Content Manager for review" },
+        { icon: "document", label: "Draft article ready", text: "Sent to a content manager for review" },
       ],
     },
   },

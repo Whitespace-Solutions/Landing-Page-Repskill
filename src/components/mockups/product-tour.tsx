@@ -59,11 +59,14 @@ export function AppScreen({
     <ExpandableMedia
       label={alt}
       expanded={
-        <Image
-          src={image}
-          alt={alt}
-          className="h-auto max-h-full w-auto max-w-full rounded-card bg-white object-contain shadow-pop"
-        />
+        <picture className="contents">
+          {phone && <source media={frames.sm.phoneMedia} srcSet={phone.src} />}
+          <Image
+            src={image}
+            alt={alt}
+            className="h-auto max-h-full w-auto max-w-full rounded-card bg-white object-contain shadow-pop"
+          />
+        </picture>
       }
     >
       <div

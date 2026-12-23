@@ -49,7 +49,7 @@ export type MockupData =
       meta?: string;
       items: {
         name: string;
-        /** mis. "14 roleplays · On track" */
+        /** mis. "14 role plays · On track" */
         meta: string;
         band: string;
         /** mis. "↗ Improving" */
@@ -133,7 +133,7 @@ export type FeatureBlockData = {
   points?: string[];
   link?: Link;
   visual: MockupData;
-  /** Lanjutan blok sebelumnya di halaman fitur: latar & sisi visual sama, tanpa jarak atas penuh (mis. You vs AI setelah Scenario Studio) */
+  /** Lanjutan blok sebelumnya di halaman fitur: latar & sisi visual sama, tanpa jarak atas penuh (mis. Scenario Studio setelah AI Role Play) */
   continued?: boolean;
 };
 

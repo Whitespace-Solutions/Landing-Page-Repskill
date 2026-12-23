@@ -4,9 +4,10 @@ import captureImage from "@/assets/images/hero/capture-woman.png";
 import learnImage from "@/assets/images/hero/learn-man.png";
 import practiceImage from "@/assets/images/hero/practice-woman.png";
 import type { DuoIconName } from "@/components/ui/duo-icon";
+import type { ScreenCard } from "@/components/mockups/screen-pair";
 import type { FeatureIconName } from "@/components/ui/feature-icon";
 import { screens } from "./screens";
-import type { AppScreenData, CtaData, FaqData } from "./types";
+import type { CtaData, FaqData } from "./types";
 
 export const heroHeadline = {
   /** Baris pertama, lalu kata yang selalu satu baris dengan kata bergantian (mulai layar xl) */
@@ -35,7 +36,7 @@ export const clientsSection = {
   title: "Trusted by sales teams building capability",
 };
 
-/** Section masalah (sales deck, slide 2–4): tiga hal yang rusak. Perbandingan dengan cara biasa ada di Pricing. */
+/** Section masalah (sales deck, slide 2–4): tiga hal yang rusak + kenapa cara biasa tidak menempel. */
 export const problemSection = {
   eyebrow: "The Problem",
   title: "The gap between top reps and the rest is costing you sales",
@@ -58,6 +59,12 @@ export const problemSection = {
       body: "When a top rep leaves, their know-how leaves too.",
     },
   ] satisfies { icon: DuoIconName; title: string; body: string }[],
+  fixesLabel: "WHY THE USUAL FIXES FAIL",
+  fixes: [
+    { label: "Classroom training", verdict: "Easy to forget and hard to use." },
+    { label: "Role play with coworkers", verdict: "Awkward, rare, and never scored." },
+    { label: "Generic AI", verdict: "Sounds smart but doesn't know the business." },
+  ],
   closing: {
     text: "Selling is a skill, and you get better by practice, not by reading more.",
     highlight: "practice",
@@ -83,12 +90,14 @@ export const solutionSection = {
       screens: [
         {
           name: "Extraction Studio",
-          body: "The AI interviews your top rep by voice and writes the draft, so nobody has to write a document.",
+          title: "The AI interviews your best rep",
+          body: "It asks by voice and writes the draft, so nobody has to write a document.",
           screen: screens.interview,
         },
         {
           name: "Content Approval",
-          body: "A content manager checks each article before your team or the AI can use it.",
+          title: "Nothing goes live unchecked",
+          body: "A content manager approves each article before your team or the AI can use it.",
           screen: screens.approval,
         },
       ],
@@ -101,12 +110,14 @@ export const solutionSection = {
       screens: [
         {
           name: "AI Chat",
-          body: "Reps ask in plain language and see which company article the answer came from.",
+          title: "Reps ask, your knowledge answers",
+          body: "They see which company article the answer came from.",
           screen: screens.chat,
         },
         {
           name: "Learning Path",
-          body: "Articles, videos, tests, and a graded role play in one path, with a due date.",
+          title: "A short course that ends in practice",
+          body: "Articles, videos, a test, and a graded role play in one path.",
           screen: screens.path,
         },
       ],
@@ -119,13 +130,15 @@ export const solutionSection = {
       featured: true,
       screens: [
         {
-          name: "AI as Customer",
-          body: "The AI plays a buyer who pushes back. Your rep has to win them over, then gets a score.",
+          name: "AI as customer",
+          title: "The AI buys, your rep sells",
+          body: "It pushes back like a real buyer. After the call, your rep gets a score and what to fix first.",
           screen: screens.aiCustomer,
         },
         {
-          name: "AI as Sales Rep",
-          body: "Switch seats: your rep plays the customer and hears how the AI handles the same question.",
+          name: "AI as sales rep",
+          title: "The AI sells, your rep is the customer",
+          body: "Reps throw their hardest question at it and hear a good answer before they need one.",
           screen: screens.aiRep,
         },
       ],
@@ -138,12 +151,14 @@ export const solutionSection = {
       screens: [
         {
           name: "Reflection Studio",
-          body: "Upload a real sales meeting and see what to fix first, with the exact moment it happened.",
+          title: "Real meetings get feedback too",
+          body: "Upload a recording and see what to fix first, with the exact moment it happened.",
           screen: screens.reflection,
         },
         {
           name: "Team Dashboard",
-          body: "Managers see who practiced, how each call was rated, and who improved since last time.",
+          title: "Managers see who is improving",
+          body: "Who practiced, how each call was rated, and the change since last time.",
           screen: screens.teamRoleplays,
         },
       ],
@@ -158,7 +173,7 @@ type SolutionStep = {
   linkLabel: string;
   /** Panel gelap: hanya Practice, pembeda utama produk */
   featured?: boolean;
-  screens: { name: string; body: string; screen: AppScreenData }[];
+  screens: ScreenCard[];
 };
 
 /** Pembeda (sales deck, slide 23 & 26): dibangun untuk Indonesia, tata kelola kelas enterprise. */
@@ -181,7 +196,7 @@ export const differentiators = {
         },
         {
           title: "Your company's voice",
-          body: "AI features use your approved knowledge and follow the rules you set.",
+          body: "The AI uses the knowledge you approved and follows your rules, including what it must not say.",
         },
       ],
     },
@@ -198,7 +213,7 @@ export const differentiators = {
         },
         {
           title: "Practice is private by default",
-          body: "By default, only the rep can play their practice recordings. If your company turns listening on, reps are told before the call starts.",
+          body: "By default, only the rep can play their practice recordings, unless they share a copy. If your company turns listening on, reps are told before the call starts.",
         },
       ],
     },
@@ -237,9 +252,13 @@ export const homeFaq: FaqData = {
         "No. The AI can interview your top performers by voice and draft articles from what they say. You can also upload documents and videos you already have.",
     },
     {
+      question: "Do reps need to install anything?",
+      answer: "No. Repskill runs in the browser, on a computer or a phone.",
+    },
+    {
       question: "Can managers listen to practice calls?",
       answer:
-        "Not by default. Managers see ratings and transcripts, while the recording stays with the rep. If your company turns listening on, reps are told before the call starts.",
+        "Not by default. Managers see ratings and transcripts, while the recording stays with the rep unless they share it. If your company turns listening on, reps are told before the call starts.",
     },
     {
       question: "Can Repskill be customized for our company?",

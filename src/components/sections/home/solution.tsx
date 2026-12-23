@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AppScreen } from "@/components/mockups/product-tour";
+import { ScreenPair } from "@/components/mockups/screen-pair";
 import { Reveal } from "@/components/motion/reveal";
 import { ArrowRight } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
@@ -11,8 +11,7 @@ const { steps, sampleNote, ...header } = solutionSection;
 
 /**
  * "How it works" di Home: empat langkah yang semuanya langsung terlihat (tanpa tab), tiap langkah satu panel dengan dua
- * layar aplikasi. Panel Practice gelap karena itulah pembeda produk. Di bawah `sm` dua layarnya digeser ke samping
- * (yang kedua mengintip), supaya halaman tidak kepanjangan.
+ * layar aplikasi (`ScreenPair`). Panel Practice gelap karena itulah pembeda produk.
  */
 export function Solution() {
   return (
@@ -62,24 +61,7 @@ export function Solution() {
                 </Link>
               </div>
 
-              <ul className="mt-5 grid gap-4 max-sm:-mx-5 max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:auto-cols-[84%] max-sm:grid-flow-col max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-2 sm:grid-cols-2 lg:mt-7 lg:gap-6">
-                {step.screens.map(({ name, body, screen }) => (
-                  <li key={name} className="flex snap-start flex-col gap-4">
-                    <AppScreen {...screen} desktopFrom="lg" onDark={dark} />
-                    <div className="flex flex-col gap-1">
-                      <h4 className="font-bold">{name}</h4>
-                      <p
-                        className={cn(
-                          "text-[15px] leading-relaxed text-pretty",
-                          dark ? "text-line" : "text-brand-charcoal",
-                        )}
-                      >
-                        {body}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              <ScreenPair cards={step.screens} onDark={dark} />
             </Reveal>
           );
         })}
