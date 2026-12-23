@@ -5,7 +5,7 @@ import { HexOutline } from "@/components/ui/wireframe";
 import type { MockupData, Status } from "@/content/types";
 import { cn } from "@/lib/cn";
 import { ExpandableMedia } from "./expandable-media";
-import { VideoMockup } from "./video-mockup";
+import { ProductTour } from "./product-tour";
 
 /**
  * Ilustrasi mockup UI produk, dirender dari data konten (`MockupData`).
@@ -33,8 +33,8 @@ export function Mockup({ data }: { data: MockupData }) {
       return <PersonaSceneMockup {...data} />;
     case "structure":
       return <StructureMockup {...data} />;
-    case "video":
-      return <VideoMockup {...data} />;
+    case "tour":
+      return <ProductTour steps={data.steps} />;
     case "screenshot":
       return <ScreenshotMockup {...data} />;
     case "token-usage":
@@ -94,7 +94,7 @@ function TokenUsageMockup({ title, meta, items, action }: Extract<MockupData, { 
   );
 }
 
-/** Screenshot produk dalam bingkai yang sama dengan `VideoMockup`; bisa dibuka layar penuh. */
+/** Screenshot produk dalam bingkai yang sama dengan `ProductTour`; bisa dibuka layar penuh. */
 function ScreenshotMockup({ image, alt }: Extract<MockupData, { type: "screenshot" }>) {
   return (
     <ExpandableMedia

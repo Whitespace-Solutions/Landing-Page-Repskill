@@ -86,30 +86,16 @@ Foto orang di situasi kerja (tim sales, coaching), pencahayaan natural, tanpa fi
   `Image Practice.png`) disimpan sebagai WebP 560–600px (30–40 KB, tidak diperbesar dari aslinya) di `src/assets/images/cta/`.
   Foto CTA tiap halaman fitur sama dengan foto hero halaman itu (keputusan user 2026-10-21): Capture = pria dengan laptop
   (`cta/learn-portrait`), Learn = wanita dengan laptop (`cta/capture-portrait`), Practice = wanita berhijab (`cta/practice-portrait`).
-- **Rekaman layar produk (mockup `video`):** GIF dari user dikonversi ke MP4 H.264 (dipotong ke jendela aplikasi, tanpa
-  margin putih, tanpa suara) di `public/media/`, plus poster WebP dari frame pertama di `src/assets/images/mockups/`.
-  Jangan memakai GIF mentah: Reflection Studio 7,9 MB GIF → 1,4 MB MP4. Ditampilkan `VideoMockup` di kartu
-  `rounded-card border border-line shadow-float`, autoplay tanpa suara + loop hanya saat terlihat; saat "reduce motion"
-  tidak diputar dan kontrol muncul. Path di `src` tanpa basePath (ditambahkan otomatis). Isi `label` untuk pembaca layar.
-  Di `FeatureSplit`, section dengan video memakai kolom visual lebih lebar (1.35fr : 1fr) dan bingkai panel tipis
-  (`p-2 sm:p-3`). Potong juga elemen yang tidak boleh publik (mis. status bar browser berisi URL staging).
-  **Walkthrough MP4 yang sudah diedit** (dengan zoom/pan, mis. section di halaman Capture, Learn Knowledge, dan Practice) tidak dipotong:
-  cukup kompres ke 1280×720, H.264 CRF 26, `yuv420p`, `+faststart`, tanpa audio (±1,2–1,8 MB per 15 dtk). Nama file
-  `<fitur>-<layar>.mp4` + poster `<fitur>-<layar>-poster.webp`.
-- **Screenshot produk (mockup `screenshot`):** dipotong ke area fitur (tanpa sidebar navigasi aplikasi supaya teks
-  tetap terbaca), lebar 1400px WebP (±40 KB) di `src/assets/images/mockups/`; file asli di `docs/brand/screenshots/`.
-  Bingkai, kolom lebar, dan panel tipis sama dengan mockup `video`. Isi `alt` yang menjelaskan isi layar. Saat ini
-  tidak dipakai: section fitur yang punya rekaman produk memakai video walkthrough.
-- **Screenshot berganti di kartu kecil (`ScreenshotCarousel`):** dipotong ke area fitur dengan rasio ±2,1:1 (rasio kotak
-  pratinjau kartu The Solution di Home), lebar 800px WebP (±20–30 KB). Jangan sertakan data uji (mis. judul "Zz Validate…")
-  di area potongan, juga sorotan teks (blok seleksi biru): potong di bawahnya atau ambil ulang screenshot. Nama file
-  `<fitur>-<layar>.webp`, mis. `capture-extraction-studio`, `learn-ai-chat`, `practice-reflection-studio`.
+- **Layar aplikasi (mockup `tour`, tur produk di Home):** screenshot aplikasi yang sesungguhnya, 1600×1000 WebP (40–100 KB) di
+  `src/assets/images/app/`, ditampilkan `ProductTour` / `AppScreen`. Ambil pada viewport 1200×750 skala 2, lalu
+  potong menu samping dan bilah atas aplikasi (tidak bisa diklik di gambar, jadi hanya mengganggu; keputusan tim 2026-12-23). Nama orang, perusahaan, dan judul di dalamnya harus fiktif: jangan pernah memuat email, data klien, atau
+  judul uji (QA…). Hanya fitur yang sudah rilis. Ambil ulang bila tampilan aplikasi berubah.
+  Langkah maju sendiri satu putaran saja dan berhenti saat pengunjung memilih; tidak jalan saat "reduce motion".
+  Di ponsel gambar dipotong persegi dari kiri atas supaya teksnya terbaca; klik membuka layar penuh.
 - **Screenshot satu kartu/panel aplikasi** (mis. panel review Content Manager): potong tepat di dalam border kartunya,
   tanpa latar abu aplikasi dan tanpa border kartu itu sendiri, supaya bingkai `screenshot` situs jadi satu-satunya border.
   Tutup scrollbar aplikasi dengan warna latar kartu.
-- **Layar penuh:** semua mockup `screenshot` dan `video` otomatis bisa dibuka layar penuh (`ExpandableMedia`). Di dalam
-  lightbox, video diputar dengan kontrol. Karena aset 1400px, tampil tajam di layar biasa; untuk layar retina lebar,
-  siapkan versi lebih besar bila perlu.
+- **Layar penuh:** semua mockup `screenshot` dan `tour` bisa dibuka layar penuh (`ExpandableMedia`).
 - Static export tidak mengoptimasi gambar: perkecil dulu ke ±2× ukuran tampil (foto hero: lebar 340px, <150 KB).
 - `alt` deskriptif untuk foto yang membawa informasi; `alt=""` bila dekoratif (seperti di ilustrasi hero yang seluruhnya
   `aria-hidden`).

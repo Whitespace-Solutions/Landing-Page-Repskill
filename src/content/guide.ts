@@ -3,7 +3,8 @@
  * Sumber: halaman Guide di landing Whitespace Talent (versi EN), visual ditulis ulang sebagai mockup Repskill.
  * Teks `**tebal**` dirender sebagai huruf tebal.
  */
-import type { MockupData } from "./types";
+import { contactEmail } from "@/config/site";
+import type { MessageFormData, MockupData } from "./types";
 
 export type GuideBlock =
   | { type: "p"; text: string }
@@ -417,24 +418,29 @@ export const featureRequest = {
   label: "Request a Feature",
   title: "Request a Feature",
   lead: "Missing something, or have an idea that would help your team sell? Tell us. We read every request.",
-  fields: {
-    name: "Your Name",
-    email: "Work Email",
-    idea: "What should we build?",
-    ideaPlaceholder: "Describe the feature and why it would help your team…",
-  },
-  errors: {
-    name: "Please tell us who you are.",
-    email: "Please enter a valid work email.",
-    idea: "Please describe what you'd like us to build.",
-    ideaShort: "A little more detail would help.",
-  },
-  submit: "Send Request",
-  success: {
-    title: "Thanks, your request is noted",
-    body: "We read every request. If it shapes the roadmap, we'll follow up.",
-  },
-  error: "Something went wrong. Please try again in a moment.",
+  form: {
+    source: "repskill.ai/guide/feature-request",
+    type: "feature-request",
+    subject: "Feature request",
+    fields: {
+      name: "Your Name",
+      email: "Work Email",
+      message: "What should we build?",
+      messagePlaceholder: "Describe the feature and why it would help your team…",
+    },
+    errors: {
+      name: "Please tell us who you are.",
+      email: "Please enter a valid work email.",
+      message: "Please describe what you'd like us to build.",
+      messageShort: "A little more detail would help.",
+    },
+    submit: "Send Request",
+    success: {
+      title: "Thanks, your request is noted",
+      body: "We read every request. If it shapes the roadmap, we'll follow up.",
+    },
+    error: `Your request was not sent. Please try again, or email ${contactEmail}.`,
+  } satisfies MessageFormData,
 };
 
 /* ---------- helpers ---------- */

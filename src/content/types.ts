@@ -85,15 +85,9 @@ export type MockupData =
     }
   | { type: "structure"; title: string; status: string; fields: { label: string; value: string }[] }
   | {
-      /** Rekaman layar produk (MP4 di `public/media/`, diputar otomatis tanpa suara, berulang) */
-      type: "video";
-      /** Path di `public/`, tanpa basePath, mis. "/media/practice-reflection-studio.mp4" */
-      src: string;
-      poster: StaticImageData;
-      width: number;
-      height: number;
-      /** Deskripsi isi video untuk pembaca layar */
-      label: string;
+      /** Layar aplikasi berurutan (WebP di `src/assets/images/app/`), lihat `ProductTour` */
+      type: "tour";
+      steps: { label: string; image: StaticImageData; alt: string }[];
     }
   | {
       /** Pemakaian token per area, meniru kartu "Where tokens go" di halaman Team tokens platform */
@@ -106,7 +100,7 @@ export type MockupData =
       action?: string;
     }
   | {
-      /** Screenshot produk (WebP di `src/assets/images/mockups/`) */
+      /** Screenshot produk (WebP di `src/assets/images/app/`) */
       type: "screenshot";
       image: StaticImageData;
       /** Deskripsi isi screenshot untuk pembaca layar */
@@ -138,6 +132,8 @@ export type FeatureBlockData = {
   continued?: boolean;
 };
 
+export type FaqData = { eyebrow: string; title: string; items: { question: string; answer: string }[] };
+
 /** CTA penutup (`FinalCta`). `primary` default ke `primaryCta` (Book Demo). */
 export type CtaData = {
   eyebrow?: string;
@@ -147,6 +143,21 @@ export type CtaData = {
   body: string;
   primary?: Link;
   secondary?: Link;
+};
+
+/** Formulir pesan yang terkirim sebagai email ke tim (`MessageForm`). `fields.company` kosong = tanpa kolom perusahaan. */
+export type MessageFormData = {
+  /** Asal dan jenis pesan di email, mis. "repskill.ai/enterprise" */
+  source: string;
+  type: string;
+  /** Awal judul email; nama (dan perusahaan) pengirim ditambahkan di belakangnya */
+  subject: string;
+  fields: { name: string; email: string; company?: string; message: string; messagePlaceholder: string };
+  errors: { name: string; email: string; company?: string; message: string; messageShort: string };
+  submit: string;
+  consent?: string;
+  success: { title: string; body: string };
+  error: string;
 };
 
 export type Step = { name: string; message: string; tag?: string; href?: string };

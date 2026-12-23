@@ -1,18 +1,24 @@
 /** Konten halaman fitur, urut alur produk: Capture Knowledge → Learn Knowledge → Practice. */
 import type { StaticImageData } from "next/image";
+import captureExtraction from "@/assets/images/app/capture-extraction.webp";
+import captureUpload from "@/assets/images/app/capture-upload.webp";
+import captureApproval from "@/assets/images/app/capture-approval.webp";
+import captureGaps from "@/assets/images/app/capture-gaps.webp";
+import learnChat from "@/assets/images/app/learn-chat.webp";
+import learnChatSources from "@/assets/images/app/learn-chat-sources.webp";
+import learnKnowledge from "@/assets/images/app/learn-knowledge.webp";
+import learnPath from "@/assets/images/app/learn-path.webp";
+import practiceCreate from "@/assets/images/app/practice-create.webp";
+import practiceReady from "@/assets/images/app/practice-ready.webp";
+import practiceReview from "@/assets/images/app/practice-review.webp";
+import practiceScenario from "@/assets/images/app/practice-scenario.webp";
+import reflectionResult from "@/assets/images/app/reflection-result.webp";
+import reflectionScorecard from "@/assets/images/app/reflection-scorecard.webp";
+import teamDashboard from "@/assets/images/app/team-dashboard.webp";
+import teamRoleplays from "@/assets/images/app/team-roleplays.webp";
 import capturePortrait from "@/assets/images/cta/capture-portrait.webp";
 import learnPortrait from "@/assets/images/cta/learn-portrait.webp";
 import practicePortrait from "@/assets/images/cta/practice-portrait.webp";
-import captureAddContentPoster from "@/assets/images/mockups/capture-add-content-poster.webp";
-import captureContentManagerPoster from "@/assets/images/mockups/capture-content-manager-poster.webp";
-import captureExtractionStudioPoster from "@/assets/images/mockups/capture-extraction-studio-poster.webp";
-import learnAiChatPoster from "@/assets/images/mockups/learn-ai-chat-poster.webp";
-import learnKnowledgeUniversePoster from "@/assets/images/mockups/learn-knowledge-universe-poster.webp";
-import learnLearningPathPoster from "@/assets/images/mockups/learn-learning-path-poster.webp";
-import practiceReflectionStudioPoster from "@/assets/images/mockups/practice-reflection-studio-poster.webp";
-import practiceScenarioStudioPoster from "@/assets/images/mockups/practice-scenario-studio-poster.webp";
-import practiceTeamDashboardPoster from "@/assets/images/mockups/practice-team-dashboard-poster.webp";
-import practiceYouVsAiPoster from "@/assets/images/mockups/practice-you-vs-ai-poster.webp";
 import type { VisualCtaLayout } from "@/components/sections/shared/visual-cta";
 import type { FeatureKey } from "./success-stories";
 import type { CtaData, FeatureBlockData, PageHeroData } from "./types";
@@ -30,7 +36,7 @@ export const featureInfo: Record<
   learn: {
     label: "Learn Knowledge",
     href: "/features/learn-knowledge/",
-    tools: "Knowledge Universe · AI Chat · Learning Path",
+    tools: "Knowledge Universe · Chat · Learning Path",
     description: "Turn approved company knowledge into structured learning.",
   },
   practice: {
@@ -54,13 +60,13 @@ export const practicePage: FeaturePage = {
   metadata: {
     title: "Practice — AI Sales Roleplay & Reflection",
     description:
-      "Rehearse the meeting before it happens with an AI buyer that knows your products, review the real one after it happens, and score every call against your own playbook.",
+      "Rehearse the meeting before it happens with an AI buyer that knows your products, review the real one after it happens, and score every call on clear criteria, including your own.",
   },
   hero: {
     eyebrow: "Features · Practice & Reflect",
     title: "Practice Before It Matters",
     highlight: "Before It Matters",
-    lead: "Rehearse the meeting before it happens, with an AI buyer that knows your products. Review the real one after it happens. Every score traces back to your own playbook.",
+    lead: "Rehearse the meeting before it happens, with an AI buyer that knows your products. Review the real one after it happens. Every call is scored on clear sales criteria, plus the ones you add from your playbook.",
     visual: {
       type: "persona-scene",
       image: practicePortrait,
@@ -87,27 +93,38 @@ export const practicePage: FeaturePage = {
       id: "scenario-studio",
       eyebrow: "Scenario Studio",
       title: "Turn any sales meeting into a practice scenario",
-      body: "Describe the meeting in a sentence or two. AI sets the buyer, goal, and script.",
+      body: "Describe the meeting in a sentence or two. The AI fills in the buyer, the goal, and the rest of the setup.",
       points: [
-        "Pick the buyer persona and the goal of the call",
-        "Rewrite the script in one click",
-        "Or pick a ready-made, team-approved scenario",
+        "Pick the buyer's persona, mood, and the goal of the call",
+        "See what the call will be scored on before you start",
+        "Or start from a scenario your team already approved",
       ],
       visual: {
-        type: "video",
-        src: "/media/practice-scenario-studio.mp4",
-        poster: practiceScenarioStudioPoster,
-        width: 1280,
-        height: 720,
-        label:
-          "Screen recording of Repskill Scenario Studio: describing a product demo meeting, choosing a skeptical CFO buyer persona, and getting a ready scenario.",
+        type: "tour",
+        steps: [
+          {
+            label: "Start",
+            image: practiceScenario,
+            alt: "Repskill Scenario Studio: play the seller against an AI customer, or play the customer and challenge the AI.",
+          },
+          {
+            label: "Describe the meeting",
+            image: practiceCreate,
+            alt: "Repskill Create a scenario: the meeting described in two sentences, ready for the AI to fill in the steps.",
+          },
+          {
+            label: "Ready to run",
+            image: practiceReady,
+            alt: "Repskill A ready scenario: the criteria the call will be scored on, and the ways to run it: practice, challenge the AI, watch a demo call, or listen to a podcast.",
+          },
+        ],
       },
     },
     {
       id: "you-vs-ai",
       eyebrow: "You vs AI",
       title: "Practice the call live with an AI buyer before it counts",
-      body: "You play the rep. The AI plays a believable buyer who pushes back, then scores the call on your playbook.",
+      body: "You play the rep. The AI plays a believable buyer who pushes back, then scores the call on your criteria.",
       points: [
         "Practice out loud in Bahasa Indonesia or English",
         "Buyers know your playbooks, not the grading rules",
@@ -115,13 +132,14 @@ export const practicePage: FeaturePage = {
         "Get scored on your rubric and see what to say next",
       ],
       visual: {
-        type: "video",
-        src: "/media/practice-you-vs-ai.mp4",
-        poster: practiceYouVsAiPoster,
-        width: 1280,
-        height: 720,
-        label:
-          "Screen recording of Repskill You vs AI: starting a live practice sales call with the AI buyer, ending and scoring the session, and reviewing the transcript with what to improve.",
+        type: "tour",
+        steps: [
+          {
+            label: "Review",
+            image: practiceReview,
+            alt: "Repskill Practice review: 4 of 8 criteria passed, the transcript, what to fix first, and what to keep doing.",
+          },
+        ],
       },
       continued: true,
     },
@@ -137,33 +155,46 @@ export const practicePage: FeaturePage = {
         "Ask the AI anything about the session",
       ],
       visual: {
-        type: "video",
-        src: "/media/practice-reflection-studio.mp4",
-        poster: practiceReflectionStudioPoster,
-        width: 1280,
-        height: 720,
-        label:
-          "Screen recording of Repskill Reflection Studio: choosing the recording type, uploading a meeting, and reviewing a team meeting summary with topics, decisions, and action items.",
+        type: "tour",
+        steps: [
+          {
+            label: "Result",
+            image: reflectionResult,
+            alt: "Repskill Reflection Studio result for a sales call: 11 of 15 criteria passed, a summary, and what to fix first.",
+          },
+          {
+            label: "Scorecard",
+            image: reflectionScorecard,
+            alt: "Repskill Reflection Studio scorecard: each criterion marked pass or fail next to the transcript of the call.",
+          },
+        ],
       },
     },
     {
       id: "team-dashboard",
       eyebrow: "Team Dashboard",
       title: "Know where your team really stands",
-      body: "See every rep's practice count, band, and skill trend, and coach before it shows up in the pipeline.",
+      body: "See who practiced, how each call was rated, and who needs attention this week.",
       points: [
         "Assign learning paths with due dates and reminders",
-        "See who is improving and who has stalled",
+        "Compare each call with the previous attempt",
+        "Export a monthly report as PDF",
         "Supervisors see ratings, transcripts, and uploaded calls; practice recordings stay private unless your company allows listening",
       ],
       visual: {
-        type: "video",
-        src: "/media/practice-team-dashboard.mp4",
-        poster: practiceTeamDashboardPoster,
-        width: 1280,
-        height: 720,
-        label:
-          "Screen recording of Repskill Manage my team: the direct reports a supervisor assigns work to, and the roleplays the team finished, filtered by needs coaching, slipping, or improving.",
+        type: "tour",
+        steps: [
+          {
+            label: "Team",
+            image: teamDashboard,
+            alt: "Repskill Team Dashboard: people active today, overdue learning paths, and who needs attention.",
+          },
+          {
+            label: "Role plays",
+            image: teamRoleplays,
+            alt: "Repskill Team Dashboard role plays: each finished call with its rating and the change since the previous attempt.",
+          },
+        ],
       },
     },
   ],
@@ -222,13 +253,14 @@ export const capturePage: FeaturePage = {
         "Every insight becomes a draft article for review",
       ],
       visual: {
-        type: "video",
-        src: "/media/capture-extraction-studio.mp4",
-        poster: captureExtractionStudioPoster,
-        width: 1280,
-        height: 720,
-        label:
-          "Screen recording of Repskill Extraction Studio: choosing a free-form interview, starting a voice interview, and the AI capturing insights such as objection handling and best practices from a rep's answer.",
+        type: "tour",
+        steps: [
+          {
+            label: "Interview",
+            image: captureExtraction,
+            alt: "Repskill Extraction Studio: choose a free-form or a context-driven AI interview.",
+          },
+        ],
       },
     },
     {
@@ -237,18 +269,19 @@ export const capturePage: FeaturePage = {
       title: "Drop it in and let AI draft it for you to check",
       body: "Upload what you already have. AI turns it into review-ready articles and suggests the details.",
       points: [
-        "Documents, audio, and video, one by one or in bulk",
-        "Audio and video get a transcript and AI summary",
+        "Documents and videos, one by one or in bulk",
+        "Videos get a transcript and an AI summary",
         "Review every AI suggestion before you submit",
       ],
       visual: {
-        type: "video",
-        src: "/media/capture-add-content.mp4",
-        poster: captureAddContentPoster,
-        width: 1280,
-        height: 720,
-        label:
-          "Screen recording of Repskill Add Content: uploading a sales playbook PDF, the AI preparing a draft article, and the draft becoming ready to review.",
+        type: "tour",
+        steps: [
+          {
+            label: "Upload",
+            image: captureUpload,
+            alt: "Repskill Add Content: drop files, let the AI prepare drafts, then review and send them.",
+          },
+        ],
       },
     },
     {
@@ -263,13 +296,19 @@ export const capturePage: FeaturePage = {
         "Merge duplicates and keep the originals",
       ],
       visual: {
-        type: "video",
-        src: "/media/capture-content-manager.mp4",
-        poster: captureContentManagerPoster,
-        width: 1280,
-        height: 720,
-        label:
-          "Screen recording of Repskill Manage Content: opening the Content Library of published, draft, and unpublished items, then reviewing an article with options to change its topic or type or unpublish it.",
+        type: "tour",
+        steps: [
+          {
+            label: "Approval",
+            image: captureApproval,
+            alt: "Repskill Content Approval: sales articles submitted by contributors, each waiting for review.",
+          },
+          {
+            label: "Unanswered questions",
+            image: captureGaps,
+            alt: "Repskill Unanswered Questions: what reps asked in Chat that the content could not answer, with how often it was asked.",
+          },
+        ],
       },
     },
   ],
@@ -287,13 +326,13 @@ export const learnPage: FeaturePage = {
   metadata: {
     title: "Learn Knowledge — Knowledge Universe & Learning Path",
     description:
-      "Your playbook in one place, an AI chat grounded in your company's knowledge, and learning paths that end in a test or a graded roleplay.",
+      "Your playbook in one place, an AI chat grounded in your company's knowledge, and learning paths with tests and graded roleplays.",
   },
   hero: {
     eyebrow: "Features · Learn Knowledge",
     title: "Turn Knowledge Into Learning People Can Build On",
     highlight: "Learning",
-    lead: "A knowledge base and an e-learning platform in one place: your playbook, an AI chat grounded in your company's knowledge, and learning paths that end in real practice.",
+    lead: "A knowledge base and an e-learning platform in one place: your playbook, an AI chat grounded in your company's knowledge, and learning paths with tests and real practice.",
     visual: {
       type: "persona-scene",
       image: capturePortrait,
@@ -322,18 +361,19 @@ export const learnPage: FeaturePage = {
       body: "SOPs, playbooks, and demos in one place, so knowledge stays with the company.",
       points: [
         "Search in plain language",
-        "Articles, videos, and audio by department",
+        "Articles, videos, and audio in folders you control",
         "Powers learning paths, roleplays, and scorecards",
-        "Only approved content is ever visible",
+        "Your team sees only approved content",
       ],
       visual: {
-        type: "video",
-        src: "/media/learn-knowledge-universe.mp4",
-        poster: learnKnowledgeUniversePoster,
-        width: 1280,
-        height: 720,
-        label:
-          "Screen recording of Repskill Knowledge Universe: searching the knowledge base, browsing 49 resources across 17 topics, and opening Content & Campaigns to filter articles and SOPs.",
+        type: "tour",
+        steps: [
+          {
+            label: "Folders",
+            image: learnKnowledge,
+            alt: "Repskill Knowledge Universe: search, and company folders with who can see each one.",
+          },
+        ],
       },
     },
     {
@@ -342,39 +382,46 @@ export const learnPage: FeaturePage = {
       title: "An AI chat that knows your company",
       body: "Reps ask in plain language and get answers from your approved knowledge by default.",
       points: [
-        "Every answer shows its sources and confidence",
+        "Answers from your knowledge show their sources and how well they match",
         "General knowledge is clearly labeled",
         "Specialists like Negotiation Coach and ROI Advisor",
         "Speak or type in Bahasa Indonesia or English",
       ],
       visual: {
-        type: "video",
-        src: "/media/learn-ai-chat.mp4",
-        poster: learnAiChatPoster,
-        width: 1280,
-        height: 720,
-        label:
-          "Screen recording of Repskill AI Chat: picking a suggested question about what to check before sending a contract for approval, and getting a step-by-step answer from company knowledge.",
+        type: "tour",
+        steps: [
+          {
+            label: "Answer",
+            image: learnChat,
+            alt: "Repskill Chat: a step-by-step answer to how to handle a price objection.",
+          },
+          {
+            label: "Sources",
+            image: learnChatSources,
+            alt: "Repskill Chat: the sources behind the answer, each with a match level.",
+          },
+        ],
       },
     },
     {
       id: "learning-path",
       eyebrow: "Learning Path",
       title: "What every new hire must master",
-      body: "Assign a path built from your knowledge. Each module ends in a test or roleplay.",
+      body: "Assign a path built from your knowledge. Add a test or a graded roleplay to any module.",
       points: [
         "Content, tests, and graded roleplays in one path",
         "Due dates with automatic reminders",
         "Progress shows what to do next",
       ],
       visual: {
-        type: "video",
-        src: "/media/learn-learning-path.mp4",
-        poster: learnLearningPathPoster,
-        width: 1280,
-        height: 720,
-        label:
-          "Screen recording of Repskill Learning Path: opening an Objection Handling path assigned by the manager, viewing its modules, and reading the first item with an AI summary.",
+        type: "tour",
+        steps: [
+          {
+            label: "Path",
+            image: learnPath,
+            alt: "Repskill Learning Path: an objection handling path with its modules and progress.",
+          },
+        ],
       },
     },
   ],

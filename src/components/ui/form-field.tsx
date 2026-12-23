@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { flushSync } from "react-dom";
 import { cn } from "@/lib/cn";
 
 const control =
@@ -9,6 +10,14 @@ const controlState = (error?: string) =>
   error
     ? "border-brand-orange-deep focus:ring-brand-orange/20"
     : "border-line focus:border-brand-grey focus:ring-brand-amber/40";
+
+/** Tampilkan error, lalu pindahkan fokus ke kolom pertama yang salah (labelnya memuat pesan error, jadi ikut terbaca). */
+export function showErrors(form: HTMLFormElement, show: () => void) {
+  flushSync(show);
+  form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+}
+
+const focusOnMount = (el: HTMLElement | null) => el?.focus({ preventScroll: true });
 
 type BaseProps = {
   label: string;
@@ -159,7 +168,7 @@ export function FormError({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Tampilan sukses setelah formulir terkirim: centang amber + judul + teks. */
+/** Tampilan sukses setelah formulir terkirim: centang amber + judul + teks. Fokus pindah ke judulnya. */
 export function FormSuccess({
   title,
   body,
@@ -177,7 +186,6 @@ export function FormSuccess({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       className={cn("flex flex-col items-center justify-center gap-5 text-center", className)}
-      role="status"
     >
       <motion.span
         initial={{ scale: 0.5 }}
@@ -199,7 +207,9 @@ export function FormSuccess({
           <path d="M5 12l5 5L20 7" />
         </svg>
       </motion.span>
-      <h2 className="text-h3">{title}</h2>
+      <h2 ref={focusOnMount} tabIndex={-1} className="text-h3 outline-none">
+        {title}
+      </h2>
       <p className="text-brand-charcoal">{body}</p>
       {children}
     </motion.div>

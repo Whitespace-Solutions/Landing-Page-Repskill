@@ -7,6 +7,7 @@
  * (halaman menampilkan jalur Book a demo, bukan angka lama).
  */
 import type { PricingCopy, PricingPlan, TokenAddOn } from "@/content/pricing";
+import type { FaqData } from "@/content/types";
 
 /** Alamat backend; ganti lewat `NEXT_PUBLIC_PRICING_API_URL` (mis. staging) saat build atau dev. */
 export const PRICING_API_URL =
@@ -27,6 +28,8 @@ export type PublishedPricing = {
   ppnBps: number | null;
   plans: ApiPlan[];
   topups: { credits: number; priceIdr: number }[];
+  /** Tanya-jawab dari Super Admin; tidak ada = situs memakai teks bawaannya */
+  faq?: FaqData["items"];
 };
 
 export type PricingResult =
@@ -52,6 +55,27 @@ function parsePlan(v: unknown): ApiPlan | null {
   return ok ? (v as ApiPlan) : null;
 }
 
+/** Isi yang tidak dikenal tidak menghalangi harga: tanya-jawabnya saja yang dilewati, dengan catatan di console. */
+function parseFaq(v: unknown): PublishedPricing["faq"] {
+  if (v === undefined || (Array.isArray(v) && v.length === 0)) return undefined;
+  const items = Array.isArray(v)
+    ? v.map((i) =>
+        isRecord(i) &&
+        typeof i.question === "string" &&
+        typeof i.answer === "string" &&
+        i.question.trim() &&
+        i.answer.trim()
+          ? { question: i.question.trim(), answer: i.answer.trim() }
+          : null,
+      )
+    : [null];
+  if (items.includes(null)) {
+    console.error("Pricing: the published questions have an unexpected shape, showing the built-in ones");
+    return undefined;
+  }
+  return items as FaqData["items"];
+}
+
 function parse(body: unknown): PricingResult {
   if (!isRecord(body)) return { status: "unavailable", reason: "the server answered something unexpected" };
   if (body.published === false) return { status: "not-published" };
@@ -60,7 +84,9 @@ function parse(body: unknown): PricingResult {
   }
   const plans = body.plans.map(parsePlan);
   const topups = body.topups.map((t) =>
-    isRecord(t) && isNum(t.credits) && isNum(t.priceIdr) ? { credits: t.credits, priceIdr: t.priceIdr } : null,
+    isRecord(t) && isNum(t.credits) && t.credits > 0 && isNum(t.priceIdr)
+      ? { credits: t.credits, priceIdr: t.priceIdr }
+      : null,
   );
   const monthly = plans.find((p) => p?.id === "monthly");
   const annual = plans.find((p) => p?.id === "annual");
@@ -73,6 +99,7 @@ function parse(body: unknown): PricingResult {
       ppnBps: isNum(body.ppnBps) ? body.ppnBps : null,
       plans: [monthly, annual],
       topups: topups as PublishedPricing["topups"],
+      faq: parseFaq(body.faq),
     },
   };
 }
@@ -83,7 +110,10 @@ export async function fetchPublicPricing(signal?: AbortSignal): Promise<PricingR
     res = await fetch(PRICING_API_URL, { headers: { Accept: "application/json" }, signal });
   } catch (err) {
     if (err instanceof DOMException && err.name === "AbortError") throw err;
-    return { status: "unavailable", reason: `the server cannot be reached (${err instanceof Error ? err.message : "network error"})` };
+    return {
+      status: "unavailable",
+      reason: `the server cannot be reached (${err instanceof Error ? err.message : "network error"})`,
+    };
   }
   let body: unknown = null;
   try {
@@ -111,7 +141,10 @@ const fill = (template: string, values: Record<string, string>): string =>
   template.replace(/\{(\w+)\}/g, (whole, key: string) => values[key] ?? whole);
 
 /** Menggabungkan kata-kata dari `src/content/pricing.ts` dengan angka dari backend menjadi kolom siap render. */
-export function buildPlanColumns(pricing: PublishedPricing, copy: PricingCopy): { plans: PricingPlan[]; addOn: TokenAddOn | null } {
+export function buildPlanColumns(
+  pricing: PublishedPricing,
+  copy: PricingCopy,
+): { plans: PricingPlan[]; addOn: TokenAddOn | null } {
   const note =
     pricing.ppnBps === null ? copy.noteNoRate : fill(copy.note, { pct: formatCredits(pricing.ppnBps / 100) });
   const plans = pricing.plans.map((plan): PricingPlan => {
@@ -120,7 +153,10 @@ export function buildPlanColumns(pricing: PublishedPricing, copy: PricingCopy): 
     const was = plan.listTotalIdr === null ? undefined : `${copy.currency} ${formatIdr(plan.listTotalIdr)}`;
     let savings: string | undefined;
     if (plan.listTotalIdr !== null && plan.id === "annual") {
-      savings = fill(copy.saveYear, { amount: formatIdr(plan.listTotalIdr - plan.periodTotalIdr), pct: String(plan.savePct) });
+      savings = fill(copy.saveYear, {
+        amount: formatIdr(plan.listTotalIdr - plan.periodTotalIdr),
+        pct: String(plan.savePct),
+      });
     } else if (plan.listTotalIdr !== null) {
       savings = fill(copy.savePct, { pct: String(plan.savePct) });
     }
@@ -149,7 +185,10 @@ export function buildPlanColumns(pricing: PublishedPricing, copy: PricingCopy): 
       title: copy.addOn.title,
       body: copy.addOn.body,
       rate: sameRate ? fill(copy.addOn.rate, { rate: formatIdr(perCredit[0]) }) : undefined,
-      options: pricing.topups.map((t) => ({ credits: formatCredits(t.credits), price: `${copy.currency} ${formatIdr(t.priceIdr)}` })),
+      options: pricing.topups.map((t) => ({
+        credits: formatCredits(t.credits),
+        price: `${copy.currency} ${formatIdr(t.priceIdr)}`,
+      })),
       ctaLabel: copy.addOn.ctaLabel,
       href: `${copy.href}?plan=topup`,
       note,

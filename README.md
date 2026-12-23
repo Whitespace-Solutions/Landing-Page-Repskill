@@ -86,16 +86,16 @@ sitemap ikut terbuat otomatis. Set `draft: false` setelah kontennya disetujui kl
 3. Daftarkan link-nya di `src/content/navigation.ts` (header, footer, dan sitemap ikut berubah).
 4. Ikuti pola di [`docs/design-system/`](docs/design-system/).
 
-### Formulir Book Demo
+### Formulir (Book Demo, Talk to Us, Feature Request)
 
-Website ini statis, jadi formulir Book Demo dan Feature Request dikirim ke **Web3Forms**, yang meneruskannya ke email
-yang didaftarkan saat membuat access key (saat ini sanusi.goocel@gmail.com; ubah di dashboard web3forms.com). Access key
+Website ini statis, jadi ketiga formulir dikirim ke **Web3Forms**, yang meneruskannya ke email yang didaftarkan saat
+membuat access key (lihat dan ubah penerimanya di dashboard web3forms.com). Access key
 ada di `src/lib/submit-form.ts` (memang publik) dan bisa diganti lewat GitHub variable **`WEB3FORMS_KEY`**. Untuk
 memakai penerima lain (Formspree, HubSpot, API sendiri; POST JSON), isi variable **`FORM_ENDPOINT`**. Web3Forms
 menolak kiriman dari server/terminal; tes lewat browser.
 
-Book Demo mengirim dua email: **New demo request** setelah langkah 2, dan **Demo booked** setelah pengunjung memilih jadwal
-(berisi link `addToGoogleCalendar` untuk membuat acara + mengundang pengunjung).
+Book Demo mengirim satu email, **New demo request**, setelah langkah 2; jadwalnya dipilih di Cal.com, yang mengirim undangannya
+sendiri. Talk to Us (`/enterprise/#talk`) hanya mengirim email, tanpa jadwal.
 
 ### Animasi
 
@@ -135,7 +135,7 @@ Caddy memakai `Caddyfile`). Project Railway: **repskill-landing**, service **lan
 
 - Variable service `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_LOGIN_URL`, `NEXT_PUBLIC_FORM_ENDPOINT`, `NEXT_PUBLIC_WEB3FORMS_KEY`
   dipakai saat build (sama dengan GitHub variable di atas). Ubah variable lalu **redeploy**, karena nilainya ditanam saat build.
-- Harga di `/pricing/` tidak ada di kode: dimuat di browser dari `GET https://app.repskill.ai/api/public/pricing` (daftar harga yang Super Admin publikasikan). Untuk menunjuk ke backend lain (mis. staging) isi `NEXT_PUBLIC_PRICING_API_URL` saat build atau dev; belum ada harga yang dipublikasikan = halaman menampilkan Talk to Sales.
+- Harga di `/pricing/` tidak ada di kode: dimuat di browser dari `GET https://app.repskill.ai/api/public/pricing` (daftar harga yang Super Admin publikasikan). Untuk menunjuk ke backend lain (mis. staging) isi `NEXT_PUBLIC_PRICING_API_URL` saat build atau dev; belum ada harga yang dipublikasikan = halaman menampilkan Talk to Us.
 - Deploy manual dari komputer: `railway up --service landing`.
 - Jalankan container lokal: `docker build -t repskill-web . && docker run -p 8080:8080 repskill-web`.
 

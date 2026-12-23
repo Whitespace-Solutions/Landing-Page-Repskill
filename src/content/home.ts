@@ -1,22 +1,16 @@
 /** Konten halaman Home. Teks dipisah dari komponen agar mudah diganti tanpa menyentuh layout. */
 import type { StaticImageData } from "next/image";
+import captureShot from "@/assets/images/app/capture-approval.webp";
+import learnShot from "@/assets/images/app/learn-chat.webp";
+import practiceShot from "@/assets/images/app/practice-review.webp";
+import teamShot from "@/assets/images/app/team-roleplays.webp";
 import captureImage from "@/assets/images/hero/capture-woman.png";
-import captureAddContentShot from "@/assets/images/mockups/capture-add-content.webp";
-import captureContentApprovalShot from "@/assets/images/mockups/capture-content-approval.webp";
-import captureExtractionShot from "@/assets/images/mockups/capture-extraction-studio.webp";
-import learnAiChatShot from "@/assets/images/mockups/learn-ai-chat.webp";
-import learnKnowledgeUniverseShot from "@/assets/images/mockups/learn-knowledge-universe.webp";
-import learnLearningPathShot from "@/assets/images/mockups/learn-learning-path.webp";
-import practiceReflectionStudioShot from "@/assets/images/mockups/practice-reflection-studio.webp";
-import practiceScenarioReadyShot from "@/assets/images/mockups/practice-scenario-ready.webp";
-import practiceScenarioStudioShot from "@/assets/images/mockups/practice-scenario-studio.webp";
 import learnImage from "@/assets/images/hero/learn-man.png";
 import practiceImage from "@/assets/images/hero/practice-woman.png";
-import type { CarouselShot } from "@/components/mockups/screenshot-carousel";
+import type { TourStep } from "@/components/mockups/product-tour";
 import type { DuoIconName } from "@/components/ui/duo-icon";
 import type { FeatureIconName } from "@/components/ui/feature-icon";
-import type { FeatureKey } from "./success-stories";
-import type { CtaData } from "./types";
+import type { CtaData, FaqData } from "./types";
 
 export const heroHeadline = {
   /** Baris pertama, lalu kata yang selalu satu baris dengan kata bergantian (mulai layar xl) */
@@ -74,58 +68,47 @@ export const problemSection = {
   },
 };
 
-/** Jawaban atas section The Problem: satu platform Capture → Learn → Practice & Reflect. */
+/** Tur produk di bawah hero. Layarnya diambil dari aplikasi yang sesungguhnya; nama orang dan perusahaan di dalamnya fiktif. */
 export const solutionSection = {
-  eyebrow: "The Solution",
-  /** Mulai layar `lg` tepat dua baris: `\n` memisah baris, `singleLineTitle` (di `Solution`) menjaga tiap baris utuh */
-  title: "Meet Repskill the One Platform to Capture,\nLearn, and Practice",
+  eyebrow: "How it works",
+  title: "Meet Repskill: capture what works,\nlearn it, then practice it",
   highlight: "Repskill",
-  lead: "A flight simulator for your sales team, built on your own playbook. Capture what your best people know, learn it, then practice and reflect until it sticks.",
-  /** Screenshot yang berganti di tiap kartu, urut sesuai baris alat kartu itu (`featureInfo[key].tools`) */
-  shots: {
-    capture: [
-      {
-        image: captureExtractionShot,
-        alt: "Repskill Extraction Studio: choose a free-form or context-driven AI interview with a top performer.",
-      },
-      {
-        image: captureAddContentShot,
-        alt: "Repskill Add Content: turn any source into content your team uses, in three steps: pick type, upload, review.",
-      },
-      {
-        image: captureContentApprovalShot,
-        alt: "Repskill Content Approval: Knowledge Universe and Scenario Library items pending review, with content gaps and conflicting content.",
-      },
-    ],
-    learn: [
-      {
-        image: learnKnowledgeUniverseShot,
-        alt: "Repskill Knowledge Universe: search the knowledge base and pick up where you left off.",
-      },
-      {
-        image: learnAiChatShot,
-        alt: "Repskill AI Chat: an answer grounded in your Knowledge Universe, with sources and match confidence.",
-      },
-      {
-        image: learnLearningPathShot,
-        alt: "Repskill Learning Path: a required Objection Handling path assigned by your manager, with progress.",
-      },
-    ],
-    practice: [
-      {
-        image: practiceScenarioStudioShot,
-        alt: "Repskill Scenario Studio: create a scenario for a real meeting, or practice ready-made team scenarios.",
-      },
-      {
-        image: practiceScenarioReadyShot,
-        alt: "Repskill scenario ready: practice the sales call live, challenge an AI top rep, or learn from a demo call and podcast.",
-      },
-      {
-        image: practiceReflectionStudioShot,
-        alt: "Repskill Reflection Studio: choose the recording type, such as a sales presentation or coaching session, then upload the file.",
-      },
-    ],
-  } satisfies Record<FeatureKey, CarouselShot[]>,
+  lead: "A flight simulator for your sales team, built on your own playbook.",
+  sampleNote: "Real screens from the app, with sample data.",
+  tour: [
+    {
+      label: "Capture",
+      body: "Interview your top performers by voice or upload what you already have. A content manager approves it before anyone uses it.",
+      href: "/features/capture-knowledge/",
+      linkLabel: "Explore Capture Knowledge",
+      image: captureShot,
+      alt: "Repskill Content Approval: sales articles submitted by contributors, each waiting for review.",
+    },
+    {
+      label: "Learn",
+      body: "Reps ask questions and get answers from your approved knowledge, with the source next to each answer.",
+      href: "/features/learn-knowledge/",
+      linkLabel: "Explore Learn Knowledge",
+      image: learnShot,
+      alt: "Repskill Chat: a step-by-step answer to how to handle a price objection, based on company knowledge.",
+    },
+    {
+      label: "Practice",
+      body: "Reps talk to an AI buyer out loud, then see what to fix first and the exact moment in the call where it happened.",
+      href: "/features/practice/",
+      linkLabel: "Explore Practice",
+      image: practiceShot,
+      alt: "Repskill practice review: 4 of 8 criteria passed, the call transcript, and what to fix first with timestamps.",
+    },
+    {
+      label: "Coach",
+      body: "Managers see who practiced, how each call was rated, and who improved since last time.",
+      href: "/features/practice/#team-dashboard",
+      linkLabel: "Explore Team Dashboard",
+      image: teamShot,
+      alt: "Repskill Team Dashboard: finished role plays across the company with ratings compared to the previous attempt.",
+    },
+  ] satisfies (TourStep & { body: string; href: string; linkLabel: string })[],
 };
 
 /** Pembeda (sales deck, slide 23 & 26): dibangun untuk Indonesia, tata kelola kelas enterprise. */
@@ -140,7 +123,7 @@ export const differentiators = {
       items: [
         {
           title: "Bahasa-native voices",
-          body: "Buyers speak natural Indonesian and address your rep as Pak or Bu, just like a real customer would.",
+          body: "Buyers speak natural Indonesian and can address your rep as Pak or Bu.",
         },
         {
           title: "Bilingual end to end",
@@ -152,7 +135,7 @@ export const differentiators = {
         },
         {
           title: "Your company's voice",
-          body: "Every AI feature draws on your approved knowledge and follows the rules you set for it.",
+          body: "AI features use your approved knowledge and follow the rules you set.",
         },
       ],
     },
@@ -165,11 +148,11 @@ export const differentiators = {
         },
         {
           title: "Approval gates the AI",
-          body: "Unapproved content never appears in any answer, roleplay, or score, so reps learn only what you trust.",
+          body: "Articles and files stay out of answers, role plays, and scores until they are approved.",
         },
         {
           title: "Roles and secure sign-in",
-          body: "Set what the AI must never say, assign five roles, and sign in with Google or Microsoft plus two-factor.",
+          body: "Set what the AI must never say, assign five roles, and sign in with Google, Microsoft, or a password with optional two-factor.",
         },
         {
           title: "Practice is private by default",
@@ -185,6 +168,38 @@ export const caseStudiesSection = {
   title: "See Expertise Become Capability",
   lead: "See how organizations use Repskill to capture knowledge, build skills, and improve sales capability.",
   action: { label: "View Success Stories", href: "/success-stories/" },
+};
+
+export const homeFaq: FaqData = {
+  eyebrow: "Questions",
+  title: "What teams ask us first",
+  items: [
+    {
+      question: "What is Repskill?",
+      answer:
+        "Repskill is an AI sales training platform. It collects what your best salespeople know, turns it into learning material, and lets every rep practice real sales conversations with an AI buyer that uses your own products and playbook.",
+    },
+    {
+      question: "Can reps practice in Bahasa Indonesia?",
+      answer:
+        "Yes. The AI buyer speaks natural Indonesian or English, and the app is available in both languages.",
+    },
+    {
+      question: "Do we need training material before we start?",
+      answer:
+        "No. The AI can interview your top performers by voice and draft articles from what they say. You can also upload documents and videos you already have.",
+    },
+    {
+      question: "Can managers listen to practice calls?",
+      answer:
+        "Not by default. Managers see ratings and transcripts, while the recording stays with the rep. If your company turns listening on, reps are told before the call starts.",
+    },
+    {
+      question: "Can Repskill be customized for our company?",
+      answer:
+        "Yes. Larger organizations can ask for connections to their systems, their own workflows, and a rollout we run with them. See the Enterprise page.",
+    },
+  ],
 };
 
 export const homeCta: CtaData = {

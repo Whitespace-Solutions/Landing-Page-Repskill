@@ -10,7 +10,7 @@ export function Problem() {
   const { pains, fixesLabel, fixes, closing, ...header } = problemSection;
 
   return (
-    <Section id="problem" tone="surface">
+    <Section id="problem" tone="white">
       <SectionHeader {...header} centerOnMobile />
 
       <Stagger className="mt-10 grid gap-4 md:grid-cols-3 lg:mt-14" stagger={0.1}>
