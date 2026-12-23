@@ -1,3 +1,5 @@
+import { contactEmail } from "@/config/site";
+
 /** Konten halaman Book Demo. Formulir 3 langkah (data diri → tim → pilih jadwal) adalah fokus visual utama halaman. */
 
 export const bookDemoPage = {
@@ -52,7 +54,7 @@ export const bookDemoPage = {
     },
     sending: "Sending…",
     consent: "By submitting, you agree to be contacted by Repskill about your request.",
-    error: "Something went wrong. Please try again in a moment.",
+    error: `Your request was not sent. Please try again, or email ${contactEmail}.`,
     /** Setelah langkah 2 data lead sudah terkirim; ini hanya bila pengunjung tidak memilih jadwal. */
     requested: {
       title: "Thank you. Your request has been received.",

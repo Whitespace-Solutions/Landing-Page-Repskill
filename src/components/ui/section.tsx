@@ -20,7 +20,7 @@ type SectionProps = {
   children: React.ReactNode;
 };
 
-/** Wrapper section standar: background sesuai tone + Container + padding vertikal. */
+/** Wrapper section standar: background sesuai tone + Container + padding vertikal. Jarak anchor dari header: `scroll-padding-top` di globals.css. */
 export function Section({
   id,
   tone = "white",
@@ -30,7 +30,7 @@ export function Section({
   children,
 }: SectionProps) {
   return (
-    <section id={id} className={cn("scroll-mt-[72px]", tones[tone], className)}>
+    <section id={id} className={cn(tones[tone], className)}>
       <Container className={cn(size === "lg" ? "py-16 lg:py-32" : "py-16 lg:py-28", containerClassName)}>
         {children}
       </Container>

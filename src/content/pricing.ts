@@ -145,6 +145,7 @@ export const pricingPage: {
       { label: "Continuous, not a one-off event", values: [false, true] },
     ],
   },
+  /** Dipakai sampai Super Admin menerbitkan tanya-jawabnya sendiri (`PricingFaq`). */
   faq: {
     eyebrow: "Questions",
     title: "How pricing works",
@@ -156,7 +157,12 @@ export const pricingPage: {
       {
         question: "What is a credit?",
         answer:
-          "Credits pay for the AI's work, such as chat answers, voice practice, call analysis, and content drafts. Longer work uses more credits: a voice call uses more than a short chat answer.",
+          "Credits pay for the AI's work, such as chat answers, role plays, call analysis, and content drafts.",
+      },
+      {
+        question: "What uses the most credits?",
+        answer:
+          "Voice role plays. A live voice call usually uses more credits than a chat answer or a written draft, and a longer call uses more than a short one.",
       },
       {
         question: "What happens when we run out of credits?",
@@ -171,7 +177,7 @@ export const pricingPage: {
       {
         question: "How do we start?",
         answer:
-          "Choose a plan above and book a short call. We answer your questions, set up your workspace, and invite your first admin.",
+          "Choose a plan and book a short call. We answer your questions, set up your workspace, and invite your first admin.",
       },
     ],
   },

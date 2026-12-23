@@ -3,26 +3,32 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { FormError, FormSuccess, TextAreaField, TextField } from "@/components/ui/form-field";
-import { featureRequest as copy } from "@/content/guide";
+import type { MessageFormData } from "@/content/types";
 import { submitForm } from "@/lib/submit-form";
 
-type Field = "name" | "email" | "idea";
+type Field = "name" | "email" | "company" | "message";
 type Values = Record<Field, string>;
+type Errors = Partial<Record<Field, string>>;
 
-const EMPTY: Values = { name: "", email: "", idea: "" };
+const EMPTY: Values = { name: "", email: "", company: "", message: "" };
 
-function validate(v: Values) {
-  const errors: Partial<Record<Field, string>> = {};
+function validate(v: Values, copy: MessageFormData) {
+  const errors: Errors = {};
   if (!v.name.trim()) errors.name = copy.errors.name;
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) errors.email = copy.errors.email;
-  if (!v.idea.trim()) errors.idea = copy.errors.idea;
-  else if (v.idea.trim().length < 12) errors.idea = copy.errors.ideaShort;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email.trim())) errors.email = copy.errors.email;
+  if (copy.fields.company && !v.company.trim()) errors.company = copy.errors.company;
+  if (!v.message.trim()) errors.message = copy.errors.message;
+  else if (v.message.trim().length < 12) errors.message = copy.errors.messageShort;
   return errors;
 }
 
-export function FeatureRequestForm() {
+/**
+ * Formulir pesan yang dikirim sebagai email ke tim (`submitForm`), tanpa jadwal: "Request a Feature" di Guide dan
+ * "Talk to Us" di Enterprise. Bila gagal terkirim, isian tetap ada di formulir.
+ */
+export function MessageForm({ copy }: { copy: MessageFormData }) {
   const [values, setValues] = useState<Values>(EMPTY);
-  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
 
   const set = (field: Field, value: string) => {
@@ -32,12 +38,19 @@ export function FeatureRequestForm() {
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const found = validate(values);
+    const found = validate(values, copy);
     setErrors(found);
     if (Object.keys(found).length) return;
 
     setState("sending");
-    const ok = await submitForm("repskill.ai/guide/feature-request", { ...values, type: "feature-request" });
+    const name = values.name.trim();
+    const email = values.email.trim();
+    const company = values.company.trim();
+    const ok = await submitForm(
+      copy.source,
+      { type: copy.type, name, email, ...(company && { company }), message: values.message.trim() },
+      { subject: `${copy.subject}: ${company ? `${name}, ${company}` : name}`, replyTo: email },
+    );
     setState(ok ? "done" : "error");
   }
 
@@ -54,6 +67,7 @@ export function FeatureRequestForm() {
         ) : (
           <motion.form
             key="form"
+            method="post"
             exit={{ opacity: 0, y: -12 }}
             onSubmit={onSubmit}
             noValidate
@@ -78,14 +92,24 @@ export function FeatureRequestForm() {
                 onChange={(v) => set("email", v)}
               />
             </div>
+            {copy.fields.company && (
+              <TextField
+                label={copy.fields.company}
+                name="company"
+                autoComplete="organization"
+                value={values.company}
+                error={errors.company}
+                onChange={(v) => set("company", v)}
+              />
+            )}
             <TextAreaField
-              label={copy.fields.idea}
-              name="idea"
+              label={copy.fields.message}
+              name="message"
               rows={5}
-              placeholder={copy.fields.ideaPlaceholder}
-              value={values.idea}
-              error={errors.idea}
-              onChange={(v) => set("idea", v)}
+              placeholder={copy.fields.messagePlaceholder}
+              value={values.message}
+              error={errors.message}
+              onChange={(v) => set("message", v)}
             />
 
             {state === "error" && <FormError>{copy.error}</FormError>}
@@ -97,6 +121,7 @@ export function FeatureRequestForm() {
             >
               {state === "sending" ? "Sending…" : copy.submit}
             </button>
+            {copy.consent && <p className="text-caption text-brand-charcoal">{copy.consent}</p>}
           </motion.form>
         )}
       </AnimatePresence>

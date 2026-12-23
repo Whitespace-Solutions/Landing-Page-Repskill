@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { JsonLd } from "@/components/seo/json-ld";
-import { companyName, contactEmail, siteConfig } from "@/config/site";
+import { contactEmail, siteConfig } from "@/config/site";
 import "./globals.css";
 
 // Typeface resmi brand (brand guideline hal. 23)
@@ -50,7 +50,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 url: siteConfig.url,
                 logo: `${siteConfig.url}/logo.png`,
                 email: contactEmail,
-                parentOrganization: { "@type": "Organization", name: companyName },
               },
               {
                 "@type": "SoftwareApplication",

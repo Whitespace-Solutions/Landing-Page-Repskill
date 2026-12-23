@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { RichText } from "@/components/ui/rich-text";
 import { Section } from "@/components/ui/section";
 import { pricingPage, type PricingPlan } from "@/content/pricing";
 import { cn } from "@/lib/cn";
-import { buildPlanColumns, fetchPublicPricing, type PricingResult } from "@/lib/public-pricing";
+import { buildPlanColumns, type PricingResult } from "@/lib/public-pricing";
 import { PlanCheck, PlanTag } from "./plan-parts";
+import { usePublicPricing } from "./pricing-data";
 import { TokenAddOnCard } from "./token-addon";
 
 const PANEL = "overflow-hidden rounded-panel border border-line bg-white";
@@ -22,21 +22,7 @@ const PANEL = "overflow-hidden rounded-panel border border-line bg-white";
  */
 export function PricingPlans() {
   const { plans } = pricingPage;
-  const [result, setResult] = useState<PricingResult | null>(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetchPublicPricing(controller.signal)
-      .then(setResult)
-      .catch((err: unknown) => {
-        if (!(err instanceof DOMException && err.name === "AbortError")) throw err;
-      });
-    return () => controller.abort();
-  }, []);
-
-  useEffect(() => {
-    if (result?.status === "unavailable") console.error(`Pricing: ${result.reason}`);
-  }, [result]);
+  const result = usePublicPricing();
 
   return (
     // Plans dan Feature Comparison sama-sama `surface`: padding bawah Plans saja yang jadi jarak (Comparison tanpa padding atas)
@@ -75,10 +61,18 @@ function ReadyPlans({ result }: { result: Extract<PricingResult, { status: "read
 /** Kerangka kolom selama harga dimuat: garis `bg-line` pada panel yang sama, tanpa angka. */
 function PlansSkeleton({ label }: { label: string }) {
   return (
-    <div role="status" aria-busy="true" className={cn("grid divide-y divide-line lg:grid-cols-3 lg:divide-x lg:divide-y-0", PANEL)}>
+    <div
+      role="status"
+      aria-busy="true"
+      className={cn("grid divide-y divide-line lg:grid-cols-3 lg:divide-x lg:divide-y-0", PANEL)}
+    >
       <span className="sr-only">{label}</span>
       {[0, 1, 2].map((i) => (
-        <div key={i} aria-hidden className="flex min-h-80 flex-col gap-4 p-6 sm:p-8 lg:min-h-[28rem] lg:p-7 xl:p-8">
+        <div
+          key={i}
+          aria-hidden
+          className="flex min-h-80 flex-col gap-4 p-6 sm:p-8 lg:min-h-[28rem] lg:p-7 xl:p-8"
+        >
           <div className="h-5 w-1/3 rounded bg-line" />
           <div className="mt-2 h-9 w-2/3 rounded bg-line" />
           <div className="h-3 w-1/2 rounded bg-line" />

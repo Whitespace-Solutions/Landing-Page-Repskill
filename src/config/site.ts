@@ -10,6 +10,3 @@ export const siteConfig = {
 
 /** Alamat kontak publik di footer dan data terstruktur. */
 export const contactEmail = "help@repskill.ai";
-
-/** Perusahaan di balik Repskill. */
-export const companyName = "Whitespace Solutions";

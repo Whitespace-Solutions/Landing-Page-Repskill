@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
+import { MessageForm } from "@/components/sections/shared/message-form";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { enterprisePage } from "@/content/enterprise";
@@ -121,6 +123,32 @@ export function EnterpriseSecurity() {
           ))}
         </dl>
       </Reveal>
+    </Section>
+  );
+}
+
+/** Penutup halaman: "Talk to Us" mengirim email ke tim. Demo dengan jadwal tetap lewat Book Demo. */
+export function EnterpriseTalk() {
+  const { form, demo, ...header } = enterprisePage.talk;
+  return (
+    <Section id="talk" tone="linen">
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
+        <div className="flex flex-col gap-6 max-lg:items-center max-lg:text-center">
+          <SectionHeader {...header} centerOnMobile />
+          <p className="text-base text-brand-charcoal">
+            {demo.text}{" "}
+            <Link
+              href={demo.link.href}
+              className="font-semibold text-brand-orange-deep underline-offset-4 hover:underline"
+            >
+              {demo.link.label}
+            </Link>
+          </p>
+        </div>
+        <Reveal delay={0.15}>
+          <MessageForm copy={form} />
+        </Reveal>
+      </div>
     </Section>
   );
 }

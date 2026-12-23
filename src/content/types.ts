@@ -145,6 +145,21 @@ export type CtaData = {
   secondary?: Link;
 };
 
+/** Formulir pesan yang terkirim sebagai email ke tim (`MessageForm`). `fields.company` kosong = tanpa kolom perusahaan. */
+export type MessageFormData = {
+  /** Asal dan jenis pesan di email, mis. "repskill.ai/enterprise" */
+  source: string;
+  type: string;
+  /** Awal judul email; nama (dan perusahaan) pengirim ditambahkan di belakangnya */
+  subject: string;
+  fields: { name: string; email: string; company?: string; message: string; messagePlaceholder: string };
+  errors: { name: string; email: string; company?: string; message: string; messageShort: string };
+  submit: string;
+  consent?: string;
+  success: { title: string; body: string };
+  error: string;
+};
+
 export type Step = { name: string; message: string; tag?: string; href?: string };
 
 export type StepsData = {

@@ -87,8 +87,8 @@ Foto orang di situasi kerja (tim sales, coaching), pencahayaan natural, tanpa fi
   Foto CTA tiap halaman fitur sama dengan foto hero halaman itu (keputusan user 2026-10-21): Capture = pria dengan laptop
   (`cta/learn-portrait`), Learn = wanita dengan laptop (`cta/capture-portrait`), Practice = wanita berhijab (`cta/practice-portrait`).
 - **Layar aplikasi (mockup `tour`, tur produk di Home):** screenshot aplikasi yang sesungguhnya, 1600×1000 WebP (40–100 KB) di
-  `src/assets/images/app/`, ditampilkan `ProductTour` / `AppScreen`. Ambil pada viewport 1200×750 skala 2 dengan sidebar
-  tertutup. Nama orang, perusahaan, dan judul di dalamnya harus fiktif: jangan pernah memuat email, data klien, atau
+  `src/assets/images/app/`, ditampilkan `ProductTour` / `AppScreen`. Ambil pada viewport 1200×750 skala 2, lalu
+  potong menu samping dan bilah atas aplikasi (tidak bisa diklik di gambar, jadi hanya mengganggu; keputusan tim 2026-12-23). Nama orang, perusahaan, dan judul di dalamnya harus fiktif: jangan pernah memuat email, data klien, atau
   judul uji (QA…). Hanya fitur yang sudah rilis. Ambil ulang bila tampilan aplikasi berubah.
   Langkah maju sendiri satu putaran saja dan berhenti saat pengunjung memilih; tidak jalan saat "reduce motion".
   Di ponsel gambar dipotong persegi dari kiri atas supaya teksnya terbaca; klik membuka layar penuh.

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { PricingData, PricingFaq } from "@/components/sections/pricing/pricing-data";
 import { PricingPlans } from "@/components/sections/pricing/pricing-plans";
 import { FeatureComparison } from "@/components/sections/pricing/pricing-sections";
 import { EnterpriseBand } from "@/components/sections/shared/enterprise-band";
-import { Faq } from "@/components/sections/shared/faq";
 import { PageHero } from "@/components/sections/shared/page-hero";
 import { VisualCta } from "@/components/sections/shared/visual-cta";
 import { pricingPage } from "@/content/pricing";
@@ -15,13 +15,13 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <>
+    <PricingData>
       <PageHero {...pricingPage.hero} centerOnMobile />
       <PricingPlans />
       <EnterpriseBand flush />
       <FeatureComparison />
-      <Faq {...pricingPage.faq} />
+      <PricingFaq />
       <VisualCta {...pricingPage.cta} visual={pricingPage.ctaVisual} centerOnMobile />
-    </>
+    </PricingData>
   );
 }

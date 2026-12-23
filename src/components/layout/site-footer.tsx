@@ -3,7 +3,7 @@ import Link from "next/link";
 import logoReverse from "@/assets/brand/repskill-logo-reverse.png";
 import { Container } from "@/components/ui/container";
 import { Wireframe } from "@/components/ui/wireframe";
-import { companyName, siteConfig } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import { showLegalLinks } from "@/config/visibility";
 import { footerNav, legalLinks } from "@/content/navigation";
 
@@ -28,7 +28,6 @@ export function SiteFooter() {
               <Image src={logoReverse} alt="Repskill" className="h-auto w-[150px]" />
             </Link>
             <p className="text-lg font-semibold">{siteConfig.tagline}</p>
-            <p className="text-sm text-line/70">A product of {companyName}.</p>
           </div>
 
           <nav className="grid grid-cols-2 gap-x-12 gap-y-10 sm:grid-cols-4" aria-label="Footer">

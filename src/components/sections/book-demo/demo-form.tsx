@@ -62,7 +62,6 @@ const PLAN_NAMES: Record<string, string> = {
   monthly: "Monthly",
   annual: "Annual",
   topup: "Credit top-up",
-  enterprise: "Enterprise / custom solution",
 };
 
 function interestedPlan(): string | undefined {

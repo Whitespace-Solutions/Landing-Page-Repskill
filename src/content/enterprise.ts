@@ -4,9 +4,11 @@
  * sebelum benar-benar ada.
  */
 import dashboardShot from "@/assets/images/app/team-roleplays.webp";
-import type { CtaData, FaqData, Link, PageHeroData } from "./types";
+import { contactEmail } from "@/config/site";
+import type { FaqData, Link, MessageFormData, PageHeroData } from "./types";
 
-const talk: Link = { label: "Talk to Us", href: "/book-demo/?plan=enterprise" };
+/** Pesan lewat email, sengaja terpisah dari Book Demo (pilih jadwal di kalender). */
+const talk: Link = { label: "Talk to Us", href: "/enterprise/#talk" };
 
 export const enterpriseBand = {
   title: "Need Repskill built around your company?",
@@ -28,7 +30,14 @@ export const enterprisePage: {
   process: { eyebrow: string; title: string; lead: string; steps: { title: string; body: string }[] };
   security: { eyebrow: string; title: string; lead: string; items: { title: string; body: string }[] };
   faq: FaqData;
-  cta: CtaData;
+  talk: {
+    eyebrow: string;
+    title: string;
+    highlight: string;
+    lead: string;
+    demo: { text: string; link: Link };
+    form: MessageFormData;
+  };
 } = {
   metadata: {
     title: "Enterprise: Custom AI Sales Training Solutions",
@@ -175,11 +184,37 @@ export const enterprisePage: {
       },
     ],
   },
-  cta: {
-    eyebrow: "Get Started",
+  talk: {
+    eyebrow: "Talk to us",
     title: "Tell Us How Your Sales Team Works",
     highlight: "Your Sales Team",
-    body: "Bring your process, your systems, and your open questions. We will tell you what is standard, what is custom, and what we would not build.",
-    primary: talk,
+    lead: "Write to us about your process, your systems, and your open questions. We will reply with what is standard, what is custom, and what we would not build.",
+    demo: { text: "Want to see the product first?", link: { label: "Book a demo", href: "/book-demo/" } },
+    form: {
+      source: "repskill.ai/enterprise",
+      type: "enterprise",
+      subject: "Enterprise inquiry",
+      fields: {
+        name: "Your Name",
+        email: "Work Email",
+        company: "Company",
+        message: "What do you need?",
+        messagePlaceholder: "For example: 200 sales reps in 12 branches, and a connection to our CRM",
+      },
+      errors: {
+        name: "Please enter your name.",
+        email: "Please enter a valid work email.",
+        company: "Please enter your company.",
+        message: "Please tell us what you need.",
+        messageShort: "A little more detail would help.",
+      },
+      submit: "Send Message",
+      consent: "By submitting, you agree to be contacted by Repskill about your request.",
+      success: {
+        title: "Thank you. Your message has been sent.",
+        body: "Our team will reply to your work email.",
+      },
+      error: `Your message was not sent. Please try again, or email ${contactEmail}.`,
+    },
   },
 };
