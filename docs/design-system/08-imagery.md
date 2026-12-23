@@ -53,10 +53,10 @@ Grafik garis poligon (komponen `Wireframe`, diambil dari referensi Whitespace Ta
 
 - Dipakai di footer: `text-brand-orange opacity-18`, lebar maks. 280px (mobile) / 340px (sm) / 380px (lg), di pojok kanan bawah, digeser 19% ke kanan dan ke bawah sehingga
   ±65% bentuknya terlihat (sisanya terpotong tepi footer), di belakang teks.
-- Dipakai di hero Home (`HeroOrb`) di belakang ponsel: wireframe `text-brand-orange opacity-45` selebar ±440px, dengan glow
-  oranye lembut (`bg-orb-glow`), ring orbit oranye tipis, dan dua heksagon garis (`HexOutline`).
+- Dipakai di hero Home sebagai ilustrasi utama (`HeroOrb`): wireframe `text-brand-orange` penuh, dengan glow oranye lembut
+  (`bg-orb-glow`), ring orbit oranye tipis, heksagon garis (`HexOutline`; satu oranye kanan atas, satu Shadow Grey di atas foto Learn), dan logo Repskill (`src/assets/brand/repskill-icon.svg`, file resmi, tidak diubah) di tengah.
 - Dipakai juga di hero Success Stories (`ClientOrb` + `StoriesHero`): orb yang sama (komponen bersama `Orb`,
-  `src/components/sections/shared/orb.tsx`) dikelilingi 5 kartu putih berisi logo
+  `src/components/sections/shared/orb.tsx`) **tanpa** logo Repskill di tengah, dikelilingi 5 kartu putih berisi logo
   klien (`clients`) yang melayang + parallax di sudut-sudut luar wireframe, plus heksagon garis oranye dan abu.
 - Selain tempat-tempat itu, wireframe hanya dipakai sebagai latar dekoratif di section gelap, dengan teks selalu di atasnya.
 - Maksimal satu motif dekoratif per section. Jangan sampai menutupi teks.
@@ -66,10 +66,9 @@ Grafik garis poligon (komponen `Wireframe`, diambil dari referensi Whitespace Ta
 Foto orang di situasi kerja (tim sales, coaching), pencahayaan natural, tanpa filter berwarna. Letakkan di
 `src/assets/images/` dan import statis (supaya ukuran & `basePath` benar).
 
-- **Hero Home:** layar panggilan live yang sesungguhnya (`hero/live-call.webp`, tampilan ponsel, percakapan Bahasa Indonesia)
-  dalam bingkai ponsel `brand-grey`. Kartu keterangan hanya boleh menumpuk ±20px di tepi ponsel, jangan menutupi percakapan.
-- **CTA penutup Home:** tiga potret berbingkai heksagon (PNG transparan, sumber `Logo Final Repskill/Image *.png`) di
-  `src/assets/images/hero/`, urutan Capture → Learn → Practice (`heroPersonas` di `home.ts`).
+- **Hero Home:** tiga potret berbingkai heksagon (PNG transparan, sumber `Logo Final Repskill/Image *.png`) di
+  `src/assets/images/hero/`, masing-masing dipasangkan dengan kartu keterangan putih (ikon `FeatureIcon` dalam kotak
+  oranye + judul + satu baris penjelasan). Urutan Capture (kiri atas) → Learn (kiri bawah) → Practice (kanan). Foto, kartu, dan heksagon **tidak boleh menabrak wireframe** yang berputar: kartu ditempatkan di sudut-sudut di luar lingkarannya (jarak ±20px di desktop), dan tiap kartu sedikit menumpuk fotonya (Capture di kanan atas foto, Learn di kanan bawah, Practice di bawah foto). Di mobile wireframe dikecilkan ke 64% supaya kartu tetap renggang. Di bawah layar `xl` kartu hanya menampilkan judul. Seluruh ilustrasi (termasuk kartu Practice) tetap di dalam batas lebar konten `Container` — di `lg` wadahnya 82% lebar kolom dan digeser 6% dari kiri — dan heksagon abu berada di luar ring orbit oranye.
 - **Hero halaman fitur (mockup `persona-scene`, contoh desain 2026-10-13; Capture, Learn, Practice):** mulai `sm` komposisi ini **satu
   kesatuan yang diskalakan** dengan lebar wadah (`@container`): semua posisi, ukuran elemen, dan ukuran teks memakai `cqw`
   yang diukur langsung dari contoh desain, jadi proporsinya sama persis di semua lebar (tanpa varian per breakpoint).

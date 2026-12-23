@@ -14,7 +14,7 @@ const STEP_MS = 4500;
  * Langkah tur yang maju sendiri saat terlihat di layar, satu putaran saja. Berhenti begitu pengunjung memilih langkah;
  * tidak jalan saat "reduce motion".
  */
-function useTour(count: number) {
+export function useTour(count: number) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.5 });
   const reduceMotion = useReducedMotion();
@@ -37,30 +37,20 @@ function useTour(count: number) {
   return { ref, index, select };
 }
 
-/** Mulai lebar mana gambar desktop (16:10) dipakai; di bawahnya gambar ponsel persegi. */
-const frames = {
-  sm: { box: "sm:aspect-[16/10]", phoneMedia: "(max-width: 639px)" },
-  lg: { box: "lg:aspect-[16/10]", phoneMedia: "(max-width: 1023px)" },
-} as const;
+/** Di bawah lebar ini dipakai gambar ponsel persegi. */
+const PHONE_MEDIA = "(max-width: 639px)";
 
 /**
- * Satu layar aplikasi dalam bingkai: 16:10, atau persegi di layar kecil supaya teksnya terbaca (gambar `phone` bila ada,
- * selain itu `image` dipotong dari kiri atas). Klik = layar penuh. `desktopFrom="lg"` untuk gambar yang berjajar dua.
+ * Satu layar aplikasi dalam bingkai: 16:10, atau persegi di ponsel supaya teksnya terbaca (gambar `phone` bila ada,
+ * selain itu `image` dipotong dari kiri atas). Klik = layar penuh.
  */
-export function AppScreen({
-  image,
-  phone,
-  alt,
-  desktopFrom = "sm",
-  onDark = false,
-}: AppScreenData & { desktopFrom?: keyof typeof frames; onDark?: boolean }) {
-  const frame = frames[desktopFrom];
+export function AppScreen({ image, phone, alt }: AppScreenData) {
   return (
     <ExpandableMedia
       label={alt}
       expanded={
         <picture className="contents">
-          {phone && <source media={frames.sm.phoneMedia} srcSet={phone.src} />}
+          {phone && <source media={PHONE_MEDIA} srcSet={phone.src} />}
           <Image
             src={image}
             alt={alt}
@@ -69,13 +59,7 @@ export function AppScreen({
         </picture>
       }
     >
-      <div
-        className={cn(
-          "relative aspect-square overflow-hidden rounded-card border shadow-float",
-          onDark ? "border-white/15 bg-brand-grey" : "border-line bg-surface",
-          frame.box,
-        )}
-      >
+      <div className="relative aspect-square overflow-hidden rounded-card border border-line bg-surface shadow-float sm:aspect-[16/10]">
         <AnimatePresence initial={false}>
           <motion.div
             key={image.src}
@@ -86,7 +70,7 @@ export function AppScreen({
             transition={{ duration: 0.5, ease: EASE_SMOOTH }}
           >
             <picture>
-              {phone && <source media={frame.phoneMedia} srcSet={phone.src} />}
+              {phone && <source media={PHONE_MEDIA} srcSet={phone.src} />}
               <Image src={image} alt={alt} className="size-full object-cover object-left-top" />
             </picture>
           </motion.div>

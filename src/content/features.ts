@@ -75,26 +75,6 @@ export const practicePage: FeaturePage = {
   },
   sections: [
     {
-      id: "ai-role-play",
-      eyebrow: "AI Role Play",
-      title: "Practice the call live with an AI buyer before it counts",
-      body: "It is a real voice conversation. You sell, the AI plays a buyer who pushes back, and your call gets a score.",
-      points: [
-        "Speak out loud in Bahasa Indonesia or English",
-        "Buyers draw on your own articles, not a generic script",
-        "Switch seats: you play the customer, the AI plays the sales rep",
-        "See what to fix first and the exact moment it happened",
-      ],
-      visual: {
-        type: "tour",
-        steps: [
-          { label: "AI as customer", ...screens.aiCustomer },
-          { label: "AI as sales rep", ...screens.aiRep },
-          { label: "Your review", ...screens.practiceReview },
-        ],
-      },
-    },
-    {
       id: "scenario-studio",
       eyebrow: "Scenario Studio",
       title: "Turn any sales meeting into a practice scenario",
@@ -110,6 +90,26 @@ export const practicePage: FeaturePage = {
           { label: "Start", ...screens.scenarioStart },
           { label: "Describe the meeting", ...screens.scenarioCreate },
           { label: "Ready to run", ...screens.scenarioReady },
+          { label: "Live call", ...screens.aiCustomer },
+        ],
+      },
+    },
+    {
+      id: "ai-role-play",
+      eyebrow: "AI Role Play",
+      title: "Practice the call live with an AI buyer before it counts",
+      body: "It is a real voice conversation. You sell, the AI plays a buyer who pushes back, and your call gets a score.",
+      points: [
+        "Speak out loud in Bahasa Indonesia or English",
+        "Buyers draw on your own articles, not a generic script",
+        "Switch seats: you play the customer, the AI plays the sales rep",
+        "See what to fix first and the exact moment it happened",
+      ],
+      visual: {
+        type: "tour",
+        steps: [
+          { label: "Your review", ...screens.practiceReview },
+          { label: "AI as sales rep", ...screens.aiRep },
         ],
       },
       continued: true,

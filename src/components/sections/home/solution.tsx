@@ -1,5 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import { ScreenPair } from "@/components/mockups/screen-pair";
+import { AppScreen, useTour } from "@/components/mockups/product-tour";
 import { Reveal } from "@/components/motion/reveal";
 import { ArrowRight } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
@@ -7,66 +9,67 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { solutionSection } from "@/content/home";
 import { cn } from "@/lib/cn";
 
-const { steps, sampleNote, ...header } = solutionSection;
+const { tour, sampleNote, ...header } = solutionSection;
 
-/**
- * "How it works" di Home: empat langkah yang semuanya langsung terlihat (tanpa tab), tiap langkah satu panel dengan dua
- * layar aplikasi (`ScreenPair`). Panel Practice gelap karena itulah pembeda produk.
- */
+/** Tur produk besar di Home, tepat di bawah hero: daftar langkah di kiri, layar aplikasi yang sesungguhnya di kanan (di HP: layar dulu). */
 export function Solution() {
+  const { ref, index, select } = useTour(tour.length);
+  const active = tour[index];
+
   return (
     <Section id="solution" tone="surface">
       <SectionHeader {...header} singleLineTitle centerOnMobile />
 
-      <ol className="mt-10 flex flex-col gap-5 lg:mt-14 lg:gap-6">
-        {steps.map((step, i) => {
-          const dark = step.featured;
-          return (
-            <Reveal
-              as="li"
-              key={step.name}
-              className={cn(
-                "rounded-panel border p-5 sm:p-7 lg:p-8",
-                dark ? "border-brand-grey bg-brand-grey text-white" : "border-line bg-white",
-              )}
-            >
-              <div className="flex flex-col gap-x-10 gap-y-3 lg:flex-row lg:items-end lg:justify-between">
-                <div className="flex gap-4">
-                  <span
-                    className="flex size-10 flex-none items-center justify-center rounded-full bg-brand-amber text-lg font-bold text-brand-grey"
-                    aria-hidden
-                  >
-                    {i + 1}
-                  </span>
-                  <div className="flex flex-col gap-1 pt-1">
-                    <h3 className="text-h3">{step.name}</h3>
-                    <p
-                      className={cn("max-w-[760px] text-pretty", dark ? "text-line" : "text-brand-charcoal")}
-                    >
-                      {step.body}
-                    </p>
-                  </div>
-                </div>
-                <Link
-                  href={step.href}
+      <Reveal className="mt-10 lg:mt-14">
+        <div
+          ref={ref}
+          className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.3fr)] lg:gap-10"
+        >
+          <ol className="flex flex-col">
+            {tour.map((item, i) => {
+              const selected = i === index;
+              return (
+                <li
+                  key={item.label}
                   className={cn(
-                    "group inline-flex min-h-11 flex-none items-center gap-1.5 text-[15px] font-semibold max-lg:pl-14",
-                    dark
-                      ? "text-brand-amber hover:text-white"
-                      : "text-brand-orange-deep hover:text-brand-grey",
+                    "border-l-2 pl-5 transition-colors",
+                    selected ? "border-brand-orange" : "border-line",
                   )}
                 >
-                  {step.linkLabel}
-                  <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
+                  <button
+                    type="button"
+                    onClick={() => select(i)}
+                    aria-expanded={selected}
+                    className={cn(
+                      "flex min-h-12 w-full items-center py-2 text-left text-h3 transition-colors",
+                      selected ? "text-brand-grey" : "text-brand-charcoal/70 hover:text-brand-grey",
+                    )}
+                  >
+                    {item.label}
+                  </button>
+                  {selected && (
+                    <div className="pb-5">
+                      <p className="text-base leading-relaxed text-brand-charcoal">{item.body}</p>
+                      <Link
+                        href={item.href}
+                        className="group mt-3 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-brand-orange-deep hover:text-brand-grey"
+                      >
+                        {item.linkLabel}
+                        <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
 
-              <ScreenPair cards={step.screens} onDark={dark} />
-            </Reveal>
-          );
-        })}
-      </ol>
-      <p className="mt-5 text-caption text-brand-charcoal max-lg:text-center">{sampleNote}</p>
+          <div className="flex flex-col gap-3 max-lg:order-first">
+            <AppScreen {...active.screen} />
+            <p className="text-caption text-brand-charcoal">{sampleNote}</p>
+          </div>
+        </div>
+      </Reveal>
     </Section>
   );
 }

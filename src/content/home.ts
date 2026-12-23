@@ -4,10 +4,9 @@ import captureImage from "@/assets/images/hero/capture-woman.png";
 import learnImage from "@/assets/images/hero/learn-man.png";
 import practiceImage from "@/assets/images/hero/practice-woman.png";
 import type { DuoIconName } from "@/components/ui/duo-icon";
-import type { ScreenCard } from "@/components/mockups/screen-pair";
 import type { FeatureIconName } from "@/components/ui/feature-icon";
 import { screens } from "./screens";
-import type { CtaData, FaqData } from "./types";
+import type { AppScreenData, CtaData, FaqData } from "./types";
 
 export const heroHeadline = {
   /** Baris pertama, lalu kata yang selalu satu baris dengan kata bergantian (mulai layar xl) */
@@ -17,13 +16,7 @@ export const heroHeadline = {
   rotatingWords: ["Scalable", "Accessible", "Actionable", "Measurable"],
 };
 
-/** Dua keterangan yang melayang di dekat layar panggilan live di hero Home. */
-export const heroNotes = [
-  { title: "Live voice call", body: "In Bahasa Indonesia or English" },
-  { title: "After the call", body: "See what to fix first" },
-];
-
-/** Foto di CTA penutup Home (urutan baku Capture → Learn → Practice). */
+/** Foto + kartu keterangan di hero dan CTA penutup Home (urutan baku Capture → Learn → Practice). */
 export const heroPersonas: { icon: FeatureIconName; title: string; body: string; image: StaticImageData }[] =
   [
     { icon: "capture", title: "Capture", body: "Collect trusted sales knowledge", image: captureImage },
@@ -71,109 +64,43 @@ export const problemSection = {
   },
 };
 
-/**
- * "How it works" di bawah hero: alur Capture → Learn → Practice → Reflect dengan satu cerita yang sama di semua layar
- * ("your price is too high"), supaya pengunjung paham bagaimana semua fiturnya tersambung.
- */
+/** Tur produk di bawah hero: satu layar aplikasi per langkah (`screens.ts`), maju sendiri tanpa perlu diklik. */
 export const solutionSection = {
   eyebrow: "How it works",
   title: "Meet Repskill: capture what works,\nlearn it, then practice it",
   highlight: "Repskill",
-  lead: "A flight simulator for your sales team. Follow one hard question, “your price is too high”, from your best rep to everyone else.",
+  lead: "A flight simulator for your sales team, built on your own playbook.",
   sampleNote: "Real screens from the app, with sample data.",
-  steps: [
+  tour: [
     {
-      name: "Capture",
-      body: "Your best reps explain how they sell. The AI turns it into articles the whole team can use.",
+      label: "Capture",
+      body: "Interview your top performers by voice or upload what you already have. A content manager approves it before anyone uses it.",
       href: "/features/capture-knowledge/",
       linkLabel: "Explore Capture Knowledge",
-      screens: [
-        {
-          name: "Extraction Studio",
-          title: "The AI interviews your best rep",
-          body: "It asks by voice and writes the draft, so nobody has to write a document.",
-          screen: screens.interview,
-        },
-        {
-          name: "Content Approval",
-          title: "Nothing goes live unchecked",
-          body: "A content manager approves each article before your team or the AI can use it.",
-          screen: screens.approval,
-        },
-      ],
+      screen: screens.approval,
     },
     {
-      name: "Learn",
-      body: "Every rep learns the same answer, taken from your own company knowledge.",
+      label: "Learn",
+      body: "Reps ask questions and get answers from your approved knowledge, with the source next to each answer.",
       href: "/features/learn-knowledge/",
       linkLabel: "Explore Learn Knowledge",
-      screens: [
-        {
-          name: "AI Chat",
-          title: "Reps ask, your knowledge answers",
-          body: "They see which company article the answer came from.",
-          screen: screens.chat,
-        },
-        {
-          name: "Learning Path",
-          title: "A short course that ends in practice",
-          body: "Articles, videos, a test, and a graded role play in one path.",
-          screen: screens.path,
-        },
-      ],
+      screen: screens.chat,
     },
     {
-      name: "Practice",
-      body: "Reps rehearse out loud in a live voice call, before a real customer is on the line.",
+      label: "Practice",
+      body: "Reps talk to an AI buyer out loud, then see what to fix first and the exact moment in the call where it happened.",
       href: "/features/practice/",
       linkLabel: "Explore Practice",
-      featured: true,
-      screens: [
-        {
-          name: "AI as customer",
-          title: "The AI buys, your rep sells",
-          body: "It pushes back like a real buyer. After the call, your rep gets a score and what to fix first.",
-          screen: screens.aiCustomer,
-        },
-        {
-          name: "AI as sales rep",
-          title: "The AI sells, your rep is the customer",
-          body: "Reps throw their hardest question at it and hear a good answer before they need one.",
-          screen: screens.aiRep,
-        },
-      ],
+      screen: screens.aiCustomer,
     },
     {
-      name: "Reflect",
-      body: "See what to fix next, for one rep or the whole team.",
-      href: "/features/practice/#reflection-studio",
-      linkLabel: "Explore Reflection Studio",
-      screens: [
-        {
-          name: "Reflection Studio",
-          title: "Real meetings get feedback too",
-          body: "Upload a recording and see what to fix first, with the exact moment it happened.",
-          screen: screens.reflection,
-        },
-        {
-          name: "Team Dashboard",
-          title: "Managers see who is improving",
-          body: "Who practiced, how each call was rated, and the change since last time.",
-          screen: screens.teamRoleplays,
-        },
-      ],
+      label: "Coach",
+      body: "Managers see who practiced, how each call was rated, and who improved since last time.",
+      href: "/features/practice/#team-dashboard",
+      linkLabel: "Explore Team Dashboard",
+      screen: screens.teamRoleplays,
     },
-  ] as SolutionStep[],
-};
-
-type SolutionStep = {
-  name: string;
-  body: string;
-  href: string;
-  linkLabel: string;
-  /** Panel gelap: hanya Practice, pembeda utama produk */
-  featured?: boolean;
-  screens: ScreenCard[];
+  ] satisfies { label: string; body: string; href: string; linkLabel: string; screen: AppScreenData }[],
 };
 
 /** Pembeda (sales deck, slide 23 & 26): dibangun untuk Indonesia, tata kelola kelas enterprise. */
