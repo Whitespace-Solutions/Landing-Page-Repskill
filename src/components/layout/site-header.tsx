@@ -62,7 +62,7 @@ export function SiteHeader() {
         )}
       >
         {/* Logo kiri; di lg+ menu utama rata kanan, langsung bersebelahan dengan Log in + Book Demo */}
-        <Container className="relative flex h-[72px] items-center gap-3 sm:gap-6">
+        <Container className="relative flex h-[72px] items-center gap-3 max-[359px]:gap-2 sm:gap-6">
           <Link href={home.href} onClick={closeAll} aria-label={home.label} className="flex-none">
             <Image src={logo} alt="Repskill" priority className="h-auto w-[126px] max-[359px]:w-[104px]" />
           </Link>
@@ -107,7 +107,7 @@ export function SiteHeader() {
               <ButtonLink
                 href={primaryCta.href}
                 onClick={closeAll}
-                className="whitespace-nowrap max-lg:h-11 max-lg:px-3.5 max-lg:text-sm lg:py-2.5"
+                className="whitespace-nowrap max-lg:h-11 max-lg:px-2.5 max-lg:text-sm min-[360px]:max-lg:px-3.5 lg:py-2.5"
               >
                 {primaryCta.label}
               </ButtonLink>
