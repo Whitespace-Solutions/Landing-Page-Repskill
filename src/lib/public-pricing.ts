@@ -132,10 +132,11 @@ export async function fetchPublicPricing(signal?: AbortSignal): Promise<PricingR
 /** `5000000` → `5.000.000` (rupiah, titik ribuan; tanpa Intl supaya sama di setiap browser). */
 export const formatIdr = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
-/** `1000` → `1,000`; kredit pecahan tampil apa adanya (`0.5`). */
-export const formatCredits = (n: number): string => {
+/** `1000` → `1,000`; kredit pecahan tampil apa adanya (`0.5`). `thousands` "." = penulisan Indonesia (`1.000`, `0,5`). */
+export const formatCredits = (n: number, thousands: PricingCopy["thousands"] = ","): string => {
   const [whole, frac] = String(n).split(".");
-  return whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (frac ? `.${frac}` : "");
+  const decimal = thousands === "," ? "." : ",";
+  return whole.replace(/\B(?=(\d{3})+(?!\d))/g, thousands) + (frac ? `${decimal}${frac}` : "");
 };
 
 const fill = (template: string, values: Record<string, string>): string =>
@@ -146,8 +147,9 @@ export function buildPlanColumns(
   pricing: PublishedPricing,
   copy: PricingCopy,
 ): { plans: PricingPlan[]; addOn: TokenAddOn | null } {
+  const count = (n: number) => formatCredits(n, copy.thousands);
   const note =
-    pricing.ppnBps === null ? copy.noteNoRate : fill(copy.note, { pct: formatCredits(pricing.ppnBps / 100) });
+    pricing.ppnBps === null ? copy.noteNoRate : fill(copy.note, { pct: count(pricing.ppnBps / 100) });
   const plans = pricing.plans.map((plan): PricingPlan => {
     const words = copy[plan.id];
     const total = plan.id === "annual" ? `${copy.currency} ${formatIdr(plan.periodTotalIdr)}` : undefined;
@@ -170,7 +172,10 @@ export function buildPlanColumns(
       period: copy.period,
       billing: { text: words.billing, was, total },
       savings,
-      features: [fill(words.credits, { credits: formatCredits(plan.credits) }), ...plan.features],
+      features: [
+        fill(words.credits, { credits: count(plan.credits) }),
+        ...plan.features.map((feature) => copy.features?.[feature] ?? feature),
+      ],
       cta: { label: words.cta, href: `${copy.href}?plan=${plan.id}` },
       note,
     };
@@ -187,10 +192,11 @@ export function buildPlanColumns(
       body: copy.addOn.body,
       rate: sameRate ? fill(copy.addOn.rate, { rate: formatIdr(perCredit[0]) }) : undefined,
       options: pricing.topups.map((t) => ({
-        credits: formatCredits(t.credits),
+        credits: count(t.credits),
         price: `${copy.currency} ${formatIdr(t.priceIdr)}`,
       })),
       ctaLabel: copy.addOn.ctaLabel,
+      unit: copy.addOn.unit,
       href: `${copy.href}?plan=topup`,
       note,
     },

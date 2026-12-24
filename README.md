@@ -35,7 +35,7 @@ npm run dev        # http://localhost:3000, auto-reload saat file diubah
 ├── public/                 # File statis yang disajikan apa adanya (robots, og-image, dll.)
 └── src/
     ├── app/                # Routing (1 folder = 1 URL)
-    │   ├── (site)/         # Grup halaman marketing: otomatis pakai header + footer
+    │   ├── (site)/         # Halaman Bahasa Inggris: layout akar (lang="en") + header + footer
     │   │   ├── page.tsx                       # /                       Home
     │   │   ├── features/practice/             # /features/practice/
     │   │   ├── features/capture-knowledge/    # /features/capture-knowledge/
@@ -45,14 +45,14 @@ npm run dev        # http://localhost:3000, auto-reload saat file diubah
     │   │   ├── pricing/                       # /pricing/
     │   │   ├── about/                         # /about/
     │   │   └── book-demo/                     # /book-demo/
-    │   ├── layout.tsx      # Root: font, metadata SEO, provider animasi
+    │   ├── id/             # Halaman Bahasa Indonesia, dengan layout akar sendiri (lang="id")
     │   ├── globals.css     # Design token brand (warna, font) untuk Tailwind
-    │   ├── not-found.tsx   # Halaman 404
+    │   ├── global-not-found.tsx  # Halaman 404
     │   ├── sitemap.ts / robots.ts
     │   └── icon.png        # Favicon
     ├── assets/brand/       # Logo yang di-import oleh komponen
     ├── components/
-    │   ├── layout/         # SiteHeader, SiteFooter
+    │   ├── layout/         # RootDocument (<html>, font, metadata SEO, provider animasi), SiteHeader, SiteFooter
     │   ├── mockups/        # Ilustrasi UI produk (chat AI, learning path, feedback, …) dari data
     │   ├── motion/         # Primitive animasi: Reveal, Stagger, AnimatedBar, MotionProvider
     │   ├── sections/       # Blok besar per halaman (home/, features/, pricing/, …) + shared/
@@ -75,6 +75,7 @@ Semua teks ada di `src/content/`. Ubah di sana, tidak perlu menyentuh komponen.
 | `clients.ts`                               | Logo di section Our Clients (termasuk klien tanpa success story) |
 | `success-stories-page.ts`                  | Halaman induk Success Stories                                    |
 | `pricing.ts` / `about.ts` / `book-demo.ts` | Halaman masing-masing                                            |
+| `id/`                                      | Semua halaman Bahasa Indonesia, termasuk menu dan footernya      |
 
 **Menambah success story baru:** tambahkan satu objek di `success-stories.ts`. Halaman, kartu, logo klien, menu, dan
 sitemap ikut terbuat otomatis. Set `draft: false` setelah kontennya disetujui klien (badge "Draft content" akan hilang).
@@ -85,6 +86,16 @@ sitemap ikut terbuat otomatis. Set `draft: false` setelah kontennya disetujui kl
 2. Taruh teksnya di `src/content/<nama-halaman>.ts`, section-nya di `src/components/sections/<nama-halaman>/`.
 3. Daftarkan link-nya di `src/content/navigation.ts` (header, footer, dan sitemap ikut berubah).
 4. Ikuti pola di [`docs/design-system/`](docs/design-system/).
+
+**Halaman Bahasa Indonesia:** buat `src/app/id/<nama-url>/page.tsx`, taruh teksnya di `src/content/id/`, lalu daftarkan di
+`src/content/id/routes.ts` (menu, footer, kartu "Baca juga", dan sitemap ikut berubah). Penjelasan tentang Repskill selalu
+diambil dari `src/content/id/site.ts`. Pasang `hreflang` hanya bila ada halaman Inggris yang benar-benar terjemahannya; saat
+ini tidak ada.
+
+### Setelah deploy: beri tahu Bing (IndexNow)
+
+`node scripts/indexnow.mjs` mengirim semua alamat di sitemap yang sedang live ke IndexNow (dipakai Bing dan Copilot; Google
+tidak memakainya). Jalankan setelah situs live menampilkan versi baru. Kuncinya memang publik: berkas `.txt` di `public/`.
 
 ### Formulir (Book Demo, Talk to Us, Feature Request)
 
@@ -135,7 +146,7 @@ Caddy memakai `Caddyfile`). Project Railway: **repskill-landing**, service **lan
 
 - Variable service `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_LOGIN_URL`, `NEXT_PUBLIC_FORM_ENDPOINT`, `NEXT_PUBLIC_WEB3FORMS_KEY`
   dipakai saat build (sama dengan GitHub variable di atas). Ubah variable lalu **redeploy**, karena nilainya ditanam saat build.
-- Harga di `/pricing/` tidak ada di kode: dimuat dari `GET https://app.repskill.ai/api/public/pricing` (daftar harga yang Super Admin publikasikan), sekali saat build (supaya ada di HTML untuk mesin pencari) dan sekali di browser (supaya pengunjung selalu melihat harga terbaru). Setelah harga diubah, deploy ulang supaya angka di HTML ikut berubah. Backend tidak terjangkau saat build = build tetap jalan, HTML tanpa angka. Untuk menunjuk ke backend lain (mis. staging) isi `NEXT_PUBLIC_PRICING_API_URL` saat build atau dev; belum ada harga yang dipublikasikan = halaman menampilkan Talk to Us.
+- Harga di `/pricing/` dan `/id/harga/` tidak ada di kode: dimuat dari `GET https://app.repskill.ai/api/public/pricing` (daftar harga yang Super Admin publikasikan), sekali saat build (supaya ada di HTML untuk mesin pencari) dan sekali di browser (supaya pengunjung selalu melihat harga terbaru). Setelah harga diubah, deploy ulang supaya angka di HTML ikut berubah. Backend tidak terjangkau saat build = build tetap jalan, HTML tanpa angka. Untuk menunjuk ke backend lain (mis. staging) isi `NEXT_PUBLIC_PRICING_API_URL` saat build atau dev; belum ada harga yang dipublikasikan = halaman menampilkan Talk to Us.
 - Deploy manual dari komputer: `railway up --service landing`.
 - Jalankan container lokal: `docker build -t repskill-web . && docker run -p 8080:8080 repskill-web`.
 
@@ -151,9 +162,9 @@ Setup sekali (perlu admin repo):
 2. GitHub repo → **Settings → Secrets and variables → Actions** → secret **`RAILWAY_TOKEN`** = token tadi;
    tab Variables → **`SITE_URL`** = `https://landing.repskill.ai`.
 3. Railway → service **landing → Settings → Source**: pastikan **tidak** terhubung ke repo GitHub (kalau terhubung,
-   setiap push ter-deploy dua kali dan melewati CI). Cukup *Disconnect*.
-4. Disarankan: GitHub → **Settings → Branches → Add rule** untuk `main`: *Require a pull request* dan *Require status
-   checks* (`verify`, `container`). Atau **Settings → Environments → production → Required reviewers** untuk
+   setiap push ter-deploy dua kali dan melewati CI). Cukup _Disconnect_.
+4. Disarankan: GitHub → **Settings → Branches → Add rule** untuk `main`: _Require a pull request_ dan _Require status
+   checks_ (`verify`, `container`). Atau **Settings → Environments → production → Required reviewers** untuk
    persetujuan manual sebelum deploy.
 
 Rollback cepat: Railway → service → **Deployments** → deploy sebelumnya → **Redeploy**.

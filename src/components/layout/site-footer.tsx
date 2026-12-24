@@ -5,9 +5,9 @@ import { Container } from "@/components/ui/container";
 import { Wireframe } from "@/components/ui/wireframe";
 import { siteConfig } from "@/config/site";
 import { showLegalLinks } from "@/config/visibility";
-import { footerNav, legalLinks } from "@/content/navigation";
+import { siteFooterNav, type FooterNav } from "@/content/navigation";
 
-export function SiteFooter() {
+export function SiteFooter({ nav = siteFooterNav }: { nav?: FooterNav }) {
   return (
     <footer className="relative overflow-hidden bg-brand-grey text-white">
       {/* Wireframe dekoratif di pojok kanan bawah, digeser 19% ke kanan dan ke bawah sehingga ±65% bentuknya terlihat.
@@ -24,14 +24,14 @@ export function SiteFooter() {
         <div className="flex flex-wrap items-start justify-between gap-12">
           {/* Tombol Book Demo tidak diulang di sini: sudah ada di FinalCta tepat di atas footer dan di kolom GET STARTED. */}
           <div className="flex max-w-xs flex-col gap-5">
-            <Link href="/" aria-label="Repskill home">
+            <Link href={nav.home.href} aria-label={nav.home.label}>
               <Image src={logoReverse} alt="Repskill" className="h-auto w-[150px]" />
             </Link>
-            <p className="text-lg font-semibold">{siteConfig.tagline}</p>
+            <p className="text-lg font-semibold">{nav.tagline}</p>
           </div>
 
           <nav className="grid grid-cols-2 gap-x-12 gap-y-10 sm:grid-cols-4" aria-label="Footer">
-            {footerNav.map((group) => (
+            {nav.groups.map((group) => (
               <div key={group.title} className="flex flex-col gap-3">
                 <span className="text-xs font-bold tracking-[0.14em] text-brand-amber">{group.title}</span>
                 {group.links.map((link) => (
@@ -50,17 +50,25 @@ export function SiteFooter() {
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/10 pt-6 text-sm text-line/70">
           <span>
-            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+            © {new Date().getFullYear()} {siteConfig.name}
+            {`. ${nav.rights}`}
           </span>
           {showLegalLinks && (
             <nav className="flex gap-6" aria-label="Legal">
-              {legalLinks.map((link) => (
+              {nav.legal.map((link) => (
                 <a key={link.href} href={link.href} className="transition-colors hover:text-white">
                   {link.label}
                 </a>
               ))}
             </nav>
           )}
+          <Link
+            href={nav.language.href}
+            lang={nav.language.lang}
+            className="-my-3 py-3 transition-colors hover:text-white"
+          >
+            {nav.language.label}
+          </Link>
         </div>
       </Container>
     </footer>

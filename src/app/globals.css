@@ -174,6 +174,18 @@
   }
 }
 
+/* Cetak: halaman dengan section `.print-sheet` (lembar penilaian di `/id/contoh-dialog-role-play-sales/`) hanya mencetak
+   section itu. Isi yang belum sempat muncul saat digulir (`Reveal`) dipaksa terlihat. */
+@media print {
+  body:has(.print-sheet) :is(header, footer, main > :not(.print-sheet)) {
+    display: none;
+  }
+  .print-sheet * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 /* Ikon DuoIcon beranimasi (`<DuoIcon animated />`): loop halus pada aksen oranye. Hanya jalan bila pengguna tidak memilih
    "reduce motion"; tanpa animasi ikon tampil statis seperti biasa. */
 @media (prefers-reduced-motion: no-preference) {

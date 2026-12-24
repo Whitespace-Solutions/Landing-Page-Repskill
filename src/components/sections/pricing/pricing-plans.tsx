@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { RichText } from "@/components/ui/rich-text";
 import { Section } from "@/components/ui/section";
-import { pricingPage, type PricingPlan } from "@/content/pricing";
+import { pricingPage, type PlansText, type PricingPlan } from "@/content/pricing";
 import { cn } from "@/lib/cn";
 import { buildPlanColumns, type PricingResult } from "@/lib/public-pricing";
 import { PlanCheck, PlanTag } from "./plan-parts";
@@ -20,8 +20,7 @@ const PANEL = "overflow-hidden rounded-panel border border-line bg-white";
  * tidak membawanya. Bila belum ada harga yang dipublikasikan atau backend gagal, panel diganti kartu Book a demo dengan alasan sebenarnya. Warna minimal: hanya tombol paket `badge`
  * (Annual) yang oranye.
  */
-export function PricingPlans() {
-  const { plans } = pricingPage;
+export function PricingPlans({ text: plans = pricingPage.plans }: { text?: PlansText }) {
   const result = usePublicPricing();
 
   return (
@@ -32,16 +31,22 @@ export function PricingPlans() {
       {result === null ? (
         <PlansSkeleton label={plans.loadingLabel} />
       ) : result.status === "ready" ? (
-        <ReadyPlans result={result} />
+        <ReadyPlans result={result} copy={plans.copy} />
       ) : (
-        <Unavailable result={result} />
+        <Unavailable result={result} unavailable={plans.unavailable} />
       )}
     </Section>
   );
 }
 
-function ReadyPlans({ result }: { result: Extract<PricingResult, { status: "ready" }> }) {
-  const { plans, addOn } = buildPlanColumns(result.pricing, pricingPage.plans.copy);
+function ReadyPlans({
+  result,
+  copy,
+}: {
+  result: Extract<PricingResult, { status: "ready" }>;
+  copy: PlansText["copy"];
+}) {
+  const { plans, addOn } = buildPlanColumns(result.pricing, copy);
   return (
     <Reveal
       className={cn(
@@ -89,8 +94,13 @@ function PlansSkeleton({ label }: { label: string }) {
 }
 
 /** Belum ada harga yang dipublikasikan, atau gagal dimuat: jalur Book a demo, bukan angka lama. */
-function Unavailable({ result }: { result: Exclude<PricingResult, { status: "ready" }> }) {
-  const { unavailable } = pricingPage.plans;
+function Unavailable({
+  result,
+  unavailable,
+}: {
+  result: Exclude<PricingResult, { status: "ready" }>;
+  unavailable: PlansText["unavailable"];
+}) {
   const reason =
     result.status === "not-published"
       ? unavailable.notPublished

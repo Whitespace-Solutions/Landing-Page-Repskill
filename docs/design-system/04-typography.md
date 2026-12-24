@@ -1,7 +1,7 @@
 # 04 · Typography
 
 **Typeface: Plus Jakarta Sans** (Regular 400 · Medium 500 · SemiBold 600 · Bold 700 · ExtraBold 800).
-Dimuat lewat `next/font` di [`src/app/layout.tsx`](../../src/app/layout.tsx). Jangan menambah font lain.
+Dimuat lewat `next/font` di [`src/components/layout/root-document.tsx`](../../src/components/layout/root-document.tsx). Jangan menambah font lain.
 
 ## Skala
 

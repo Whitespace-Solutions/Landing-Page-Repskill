@@ -37,7 +37,7 @@
 	handle_errors {
 		@own {
 			expression {err.status_code} == 404
-			path_regexp (?i)^/(features|guide|pricing|enterprise|about|book-demo)(/|$)
+			path_regexp (?i)^/(features|guide|pricing|enterprise|about|book-demo|id)(/|$)
 		}
 		handle @own {
 			rewrite * /404.html

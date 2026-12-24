@@ -6,6 +6,14 @@ import type { VisualCtaLayout } from "@/components/sections/shared/visual-cta";
 import { primaryCta, talkToUs } from "./navigation";
 import type { CtaData, FaqData, Link, PageHeroData } from "./types";
 
+/** Kata-kata section Plans dalam satu bahasa (versi Indonesia: `src/content/id/pricing.ts`). */
+export type PlansText = {
+  title: string;
+  copy: PricingCopy;
+  loadingLabel: string;
+  unavailable: PricingUnavailable;
+};
+
 /** Satu kolom paket yang siap dirender; angka dan fitur datang dari daftar harga yang dipublikasikan (lihat `src/lib/public-pricing.ts`). */
 export type PricingPlan = {
   /** Label kecil di kanan nama, mis. "Subscription" */
@@ -34,6 +42,8 @@ export type TokenAddOn = {
   /** Harga per credit, hanya bila semua paket sama; tampil sekali di bawah judul */
   rate?: string;
   options: { credits: string; price: string }[];
+  /** Kata di belakang jumlah, mis. "credits" */
+  unit: string;
   /** `{credits}` diganti jumlah credits paket yang dipilih */
   ctaLabel: string;
   href: string;
@@ -55,7 +65,11 @@ export type PricingCopy = {
   /** `{pct}` = tarif PPN; tanpa tarif memakai `noteNoRate` */
   note: string;
   noteNoRate: string;
-  addOn: { eyebrow: string; title: string; body: string; rate: string; ctaLabel: string };
+  addOn: { eyebrow: string; title: string; body: string; rate: string; ctaLabel: string; unit: string };
+  /** Pemisah ribuan untuk jumlah credits */
+  thousands: "," | ".";
+  /** Terjemahan daftar fitur dari Super Admin (yang ditulis dalam Bahasa Inggris); yang tidak terdaftar tampil apa adanya */
+  features?: Record<string, string>;
   href: string;
 };
 
@@ -72,7 +86,7 @@ export type PricingUnavailable = {
 
 export const pricingPage: {
   hero: PageHeroData;
-  plans: { title: string; copy: PricingCopy; loadingLabel: string; unavailable: PricingUnavailable };
+  plans: PlansText;
   comparison: {
     eyebrow: string;
     title: string;
@@ -128,7 +142,9 @@ export const pricingPage: {
         body: "Credits land in your balance as soon as payment is recorded. Top-up credits do not expire monthly; they stay as long as your subscription is active.",
         rate: "Rp {rate} per credit",
         ctaLabel: "Buy {credits} credits",
+        unit: "credits",
       },
+      thousands: ",",
       href: "/book-demo/",
     },
   },

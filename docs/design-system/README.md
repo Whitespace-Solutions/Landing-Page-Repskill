@@ -27,7 +27,8 @@ guideline bertentangan, brand guideline yang menang. Perbarui dokumen ini.
    `text-[36px]`, dan sejenisnya di komponen. Token ada di [`src/app/globals.css`](../../src/app/globals.css).
 6. **Animasi halus dan bermakna.** Fade + naik saat masuk layar, berurutan untuk list. Tanpa efek berlebihan. Harus tetap
    rapi saat "reduce motion" aktif.
-7. **Teks: jelas, percaya diri, membimbing.** Kalimat aktif dan pendek. Bahasa Inggris untuk copy website.
+7. **Teks: jelas, percaya diri, membimbing.** Kalimat aktif dan pendek. Bahasa Inggris untuk copy website, kecuali halaman
+   `/id/`: Bahasa Indonesia yang wajar dengan sapaan "Anda", judul berhuruf besar di awal kalimat saja.
 8. **Logo tidak boleh dimodifikasi.** Pakai file dari `src/assets/brand/`.
 
 ## Menambah token baru
