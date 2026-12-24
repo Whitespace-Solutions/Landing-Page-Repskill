@@ -64,7 +64,7 @@ export function Hero(props: Partial<typeof heroSection>) {
           </motion.p>
           <motion.div
             variants={rise}
-            className="mt-2 grid w-full max-w-[440px] grid-cols-2 gap-3 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:justify-center lg:justify-start"
+            className="mt-2 grid w-full max-w-[440px] grid-cols-2 gap-3 max-[359px]:grid-cols-1 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:justify-center lg:justify-start"
           >
             <ButtonLink
               href={primary.href}

@@ -5,7 +5,7 @@ import learnPortrait from "@/assets/images/cta/learn-portrait.webp";
 import practicePortrait from "@/assets/images/cta/practice-portrait.webp";
 import type { CtaData, FaqData, FeatureBlockData, PageHeroData } from "../types";
 import { idPrimaryCta } from "./navigation";
-import { idPages } from "./routes";
+import { idHref, idPages } from "./routes";
 import { whatIsRepskill } from "./site";
 import type { NumberedStepsData, Topics } from "./types";
 
@@ -205,7 +205,7 @@ export const idRolePlayPage = {
     highlight: "percakapan yang sulit",
     body: "Bawa satu situasi yang sering dihadapi tim Anda, dan kami tunjukkan latihannya saat demo.",
     primary: idPrimaryCta,
-    secondary: { label: "Lihat Harga", href: idPages.pricing.href },
+    secondary: { label: "Lihat Harga", href: idHref("/pricing/") },
   } satisfies CtaData,
   ctaVisual: { image: learnPortrait, layout: "learn" as const },
 };

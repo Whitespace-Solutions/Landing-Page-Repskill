@@ -1,7 +1,7 @@
 import { Reveal } from "@/components/motion/reveal";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
-import { pricingPage } from "@/content/pricing";
+import { pricingPage, type ComparisonText } from "@/content/pricing";
 import { cn } from "@/lib/cn";
 
 /** Centang di dalam lingkaran untuk tabel perbandingan */
@@ -24,7 +24,17 @@ function Check({ className }: { className?: string }) {
   );
 }
 
-function ComparisonValue({ value, highlight }: { value: boolean | string; highlight: boolean }) {
+function ComparisonValue({
+  value,
+  highlight,
+  yes,
+  no,
+}: {
+  value: boolean | string;
+  highlight: boolean;
+  yes: string;
+  no: string;
+}) {
   if (typeof value === "string")
     return <span className="text-sm font-semibold text-brand-charcoal">{value}</span>;
   if (value)
@@ -36,19 +46,18 @@ function ComparisonValue({ value, highlight }: { value: boolean | string; highli
         )}
       >
         <Check />
-        <span className="sr-only">Yes</span>
+        <span className="sr-only">{yes}</span>
       </span>
     );
   return (
     <span className="text-xl leading-none text-brand-charcoal/40">
-      —<span className="sr-only">No</span>
+      —<span className="sr-only">{no}</span>
     </span>
   );
 }
 
 /** Feature Comparison */
-export function FeatureComparison() {
-  const { comparison } = pricingPage;
+export function FeatureComparison({ text: comparison = pricingPage.comparison }: { text?: ComparisonText }) {
   return (
     <Section tone="surface" containerClassName="pt-0 lg:pt-0">
       <SectionHeader
@@ -62,7 +71,7 @@ export function FeatureComparison() {
         <table className="w-full border-collapse text-left">
           <thead>
             <tr className="border-b border-line">
-              <th className="px-4 py-5 text-eyebrow text-brand-charcoal sm:px-6">CAPABILITY</th>
+              <th className="px-4 py-5 text-eyebrow text-brand-charcoal sm:px-6">{comparison.capability}</th>
               {comparison.columns.map((col, i) => (
                 <th
                   key={col}
@@ -83,7 +92,12 @@ export function FeatureComparison() {
                 {row.values.map((value, i) => (
                   <td key={i} className={cn("px-2 py-4 sm:px-6", i === 1 && "bg-brand-orange/5")}>
                     <div className="flex justify-center">
-                      <ComparisonValue value={value} highlight={i === 1} />
+                      <ComparisonValue
+                        value={value}
+                        highlight={i === 1}
+                        yes={comparison.yes}
+                        no={comparison.no}
+                      />
                     </div>
                   </td>
                 ))}

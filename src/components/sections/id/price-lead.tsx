@@ -4,7 +4,7 @@ import { usePublicPricing } from "@/components/sections/pricing/pricing-data";
 import { idPricingPage } from "@/content/id/pricing";
 import { formatCredits, formatIdr } from "@/lib/public-pricing";
 
-/** Kalimat harga di hero `/id/harga/`, disusun dari daftar harga yang dipublikasikan (dari build, lalu yang terbaru). */
+/** Kalimat harga di hero `/id/pricing/`, disusun dari daftar harga yang dipublikasikan (dari build, lalu yang terbaru). */
 export function PriceLead() {
   const result = usePublicPricing();
   const { price, fallback, scope } = idPricingPage.lead;

@@ -14,6 +14,20 @@ export type PlansText = {
   unavailable: PricingUnavailable;
 };
 
+/** Tabel perbandingan dalam satu bahasa */
+export type ComparisonText = {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  /** Judul kolom pertama */
+  capability: string;
+  /** Dibaca pembaca layar untuk centang dan strip */
+  yes: string;
+  no: string;
+  columns: [string, string];
+  rows: { label: string; values: [boolean | string, boolean | string] }[];
+};
+
 /** Satu kolom paket yang siap dirender; angka dan fitur datang dari daftar harga yang dipublikasikan (lihat `src/lib/public-pricing.ts`). */
 export type PricingPlan = {
   /** Label kecil di kanan nama, mis. "Subscription" */
@@ -87,13 +101,7 @@ export type PricingUnavailable = {
 export const pricingPage: {
   hero: PageHeroData;
   plans: PlansText;
-  comparison: {
-    eyebrow: string;
-    title: string;
-    lead: string;
-    columns: [string, string];
-    rows: { label: string; values: [boolean | string, boolean | string] }[];
-  };
+  comparison: ComparisonText;
   faq: FaqData;
   cta: CtaData;
   ctaVisual: { image: StaticImageData; layout: VisualCtaLayout };
@@ -152,6 +160,9 @@ export const pricingPage: {
     eyebrow: "Feature Comparison",
     title: "Training vs. building capability",
     lead: "Training shares information. Repskill builds the skills that show up in real sales conversations.",
+    capability: "CAPABILITY",
+    yes: "Yes",
+    no: "No",
     columns: ["Traditional training", "Repskill"],
     rows: [
       { label: "Built from your own top performers' expertise", values: [false, true] },

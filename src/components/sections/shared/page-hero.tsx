@@ -23,7 +23,7 @@ export function PageHero({
   layout,
   centerOnMobile = false,
 }: Omit<PageHeroData, "lead"> & {
-  /** Teks, atau komponen yang menyusun kalimatnya sendiri (kalimat harga di `/id/harga/`) */
+  /** Teks, atau komponen yang menyusun kalimatnya sendiri (kalimat harga di `/id/pricing/`) */
   lead: React.ReactNode;
   /** Teks & tombol rata tengah di bawah `lg` (satu kolom), rata kiri mulai `lg`. Dipakai halaman fitur & Pricing. */
   centerOnMobile?: boolean;

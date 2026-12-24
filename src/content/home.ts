@@ -1,18 +1,14 @@
 /** Konten halaman Home. Teks dipisah dari komponen agar mudah diganti tanpa menyentuh layout. */
 import type { StaticImageData } from "next/image";
-import captureShot from "@/assets/images/app/capture-approval.webp";
-import learnShot from "@/assets/images/app/learn-chat.webp";
-import practiceShot from "@/assets/images/app/practice-review.webp";
-import teamShot from "@/assets/images/app/team-roleplays.webp";
 import captureImage from "@/assets/images/hero/capture-woman.webp";
 import learnImage from "@/assets/images/hero/learn-man.webp";
 import practiceImage from "@/assets/images/hero/practice-woman.webp";
-import type { TourStep } from "@/components/mockups/product-tour";
 import type { DuoIconName } from "@/components/ui/duo-icon";
 import type { FeatureIconName } from "@/components/ui/feature-icon";
 import type { enterpriseBand } from "./enterprise";
 import { primaryCta } from "./navigation";
-import type { CtaData, FaqData } from "./types";
+import { screens } from "./screens";
+import type { AppScreenData, CtaData, FaqData } from "./types";
 
 export const heroHeadline = {
   /** Baris pertama, lalu kata yang selalu satu baris dengan kata bergantian (mulai layar xl) */
@@ -22,7 +18,7 @@ export const heroHeadline = {
   rotatingWords: ["Scalable", "Accessible", "Actionable", "Measurable"],
 };
 
-/** Foto + kartu keterangan di ilustrasi hero Home (urutan baku Capture → Learn → Practice). */
+/** Foto + kartu keterangan di hero dan CTA penutup Home (urutan baku Capture → Learn → Practice). */
 export const heroPersonas: { icon: FeatureIconName; title: string; body: string; image: StaticImageData }[] =
   [
     { icon: "capture", title: "Capture", body: "Collect trusted sales knowledge", image: captureImage },
@@ -71,7 +67,7 @@ export const problemSection = {
   fixesLabel: "WHY THE USUAL FIXES FAIL",
   fixes: [
     { label: "Classroom training", verdict: "Easy to forget and hard to use." },
-    { label: "Roleplay with coworkers", verdict: "Awkward, rare, and never scored." },
+    { label: "Role play with coworkers", verdict: "Awkward, rare, and never scored." },
     { label: "Generic AI", verdict: "Sounds smart but doesn't know the business." },
   ],
   closing: {
@@ -80,7 +76,7 @@ export const problemSection = {
   },
 };
 
-/** Tur produk di bawah hero. Layarnya diambil dari aplikasi yang sesungguhnya; nama orang dan perusahaan di dalamnya fiktif. */
+/** Tur produk di bawah hero: satu layar aplikasi per langkah (`screens.ts`), maju sendiri tanpa perlu diklik. */
 export const solutionSection = {
   eyebrow: "How it works",
   title: "Meet Repskill: capture what works,\nlearn it, then practice it",
@@ -93,34 +89,30 @@ export const solutionSection = {
       body: "Interview your top performers by voice or upload what you already have. A content manager approves it before anyone uses it.",
       href: "/features/capture-knowledge/",
       linkLabel: "Explore Capture Knowledge",
-      image: captureShot,
-      alt: "Repskill Content Approval: sales articles submitted by contributors, each waiting for review.",
+      screen: screens.approval,
     },
     {
       label: "Learn",
       body: "Reps ask questions and get answers from your approved knowledge, with the source next to each answer.",
       href: "/features/learn-knowledge/",
       linkLabel: "Explore Learn Knowledge",
-      image: learnShot,
-      alt: "Repskill Chat: a step-by-step answer to how to handle a price objection, based on company knowledge.",
+      screen: screens.chat,
     },
     {
       label: "Practice",
       body: "Reps talk to an AI buyer out loud, then see what to fix first and the exact moment in the call where it happened.",
       href: "/features/practice/",
       linkLabel: "Explore Practice",
-      image: practiceShot,
-      alt: "Repskill practice review: 4 of 8 criteria passed, the call transcript, and what to fix first with timestamps.",
+      screen: screens.aiCustomer,
     },
     {
       label: "Coach",
       body: "Managers see who practiced, how each call was rated, and who improved since last time.",
       href: "/features/practice/#team-dashboard",
       linkLabel: "Explore Team Dashboard",
-      image: teamShot,
-      alt: "Repskill Team Dashboard: finished role plays across the company with ratings compared to the previous attempt.",
+      screen: screens.teamRoleplays,
     },
-  ] satisfies (TourStep & { body: string; href: string; linkLabel: string })[],
+  ] satisfies { label: string; body: string; href: string; linkLabel: string; screen: AppScreenData }[],
 };
 
 /** Pembeda (sales deck, slide 23 & 26): dibangun untuk Indonesia, tata kelola kelas enterprise. */
@@ -139,15 +131,11 @@ export const differentiators = {
         },
         {
           title: "Bilingual end to end",
-          body: "English and Bahasa Indonesia across screens, buyer voices, and reports, so every rep feels at home.",
-        },
-        {
-          title: "Voice-first practice",
-          body: "A live spoken conversation with the buyer, not a text quiz, so reps build real confidence out loud.",
+          body: "English and Bahasa Indonesia across screens, buyer voices, and reports.",
         },
         {
           title: "Your company's voice",
-          body: "AI features use your approved knowledge and follow the rules you set.",
+          body: "The AI uses the knowledge you approved and follows your rules, including what it must not say.",
         },
       ],
     },
@@ -159,16 +147,12 @@ export const differentiators = {
           body: "Each company's knowledge lives in its own isolated store, never mixed with anyone else's.",
         },
         {
-          title: "Approval gates the AI",
-          body: "Articles and files stay out of answers, role plays, and scores until they are approved.",
-        },
-        {
           title: "Roles and secure sign-in",
-          body: "Set what the AI must never say, assign five roles, and sign in with Google, Microsoft, or a password with optional two-factor.",
+          body: "Five roles, sign-in with Google, Microsoft, or a password, and optional two-factor.",
         },
         {
           title: "Practice is private by default",
-          body: "By default, only the rep can play their practice recordings, unless they share a copy. If your company lets supervisors and admins listen, reps are told before the call starts.",
+          body: "By default, only the rep can play their practice recordings, unless they share a copy. If your company turns listening on, reps are told before the call starts.",
         },
       ],
     },
@@ -192,6 +176,11 @@ export const homeFaq: FaqData = {
         "Repskill is an AI sales training platform. It collects what your best salespeople know, turns it into learning material, and lets every rep practice real sales conversations with an AI buyer that uses your own products and playbook.",
     },
     {
+      question: "How much does Repskill cost?",
+      answer:
+        "You pay one price for the whole company, not per person, and every plan includes unlimited members. The current prices are on the Pricing page.",
+    },
+    {
       question: "Can reps practice in Bahasa Indonesia?",
       answer:
         "Yes. The AI buyer speaks natural Indonesian or English, and the app is available in both languages.",
@@ -202,9 +191,13 @@ export const homeFaq: FaqData = {
         "No. The AI can interview your top performers by voice and draft articles from what they say. You can also upload documents and videos you already have.",
     },
     {
+      question: "Do reps need to install anything?",
+      answer: "No. Repskill runs in the browser, on a computer or a phone.",
+    },
+    {
       question: "Can managers listen to practice calls?",
       answer:
-        "Not by default. Managers see ratings and transcripts, while the recording stays with the rep. If your company turns listening on, reps are told before the call starts.",
+        "Not by default. Managers see ratings and transcripts, while the recording stays with the rep unless they share it. If your company turns listening on, reps are told before the call starts.",
     },
     {
       question: "Can Repskill be customized for our company?",

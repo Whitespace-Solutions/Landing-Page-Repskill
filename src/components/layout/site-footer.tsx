@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import logoReverse from "@/assets/brand/repskill-logo-reverse.png";
+import { LanguageLink } from "@/components/layout/language-link";
 import { Container } from "@/components/ui/container";
 import { Wireframe } from "@/components/ui/wireframe";
 import { siteConfig } from "@/config/site";
@@ -62,13 +63,7 @@ export function SiteFooter({ nav = siteFooterNav }: { nav?: FooterNav }) {
               ))}
             </nav>
           )}
-          <Link
-            href={nav.language.href}
-            lang={nav.language.lang}
-            className="-my-3 py-3 transition-colors hover:text-white"
-          >
-            {nav.language.label}
-          </Link>
+          <LanguageLink className="-my-3 py-3 transition-colors hover:text-white" />
         </div>
       </Container>
     </footer>

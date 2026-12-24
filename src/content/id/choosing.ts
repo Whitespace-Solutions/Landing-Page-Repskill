@@ -5,7 +5,7 @@
 import capturePortrait from "@/assets/images/cta/capture-portrait.webp";
 import type { CtaData, FaqData, PageHeroData } from "../types";
 import { idPrimaryCta } from "./navigation";
-import { idPages } from "./routes";
+import { idHref } from "./routes";
 import { whatIsRepskill } from "./site";
 import type { NumberedStepsData, Topics } from "./types";
 
@@ -146,7 +146,7 @@ export const idChoosingPage = {
     highlight: "enam pertanyaan ini",
     body: "Pilih satu situasi dari tim Anda, lalu nilai kami dengan daftar yang sama seperti penyedia lain.",
     primary: idPrimaryCta,
-    secondary: { label: "Lihat Harga", href: idPages.pricing.href },
+    secondary: { label: "Lihat Harga", href: idHref("/pricing/") },
   } satisfies CtaData,
   ctaVisual: { image: capturePortrait, layout: "capture" as const },
 };

@@ -4,7 +4,8 @@
  */
 import { heroPersonas, problemSection, solutionSection, type HomeContent } from "../home";
 import { idPrimaryCta } from "./navigation";
-import { idPages } from "./routes";
+import { idHref } from "./routes";
+import { idScreens } from "./screens";
 import { whatIsRepskill } from "./site";
 
 const [capture, learn, practice] = heroPersonas;
@@ -42,33 +43,32 @@ export const idHomePage = {
       sampleNote: "Tampilan asli dari aplikasi, dengan data contoh.",
       tour: [
         {
-          ...captureStep,
           label: "Kumpulkan",
-          body: "Wawancarai sales terbaik Anda dengan suara atau unggah materi yang sudah ada. Pengelola konten menyetujuinya sebelum dipakai siapa pun.",
-          linkLabel: "Lihat Capture Knowledge",
-          alt: "Persetujuan konten di Repskill: artikel sales yang dikirim para kontributor, masing-masing menunggu ditinjau.",
+          body: "Wawancarai sales terbaik Anda dengan suara atau unggah materi yang sudah ada. Manajer konten menyetujuinya sebelum dipakai siapa pun.",
+          href: idHref(captureStep.href),
+          linkLabel: "Lihat Kumpulkan Pengetahuan",
+          screen: idScreens.approval,
         },
         {
-          ...learnStep,
           label: "Pelajari",
           body: "Sales bertanya dan mendapat jawaban dari pengetahuan yang sudah Anda setujui, dengan sumber di samping setiap jawaban.",
-          linkLabel: "Lihat Learn Knowledge",
-          alt: "Obrolan di Repskill: jawaban langkah demi langkah tentang cara menghadapi keberatan harga, berdasarkan pengetahuan perusahaan.",
+          href: idHref(learnStep.href),
+          linkLabel: "Lihat Pelajari Pengetahuan",
+          screen: idScreens.chat,
         },
         {
-          ...practiceStep,
           label: "Latih",
           body: "Sales berbicara langsung dengan pembeli AI, lalu melihat apa yang perlu diperbaiki lebih dulu dan tepat di bagian mana dalam panggilan hal itu terjadi.",
-          href: idPages.rolePlay.href,
-          linkLabel: "Lihat AI Role Play",
-          alt: "Hasil latihan di Repskill: 4 dari 8 kriteria terpenuhi, transkrip panggilan, dan yang perlu diperbaiki lebih dulu beserta waktu kejadiannya.",
+          href: idHref(practiceStep.href),
+          linkLabel: "Lihat Latihan",
+          screen: idScreens.aiCustomer,
         },
         {
-          ...coachStep,
           label: "Bimbing",
           body: "Manajer melihat siapa yang sudah berlatih, bagaimana penilaian setiap panggilan, dan siapa yang membaik sejak latihan sebelumnya.",
+          href: idHref(coachStep.href),
           linkLabel: "Lihat Dasbor Tim",
-          alt: "Dasbor Tim di Repskill: role play yang sudah selesai di seluruh perusahaan, dengan penilaian yang dibandingkan dengan percobaan sebelumnya.",
+          screen: idScreens.teamRoleplays,
         },
       ],
     },
@@ -120,15 +120,11 @@ export const idHomePage = {
             },
             {
               title: "Dua bahasa di semua bagian",
-              body: "Bahasa Indonesia dan Inggris di tampilan, suara pembeli, dan laporan, sehingga setiap sales merasa nyaman.",
-            },
-            {
-              title: "Latihan dengan suara",
-              body: "Percakapan lisan langsung dengan pembeli, bukan kuis tertulis, sehingga sales benar-benar percaya diri saat berbicara.",
+              body: "Bahasa Indonesia dan Inggris di tampilan, suara pembeli, dan laporan.",
             },
             {
               title: "Suara perusahaan Anda",
-              body: "Fitur AI memakai pengetahuan yang sudah Anda setujui dan mengikuti aturan yang Anda tetapkan.",
+              body: "AI memakai pengetahuan yang sudah Anda setujui dan mengikuti aturan Anda, termasuk apa yang tidak boleh dikatakannya.",
             },
           ],
         },
@@ -140,16 +136,12 @@ export const idHomePage = {
               body: "Pengetahuan setiap perusahaan disimpan di tempatnya sendiri dan tidak pernah bercampur dengan milik perusahaan lain.",
             },
             {
-              title: "AI menunggu persetujuan",
-              body: "Artikel dan berkas tidak dipakai dalam jawaban, role play, dan penilaian sampai disetujui.",
-            },
-            {
               title: "Peran dan akses yang aman",
-              body: "Tentukan apa yang tidak boleh dikatakan AI, atur lima peran, dan masuk dengan Google, Microsoft, atau kata sandi dengan pilihan verifikasi dua langkah.",
+              body: "Lima peran, masuk dengan Google, Microsoft, atau kata sandi, dan pilihan verifikasi dua langkah.",
             },
             {
               title: "Latihan bersifat pribadi",
-              body: "Secara bawaan, hanya sales itu sendiri yang bisa memutar rekaman latihannya, kecuali ia membagikan salinannya. Jika perusahaan Anda mengizinkan supervisor dan admin mendengarkan, sales diberi tahu sebelum panggilan dimulai.",
+              body: "Secara bawaan, hanya sales itu sendiri yang bisa memutar rekaman latihannya, kecuali ia membagikan salinannya. Jika perusahaan Anda mengizinkan orang lain mendengarkan, sales diberi tahu sebelum panggilan dimulai.",
             },
           ],
         },
@@ -168,13 +160,18 @@ export const idHomePage = {
     enterprise: {
       title: "Perlu Repskill yang disesuaikan dengan perusahaan Anda?",
       body: "Kami mengerjakan kebutuhan khusus organisasi sales besar: sambungan ke sistem Anda, alur kerja Anda sendiri, dan penerapan yang kami jalankan bersama Anda.",
-      cta: { label: "Lihat Enterprise", href: "/enterprise/" },
+      cta: { label: "Lihat Enterprise", href: idHref("/enterprise/") },
     },
     faq: {
       eyebrow: "Tanya jawab",
       title: "Yang biasanya ditanyakan lebih dulu",
       items: [
         whatIsRepskill,
+        {
+          question: "Berapa harga Repskill?",
+          answer:
+            "Anda membayar satu harga untuk seluruh perusahaan, bukan per orang, dan setiap paket mencakup anggota tim tanpa batas. Harga terbarunya ada di halaman Harga.",
+        },
         {
           question: "Apakah sales bisa berlatih dalam Bahasa Indonesia?",
           answer:
@@ -186,9 +183,13 @@ export const idHomePage = {
             "Tidak harus. AI dapat mewawancarai sales terbaik Anda dengan suara, lalu menyusun draf artikel dari jawaban mereka. Anda juga bisa mengunggah dokumen dan video yang sudah ada.",
         },
         {
+          question: "Apakah sales perlu memasang aplikasi?",
+          answer: "Tidak. Repskill berjalan di browser, di komputer maupun ponsel.",
+        },
+        {
           question: "Apakah manajer bisa mendengarkan panggilan latihan?",
           answer:
-            "Secara bawaan tidak. Manajer melihat penilaian dan transkrip, sedangkan rekamannya tetap di tangan sales. Jika perusahaan Anda mengizinkannya, sales diberi tahu sebelum panggilan dimulai.",
+            "Secara bawaan tidak. Manajer melihat penilaian dan transkrip, sedangkan rekamannya tetap di tangan sales kecuali ia membagikannya. Jika perusahaan Anda mengizinkannya, sales diberi tahu sebelum panggilan dimulai.",
         },
         {
           question: "Apakah Repskill bisa disesuaikan untuk perusahaan kami?",
@@ -203,7 +204,7 @@ export const idHomePage = {
       highlight: "dibagikan",
       body: "Lihat bagaimana Repskill membantu mengubah keahlian organisasi Anda menjadi kemampuan yang bisa dibangun seluruh tim sales.",
       primary: idPrimaryCta,
-      secondary: { label: "Lihat Harga", href: idPages.pricing.href },
+      secondary: { label: "Lihat Harga", href: idHref("/pricing/") },
     },
   } satisfies HomeContent,
 };

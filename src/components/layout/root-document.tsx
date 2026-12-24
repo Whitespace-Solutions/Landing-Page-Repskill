@@ -18,7 +18,7 @@ const jakarta = localFont({
 
 const words = {
   en: {
-    title: `${siteConfig.name}: AI Sales Roleplay and Coaching for Indonesian Teams`,
+    title: `${siteConfig.name}: AI Sales Role Play and Coaching for Indonesian Teams`,
     description: siteConfig.description,
     ogLocale: siteConfig.locale,
   },

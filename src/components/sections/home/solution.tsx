@@ -85,7 +85,7 @@ export function Solution(props: Partial<typeof solutionSection>) {
           </div>
 
           <div className="flex flex-col gap-3 max-lg:order-first">
-            <AppScreen image={active.image} alt={active.alt} />
+            <AppScreen {...active.screen} />
             <p className="text-caption text-brand-charcoal">{sampleNote}</p>
           </div>
         </div>

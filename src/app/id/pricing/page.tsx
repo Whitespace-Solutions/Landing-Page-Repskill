@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { IdBreadcrumb, RelatedPages, TopicGrid } from "@/components/sections/id/id-sections";
 import { PriceLead } from "@/components/sections/id/price-lead";
 import { PricingData } from "@/components/sections/pricing/pricing-data";
 import { PricingPlans } from "@/components/sections/pricing/pricing-plans";
+import { FeatureComparison } from "@/components/sections/pricing/pricing-sections";
+import { EnterpriseBand } from "@/components/sections/shared/enterprise-band";
 import { Faq } from "@/components/sections/shared/faq";
 import { PageHero } from "@/components/sections/shared/page-hero";
 import { VisualCta } from "@/components/sections/shared/visual-cta";
+import { idHomePage } from "@/content/id/home";
 import { idPricingPage as page } from "@/content/id/pricing";
-import { idPages } from "@/content/id/routes";
 import { fetchPublicPricing } from "@/lib/public-pricing";
 
 export const metadata: Metadata = page.metadata;
@@ -25,12 +26,12 @@ export default async function IdPricingPage() {
 
   return (
     <PricingData initial={built.status === "ready" ? built : null}>
-      <IdBreadcrumb page={idPages.pricing} />
       <PageHero {...page.hero} lead={<PriceLead />} centerOnMobile />
       <PricingPlans text={page.plans} />
-      <TopicGrid {...page.credits} />
-      <Faq {...page.faq} tone="surface" />
-      <RelatedPages {...page.related} current={idPages.pricing} />
+      <EnterpriseBand {...idHomePage.content.enterprise} flush />
+      <FeatureComparison text={page.comparison} />
+      {/* Tanya jawab terbitan Super Admin hanya ada dalam bahasa Inggris, jadi di sini dipakai teks sendiri */}
+      <Faq {...page.faq} />
       <VisualCta {...page.cta} visual={page.ctaVisual} centerOnMobile />
     </PricingData>
   );

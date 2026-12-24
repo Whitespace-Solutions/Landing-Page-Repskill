@@ -24,7 +24,7 @@ export function Differentiators(props: Partial<typeof differentiators>) {
             <span className="text-caption font-bold tracking-[0.12em] text-brand-grey/70">
               {column.kicker}
             </span>
-            <ul className="grid gap-5 sm:grid-cols-2">
+            <ul className="grid gap-5">
               {column.items.map((item) => (
                 <li key={item.title} className="flex gap-3">
                   <span className="mt-0.5 flex size-6 flex-none items-center justify-center rounded-full bg-brand-amber text-brand-grey">

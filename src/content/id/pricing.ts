@@ -1,14 +1,12 @@
 /**
- * Konten `/id/harga/`. Tidak ada angka harga di sini: semua angka datang dari daftar harga yang dipublikasikan, sama
+ * Konten `/id/pricing/`: section dan urutannya sama dengan `/pricing/`. Tidak ada angka harga di sini: semua angka datang dari daftar harga yang dipublikasikan, sama
  * dengan `/pricing/` (lihat `src/lib/public-pricing.ts`).
  */
 import learnPortrait from "@/assets/images/cta/learn-portrait.webp";
-import type { PlansText } from "../pricing";
+import type { ComparisonText, PlansText } from "../pricing";
 import type { CtaData, FaqData } from "../types";
-import { idPrimaryCta } from "./navigation";
-import { idPages } from "./routes";
+import { idPrimaryCta, idTalkToUs } from "./navigation";
 import { whatIsRepskill } from "./site";
-import type { Topics } from "./types";
 
 export const idPricingPage = {
   metadata: {
@@ -20,6 +18,7 @@ export const idPricingPage = {
     eyebrow: "Harga",
     title: "Harga software pelatihan sales AI untuk seluruh perusahaan",
     highlight: "seluruh perusahaan",
+    layout: "side" as const,
   },
   /** Kalimat jawaban di hero; `{…}` diisi angka dari daftar harga. Tanpa daftar harga dipakai `fallback`. */
   lead: {
@@ -34,7 +33,7 @@ export const idPricingPage = {
     unavailable: {
       title: "Harga untuk tim Anda",
       body: "Ceritakan tentang tim Anda, dan kami kirimkan harga terbarunya.",
-      cta: { label: "Hubungi Kami", href: "/enterprise/#talk" },
+      cta: idTalkToUs,
       notPublished: "Harga belum diterbitkan.",
       failed: "Harga tidak bisa dimuat: {reason}",
     },
@@ -80,30 +79,23 @@ export const idPricingPage = {
       href: idPrimaryCta.href,
     },
   } satisfies PlansText,
-  credits: {
-    eyebrow: "Kredit",
-    title: "Untuk apa kredit dipakai?",
-    lead: "Kredit membayar pekerjaan yang dilakukan AI. Jumlah yang terpakai mengikuti jenis dan lamanya pekerjaan.",
-    items: [
-      {
-        title: "Role play dan wawancara dengan suara",
-        body: "Panggilan suara langsung biasanya memakai kredit paling banyak. Panggilan yang lebih lama memakai lebih banyak daripada yang singkat.",
-      },
-      {
-        title: "Jawaban di obrolan",
-        body: "Setiap jawaban AI atas pertanyaan tim memakai kredit, biasanya lebih sedikit daripada panggilan suara.",
-      },
-      {
-        title: "Analisis percakapan nyata",
-        body: "Kredit dipakai saat AI meninjau rekaman pertemuan yang Anda unggah.",
-      },
-      {
-        title: "Draf konten",
-        body: "Kredit dipakai saat AI menyusun draf artikel dari bahan yang Anda berikan.",
-      },
+  comparison: {
+    eyebrow: "Perbandingan",
+    title: "Pelatihan biasa dan membangun kemampuan",
+    lead: "Pelatihan membagikan informasi. Repskill membangun keterampilan yang terlihat dalam percakapan sales nyata.",
+    capability: "KEMAMPUAN",
+    yes: "Ya",
+    no: "Tidak",
+    columns: ["Pelatihan biasa", "Repskill"],
+    rows: [
+      { label: "Disusun dari keahlian sales terbaik Anda sendiri", values: [false, true] },
+      { label: "Pengetahuan khusus perusahaan, ditinjau dan disetujui", values: ["Sebagian", true] },
+      { label: "Latihan yang realistis sebelum percakapan sungguhan", values: [false, true] },
+      { label: "Masukan setelah setiap sesi latihan", values: [false, true] },
+      { label: "Refleksi setelah pertemuan nyata", values: [false, true] },
+      { label: "Berkelanjutan, bukan acara sekali selesai", values: [false, true] },
     ],
-  } satisfies Topics,
-  related: { eyebrow: "Baca juga", title: "Apa yang ingin Anda ketahui berikutnya?" },
+  } satisfies ComparisonText,
   faq: {
     eyebrow: "Tanya jawab",
     title: "Pertanyaan tentang harga",
@@ -116,6 +108,16 @@ export const idPricingPage = {
       {
         question: "Apakah harga sudah termasuk PPN?",
         answer: "Belum. Semua harga di halaman ini belum termasuk PPN.",
+      },
+      {
+        question: "Apa itu kredit?",
+        answer:
+          "Kredit membayar pekerjaan yang dilakukan AI, seperti jawaban di obrolan, role play, analisis panggilan, dan draf konten.",
+      },
+      {
+        question: "Apa yang paling banyak memakai kredit?",
+        answer:
+          "Panggilan suara langsung, seperti role play dan wawancara dengan suara. Panggilan suara biasanya memakai lebih banyak kredit daripada jawaban di obrolan atau draf tertulis, dan panggilan yang panjang memakai lebih banyak daripada yang singkat.",
       },
       {
         question: "Apa yang terjadi kalau kredit habis?",
@@ -142,11 +144,10 @@ export const idPricingPage = {
   } satisfies FaqData,
   cta: {
     eyebrow: "Mulai",
-    title: "Hitung kebutuhan tim Anda bersama kami",
-    highlight: "tim Anda",
-    body: "Ceritakan jumlah sales dan rencana latihan Anda, dan kami bantu memilih paket yang sesuai.",
+    title: "Bangun kemampuan sales sesuai organisasi Anda",
+    highlight: "organisasi Anda",
+    body: "Ceritakan tim dan tujuan Anda.",
     primary: idPrimaryCta,
-    secondary: { label: "Lihat Cara Kerja Role Play", href: idPages.rolePlay.href },
   } satisfies CtaData,
   ctaVisual: { image: learnPortrait, layout: "learn" as const },
 };

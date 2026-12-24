@@ -3,9 +3,9 @@
  * Klaim keamanan di sini harus benar di aplikasi yang sudah rilis. Jangan menulis sertifikasi, SAML, atau hosting khusus
  * sebelum benar-benar ada.
  */
-import dashboardShot from "@/assets/images/app/team-roleplays.webp";
 import { contactEmail } from "@/config/site";
 import { talkToUs } from "./navigation";
+import { screens } from "./screens";
 import type { FaqData, Link, MessageFormData, PageHeroData } from "./types";
 
 export const enterpriseBand = {
@@ -51,8 +51,7 @@ export const enterprisePage: {
     secondary: { label: "View Pricing", href: "/pricing/" },
     visual: {
       type: "screenshot",
-      image: dashboardShot,
-      alt: "Repskill Team Dashboard: finished role plays across the company, each with a rating and the change since the previous attempt.",
+      ...screens.teamRoleplays,
     },
   },
   options: {
