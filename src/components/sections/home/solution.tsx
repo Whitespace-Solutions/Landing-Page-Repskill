@@ -9,8 +9,6 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { solutionSection } from "@/content/home";
 import { cn } from "@/lib/cn";
 
-const { tour, sampleNote, ...header } = solutionSection;
-
 const tabId = (i: number) => `solution-tab-${i}`;
 const panelId = (i: number) => `solution-panel-${i}`;
 
@@ -19,7 +17,8 @@ const panelId = (i: number) => `solution-panel-${i}`;
  * Teks keempat langkah selalu ada di HTML (yang tidak aktif `hidden`) supaya terbaca mesin pencari; gambarnya hanya milik
  * langkah aktif, jadi yang lain tidak ikut diunduh.
  */
-export function Solution() {
+export function Solution(props: Partial<typeof solutionSection>) {
+  const { tour, sampleNote, ...header } = { ...solutionSection, ...props };
   const { ref, index, select } = useTour(tour.length);
   const active = tour[index];
 

@@ -62,7 +62,8 @@ animasi khusus, misalnya visual hero.
   Scalable → Accessible → Actionable → Measurable → kembali ke Scalable (tanpa titik di akhir). Kata lama naik keluar (y 0 → -100%),
   kata baru naik masuk dari bawah (y 100% → 0), 0.5 detik, `EASE_OUT`, tanpa fade. Dipotong tepat di tinggi huruf
   (`overflow-hidden` + `clip-path: inset(0.1em 0 0.1em 0)`), jadi kata tidak terlihat di atas atau di bawah baris.
-  "Scalable" selalu tampil pertama (tagline brand). Saat "reduce motion" kata tetap "Scalable".
+  "Scalable" selalu tampil pertama (tagline brand). Saat "reduce motion" kata tetap "Scalable". Di `/id/`: "mudah" lalu
+  dibagikan → diakses → dipraktikkan → diukur; batas bawah potongannya lebih rendah supaya kaki huruf "g" dan "p" tetap terlihat.
 - **Header:** garis aktif oranye bergeser antar menu (`layoutId`), dropdown fade + scale 0.98 → 1, menu mobile slide.
 - **Timeline (`StepsTimeline` → `StepsTimelineList`, mis. Our Approach di About):** tanpa nomor langkah. Saat masuk layar,
   langkah muncul berurutan setiap 0,55 dtk: bullet "pop" (spring `320/20`) + riak sekali (skala 1 → 2,8, 0,9 dtk), garis

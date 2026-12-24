@@ -6,7 +6,7 @@ import { Floating, type Pointer } from "@/components/motion/parallax";
 import { Orb } from "@/components/sections/shared/orb";
 import { FeatureIcon } from "@/components/ui/feature-icon";
 import { HexOutline } from "@/components/ui/wireframe";
-import { heroPersonas } from "@/content/home";
+import type { heroPersonas } from "@/content/home";
 import { cn } from "@/lib/cn";
 
 /**
@@ -42,7 +42,7 @@ const personaLayout = [
  * (parallax, `mx`/`my` = -0.5…0.5). Animasi CSS memakai `motion-safe:` sehingga berhenti saat "reduce motion".
  * Seluruh ilustrasi dekoratif (`aria-hidden`): isinya sudah dijelaskan oleh judul, paragraf, dan menu Features.
  */
-export function HeroOrb({ mx, my }: Pointer) {
+export function HeroOrb({ personas, mx, my }: Pointer & { personas: typeof heroPersonas }) {
   return (
     <Orb
       mx={mx}
@@ -78,7 +78,7 @@ export function HeroOrb({ mx, my }: Pointer) {
         <HexOutline className="block size-full" />
       </Floating>
 
-      {heroPersonas.map((persona, i) => {
+      {personas.map((persona, i) => {
         const layout = personaLayout[i];
         return (
           <Floating

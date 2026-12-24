@@ -7,8 +7,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { RotatingWords } from "@/components/ui/rotating-words";
-import { heroHeadline } from "@/content/home";
-import { primaryCta } from "@/content/navigation";
+import { heroSection } from "@/content/home";
 import { HeroOrb } from "./hero-orb";
 
 const intro: Variants = {
@@ -21,7 +20,9 @@ const rise: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_OUT } },
 };
 
-export function Hero() {
+/** Hero Home. Tanpa props = teks Inggris; `/id/` mengirim versinya sendiri. */
+export function Hero(props: Partial<typeof heroSection>) {
+  const { eyebrow, headline, lead, primary, exploreLabel, personas } = { ...heroSection, ...props };
   const { mx, my, handlers } = usePointerParallax();
 
   return (
@@ -40,7 +41,7 @@ export function Hero() {
           className="mx-auto flex max-w-[820px] flex-col items-center gap-6 text-center lg:mx-0 lg:items-start lg:text-left"
         >
           <motion.div variants={rise}>
-            <Eyebrow>AI-Powered Sales Capability Platform</Eyebrow>
+            <Eyebrow>{eyebrow}</Eyebrow>
           </motion.div>
           <motion.h1
             variants={rise}
@@ -48,32 +49,30 @@ export function Hero() {
             // terpanjang yang bergantian; mulai sm ukuran display
             className="text-display-mobile text-balance sm:text-display"
             // Nama tetap untuk pembaca layar: "Make Sales Expertise Scalable" (kata pertama), tanpa ikut berganti
-            aria-label={`${heroHeadline.lead} ${heroHeadline.lastWord} ${heroHeadline.rotatingWords[0]}`}
+            aria-label={`${headline.lead} ${headline.lastWord} ${headline.rotatingWords[0]}`}
           >
-            {heroHeadline.lead}{" "}
-            {/* Di bawah sm selalu dua baris, juga di layar HP yang lebar (mis. landscape) */}
+            {headline.lead} {/* Di bawah sm selalu dua baris, juga di layar HP yang lebar (mis. landscape) */}
             <br className="sm:hidden" />
             <span className="whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap">
-              {heroHeadline.lastWord}{" "}
+              {headline.lastWord}{" "}
               {/* Lebar dikunci ke kata terpanjang; kata rata kiri di kotaknya supaya tidak ada celah setelah "Expertise" */}
-              <RotatingWords words={heroHeadline.rotatingWords} className="text-left text-brand-orange" />
+              <RotatingWords words={headline.rotatingWords} className="text-left text-brand-orange" />
             </span>
           </motion.h1>
           <motion.p variants={rise} className="max-w-[620px] text-lead text-pretty text-brand-charcoal">
-            Your reps practice real sales calls with an AI buyer, in Bahasa Indonesia or English, and see what
-            to fix after every call.
+            {lead}
           </motion.p>
           <motion.div
             variants={rise}
             className="mt-2 grid w-full max-w-[440px] grid-cols-2 gap-3 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:justify-center lg:justify-start"
           >
             <ButtonLink
-              href={primaryCta.href}
+              href={primary.href}
               size="lg"
               withArrow
               className="w-full px-3 text-sm whitespace-nowrap sm:w-auto sm:px-6 sm:text-base"
             >
-              {primaryCta.label}
+              {primary.label}
             </ButtonLink>
             <ButtonLink
               href="#solution"
@@ -81,7 +80,7 @@ export function Hero() {
               variant="outline"
               className="w-full px-3 text-sm whitespace-nowrap sm:w-auto sm:px-6 sm:text-base"
             >
-              Explore Repskill
+              {exploreLabel}
             </ButtonLink>
           </motion.div>
         </motion.div>
@@ -91,7 +90,7 @@ export function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.25, ease: EASE_OUT }}
         >
-          <HeroOrb mx={mx} my={my} />
+          <HeroOrb personas={personas} mx={mx} my={my} />
         </motion.div>
       </Container>
     </section>

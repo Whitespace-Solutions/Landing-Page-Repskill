@@ -90,7 +90,10 @@ sitemap ikut terbuat otomatis. Set `draft: false` setelah kontennya disetujui kl
 **Halaman Bahasa Indonesia:** buat `src/app/id/<nama-url>/page.tsx`, taruh teksnya di `src/content/id/`, lalu daftarkan di
 `src/content/id/routes.ts` (menu, footer, kartu "Baca juga", dan sitemap ikut berubah). Penjelasan tentang Repskill selalu
 diambil dari `src/content/id/site.ts`. Pasang `hreflang` hanya bila ada halaman Inggris yang benar-benar terjemahannya; saat
-ini tidak ada.
+ini hanya Home (`/` dan `/id/`, ditulis di `src/app/sitemap.ts`).
+
+**Home dua bahasa, satu desain:** `/` dan `/id/` sama-sama merender `HomeSections`. Mengubah section, urutan, atau gambar di
+situ mengubah keduanya. Kalau teks di `src/content/home.ts` berubah, ubah juga terjemahannya di `src/content/id/home.ts`.
 
 ### Setelah deploy: beri tahu Bing (IndexNow)
 

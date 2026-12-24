@@ -1,12 +1,15 @@
-/** Konten `/id/`: apa itu Repskill, untuk siapa, dan lima langkahnya. */
-import practiceReview from "@/assets/images/app/practice-review.webp";
-import capturePortrait from "@/assets/images/cta/capture-portrait.webp";
-import practicePortrait from "@/assets/images/cta/practice-portrait.webp";
-import type { CtaData, FaqData, FeatureBlockData, PageHeroData, StepsData } from "../types";
+/**
+ * Konten `/id/`: terjemahan `src/content/home.ts`, bentuknya sama. Section, urutan, ikon, dan gambarnya diambil dari Home
+ * versi Inggris (`HomeSections`); di sini hanya teks dan tautan. Kalau teks Home berubah, ubah juga di sini.
+ */
+import { heroPersonas, problemSection, solutionSection, type HomeContent } from "../home";
 import { idPrimaryCta } from "./navigation";
 import { idPages } from "./routes";
-import { idSite } from "./site";
-import type { Topics } from "./types";
+import { whatIsRepskill } from "./site";
+
+const [capture, learn, practice] = heroPersonas;
+const [slow, mixed, leaving] = problemSection.pains;
+const [captureStep, learnStep, practiceStep, coachStep] = solutionSection.tour;
 
 export const idHomePage = {
   /** Tanpa judul: beranda memakai judul bawaan layout (`idSite.title`), seperti Home versi Inggris */
@@ -14,149 +17,193 @@ export const idHomePage = {
     description:
       "Repskill membantu tim sales berlatih menjual dengan AI, belajar dari pengetahuan perusahaan sendiri, dan mendapat masukan dari percakapan nyata.",
   },
-  hero: {
-    eyebrow: "Apa itu Repskill",
-    title: "Latihan sales dengan AI untuk tim di Indonesia",
-    highlight: "tim di Indonesia",
-    lead: `${idSite.description} Platform ini dibuat untuk perusahaan yang ingin seluruh timnya belajar dan berlatih dari cara kerja sales terbaik mereka.`,
-    primary: idPrimaryCta,
-    secondary: { label: "Lihat Harga", href: idPages.pricing.href },
-    visual: {
-      type: "persona-scene",
-      image: capturePortrait,
-      quote: {
-        badge: "AI",
-        kicker: "PELANGGAN AI",
-        role: "Direktur operasional · hemat bicara",
-        parts: [
-          { text: "Vendor lain lebih murah 20%. " },
-          { text: "Kenapa saya harus pilih Anda?", highlight: true },
-        ],
-        quoted: true,
-        footerLabel: "SARAN",
-        tags: ["Akui dulu, lalu bertanya"],
+  content: {
+    hero: {
+      eyebrow: "Platform AI untuk kemampuan sales",
+      headline: {
+        lead: "Buat keahlian sales",
+        lastWord: "mudah",
+        rotatingWords: ["dibagikan", "diakses", "dipraktikkan", "diukur"],
       },
-      popups: [
-        { icon: "mic", label: "Latihan langsung", text: "Suara · Bahasa Indonesia", live: true },
-        { icon: "path", label: "Jalur Belajar", text: "Sales baru · 2 dari 12 selesai" },
+      lead: "Tim Anda menjalani latihan percakapan sales nyata dengan pembeli AI, dalam Bahasa Indonesia atau Inggris, dan melihat yang perlu diperbaiki setelah setiap panggilan.",
+      primary: idPrimaryCta,
+      exploreLabel: "Kenali Repskill",
+      personas: [
+        { ...capture, title: "Kumpulkan", body: "Pengetahuan sales yang tepercaya" },
+        { ...learn, title: "Pelajari", body: "Bimbingan AI yang personal" },
+        { ...practice, title: "Latih", body: "Skenario nyata dan masukan" },
       ],
     },
-  } satisfies PageHeroData,
-  audience: {
-    eyebrow: "Untuk siapa",
-    title: "Siapa yang memakai Repskill?",
-    lead: "Perusahaan dengan tim sales yang ingin semua orang menjual dengan cara yang sama baiknya, bukan hanya beberapa orang.",
-    items: [
-      {
-        title: "Sales",
-        body: "Mencoba percakapan yang sulit dengan suara sebelum bertemu calon pembeli yang sebenarnya.",
-      },
-      {
-        title: "Supervisor dan manajer sales",
-        body: "Melihat siapa yang sudah berlatih, bagaimana penilaiannya, dan siapa yang perlu dibantu minggu ini.",
-      },
-      {
-        title: "Sales yang baru bergabung",
-        body: "Mengikuti jalur belajar dengan materi, tes, dan role play yang dinilai, lengkap dengan tenggatnya.",
-      },
-      {
-        title: "Pengelola konten",
-        body: "Memeriksa dan menyetujui materi sebelum dipakai oleh tim dan oleh AI.",
-      },
-    ],
-  } satisfies Topics,
-  steps: {
-    eyebrow: "Cara kerja",
-    title: "Bagaimana cara kerja Repskill?",
-    body: "Lima langkah yang berputar terus, dari pengetahuan orang terbaik Anda sampai kemampuan seluruh tim.",
-    steps: [
-      {
-        name: "Kumpulkan",
-        message:
-          "AI mewawancarai sales terbaik Anda atau menyusun draf dari dokumen dan video yang sudah ada, lalu pengelola konten menyetujuinya.",
-      },
-      {
-        name: "Pelajari",
-        message:
-          "Tim bertanya dan mendapat jawaban dari materi yang sudah disetujui, lengkap dengan sumbernya.",
-      },
-      {
-        name: "Latih",
-        message: "Sales berbicara langsung dengan AI yang berperan sebagai calon pembeli dan menyanggah.",
-        tag: "AI Role Play",
-        href: idPages.rolePlay.href,
-      },
-      {
-        name: "Tinjau",
-        message: "Rekaman pertemuan nyata diunggah untuk melihat kekuatan, kekurangan, dan momen pentingnya.",
-      },
-      {
-        name: "Tingkatkan",
-        message:
-          "Titik lemah menjadi skenario latihan berikutnya, dan supervisor mengikuti perkembangan tim.",
-      },
-    ],
-  } satisfies StepsData,
-  review: {
-    eyebrow: "Hasil latihan",
-    title: "Apa yang didapat sales setelah berlatih?",
-    body: "Setiap panggilan yang dipimpin sales Anda dinilai. Hasilnya menunjukkan apa yang perlu diperbaiki lebih dulu dan di bagian mana dalam percakapan hal itu terjadi.",
-    points: [
-      "Berlatih dengan suara, dalam Bahasa Indonesia atau Inggris",
-      "Dinilai dengan kriteria penjualan yang jelas dan kriteria Anda sendiri",
-      "Rekaman latihan bersifat pribadi sejak awal",
-    ],
-    link: { label: "Lihat cara kerja AI role play", href: idPages.rolePlay.href },
-    visual: {
-      type: "tour",
-      steps: [
+    solution: {
+      eyebrow: "Cara kerja",
+      title: "Kenali Repskill: kumpulkan,\npelajari, lalu latih cara yang berhasil",
+      highlight: "Repskill",
+      lead: "Seperti simulator penerbangan untuk tim sales Anda, disusun dari panduan penjualan Anda sendiri.",
+      sampleNote: "Tampilan asli dari aplikasi, dengan data contoh.",
+      tour: [
         {
-          label: "Hasil latihan",
-          image: practiceReview,
-          alt: "Hasil latihan di Repskill: 4 dari 8 kriteria terpenuhi, yang perlu diperbaiki lebih dulu, dan waktu kejadiannya dalam percakapan.",
+          ...captureStep,
+          label: "Kumpulkan",
+          body: "Wawancarai sales terbaik Anda dengan suara atau unggah materi yang sudah ada. Pengelola konten menyetujuinya sebelum dipakai siapa pun.",
+          linkLabel: "Lihat Capture Knowledge",
+          alt: "Persetujuan konten di Repskill: artikel sales yang dikirim para kontributor, masing-masing menunggu ditinjau.",
+        },
+        {
+          ...learnStep,
+          label: "Pelajari",
+          body: "Sales bertanya dan mendapat jawaban dari pengetahuan yang sudah Anda setujui, dengan sumber di samping setiap jawaban.",
+          linkLabel: "Lihat Learn Knowledge",
+          alt: "Obrolan di Repskill: jawaban langkah demi langkah tentang cara menghadapi keberatan harga, berdasarkan pengetahuan perusahaan.",
+        },
+        {
+          ...practiceStep,
+          label: "Latih",
+          body: "Sales berbicara langsung dengan pembeli AI, lalu melihat apa yang perlu diperbaiki lebih dulu dan tepat di bagian mana dalam panggilan hal itu terjadi.",
+          href: idPages.rolePlay.href,
+          linkLabel: "Lihat AI Role Play",
+          alt: "Hasil latihan di Repskill: 4 dari 8 kriteria terpenuhi, transkrip panggilan, dan yang perlu diperbaiki lebih dulu beserta waktu kejadiannya.",
+        },
+        {
+          ...coachStep,
+          label: "Bimbing",
+          body: "Manajer melihat siapa yang sudah berlatih, bagaimana penilaian setiap panggilan, dan siapa yang membaik sejak latihan sebelumnya.",
+          linkLabel: "Lihat Dasbor Tim",
+          alt: "Dasbor Tim di Repskill: role play yang sudah selesai di seluruh perusahaan, dengan penilaian yang dibandingkan dengan percobaan sebelumnya.",
         },
       ],
     },
-  } satisfies FeatureBlockData,
-  related: { eyebrow: "Baca juga", title: "Apa yang ingin Anda ketahui berikutnya?" },
-  faq: {
-    eyebrow: "Tanya jawab",
-    title: "Pertanyaan yang sering muncul",
-    items: [
-      {
-        question: "Apakah Repskill bisa dipakai dalam Bahasa Indonesia?",
-        answer:
-          "Bisa. AI-nya berbicara dalam Bahasa Indonesia yang wajar atau dalam bahasa Inggris, dan aplikasinya tersedia dalam kedua bahasa.",
+    problem: {
+      eyebrow: "Masalahnya",
+      title: "Jarak antara sales terbaik dan yang lain membuat Anda kehilangan penjualan",
+      highlight: "kehilangan penjualan",
+      lead: "Sales terbaik berhasil menutup penjualan, tetapi keahliannya sulit dibagikan. Anggota tim lain belajar pelan-pelan di depan pelanggan sungguhan.",
+      pains: [
+        {
+          ...slow,
+          title: "Belajarnya lama",
+          body: "Sales baru perlu berbulan-bulan untuk mahir, dan setiap minggu ada penjualan yang lepas.",
+        },
+        {
+          ...mixed,
+          title: "Pesannya berbeda-beda",
+          body: "Produknya sama, tetapi pelanggan mendengar cerita yang berbeda dari setiap sales.",
+        },
+        {
+          ...leaving,
+          title: "Keahlian ikut pergi",
+          body: "Saat sales terbaik keluar, ilmunya ikut terbawa.",
+        },
+      ],
+      fixesLabel: "MENGAPA CARA BIASA GAGAL",
+      fixes: [
+        { label: "Pelatihan di kelas", verdict: "Mudah dilupakan dan sulit dipakai." },
+        { label: "Role play dengan rekan kerja", verdict: "Canggung, jarang, dan tidak pernah dinilai." },
+        { label: "AI umum", verdict: "Terdengar pintar, tetapi tidak mengenal bisnis Anda." },
+      ],
+      closing: {
+        text: "Menjual adalah keterampilan, dan Anda menjadi lebih baik dengan latihan, bukan dengan lebih banyak membaca.",
+        highlight: "latihan",
       },
-      {
-        question: "Apakah kami harus punya materi pelatihan dulu?",
-        answer:
-          "Tidak harus. AI dapat mewawancarai sales terbaik Anda dengan suara, lalu menyusun draf artikel dari jawaban mereka. Anda juga bisa mengunggah dokumen dan video yang sudah ada.",
-      },
-      {
-        question: "Apakah atasan bisa mendengar rekaman latihan?",
-        answer:
-          "Secara bawaan tidak. Atasan melihat penilaian dan transkrip, sedangkan rekamannya tetap di tangan sales. Perusahaan dapat mengizinkan atasan mendengarkan, dan sales diberi tahu sebelum panggilan dimulai.",
-      },
-      {
-        question: "Apakah pengetahuan perusahaan kami terpisah dari perusahaan lain?",
-        answer:
-          "Ya. Pengetahuan setiap perusahaan disimpan terpisah, dan perusahaan lain tidak bisa membukanya. Staf Repskill yang berwenang dapat masuk ke ruang kerja Anda untuk keperluan bantuan.",
-      },
-      {
-        question: "Bagaimana harganya dihitung?",
-        answer:
-          "Satu harga untuk seluruh perusahaan tanpa batas jumlah anggota tim, dibayar bulanan atau tahunan. Angka terbarunya ada di halaman Harga.",
-      },
-    ],
-  } satisfies FaqData,
-  cta: {
-    eyebrow: "Mulai",
-    title: "Lihat Repskill bekerja untuk tim Anda",
-    highlight: "tim Anda",
-    body: "Jadwalkan demo singkat dan ceritakan bagaimana tim Anda menjual. Kami tunjukkan bagian yang paling berguna untuk situasi itu.",
-    primary: idPrimaryCta,
-    secondary: { label: "Lihat Harga", href: idPages.pricing.href },
-  } satisfies CtaData,
-  ctaVisual: { image: practicePortrait, layout: "practice" as const },
+    },
+    differentiators: {
+      eyebrow: "Mengapa Repskill",
+      title: "Dibuat untuk Indonesia dengan tata kelola untuk perusahaan besar",
+      highlight: "Indonesia",
+      lead: "Sales mau berlatih ketika merasa aman, dan manajer percaya pada yang dikatakan AI. Keduanya dirancang sejak awal.",
+      columns: [
+        {
+          kicker: "DIBUAT, BUKAN DITERJEMAHKAN.",
+          items: [
+            {
+              title: "Suara berbahasa Indonesia",
+              body: "Pembeli AI berbicara dalam Bahasa Indonesia yang wajar dan bisa menyapa sales Anda dengan Pak atau Bu.",
+            },
+            {
+              title: "Dua bahasa di semua bagian",
+              body: "Bahasa Indonesia dan Inggris di tampilan, suara pembeli, dan laporan, sehingga setiap sales merasa nyaman.",
+            },
+            {
+              title: "Latihan dengan suara",
+              body: "Percakapan lisan langsung dengan pembeli, bukan kuis tertulis, sehingga sales benar-benar percaya diri saat berbicara.",
+            },
+            {
+              title: "Suara perusahaan Anda",
+              body: "Fitur AI memakai pengetahuan yang sudah Anda setujui dan mengikuti aturan yang Anda tetapkan.",
+            },
+          ],
+        },
+        {
+          kicker: "PENGETAHUAN TETAP MILIK ANDA.",
+          items: [
+            {
+              title: "Penyimpanan terpisah",
+              body: "Pengetahuan setiap perusahaan disimpan di tempatnya sendiri dan tidak pernah bercampur dengan milik perusahaan lain.",
+            },
+            {
+              title: "AI menunggu persetujuan",
+              body: "Artikel dan berkas tidak dipakai dalam jawaban, role play, dan penilaian sampai disetujui.",
+            },
+            {
+              title: "Peran dan akses yang aman",
+              body: "Tentukan apa yang tidak boleh dikatakan AI, atur lima peran, dan masuk dengan Google, Microsoft, atau kata sandi dengan pilihan verifikasi dua langkah.",
+            },
+            {
+              title: "Latihan bersifat pribadi",
+              body: "Secara bawaan, hanya sales itu sendiri yang bisa memutar rekaman latihannya, kecuali ia membagikan salinannya. Jika perusahaan Anda mengizinkan supervisor dan admin mendengarkan, sales diberi tahu sebelum panggilan dimulai.",
+            },
+          ],
+        },
+      ],
+    },
+    caseStudies: {
+      eyebrow: "Kisah sukses",
+      title: "Lihat keahlian menjadi kemampuan",
+      lead: "Lihat bagaimana organisasi memakai Repskill untuk mengumpulkan pengetahuan, membangun keterampilan, dan meningkatkan kemampuan sales.",
+      action: { label: "Lihat Kisah Sukses", href: "/success-stories/" },
+    },
+    clients: {
+      eyebrow: "Klien kami",
+      title: "Dipercaya tim sales yang sedang membangun kemampuan",
+    },
+    enterprise: {
+      title: "Perlu Repskill yang disesuaikan dengan perusahaan Anda?",
+      body: "Kami mengerjakan kebutuhan khusus organisasi sales besar: sambungan ke sistem Anda, alur kerja Anda sendiri, dan penerapan yang kami jalankan bersama Anda.",
+      cta: { label: "Lihat Enterprise", href: "/enterprise/" },
+    },
+    faq: {
+      eyebrow: "Tanya jawab",
+      title: "Yang biasanya ditanyakan lebih dulu",
+      items: [
+        whatIsRepskill,
+        {
+          question: "Apakah sales bisa berlatih dalam Bahasa Indonesia?",
+          answer:
+            "Bisa. Pembeli AI berbicara dalam Bahasa Indonesia yang wajar atau bahasa Inggris, dan aplikasinya tersedia dalam kedua bahasa.",
+        },
+        {
+          question: "Apakah kami harus punya materi pelatihan dulu?",
+          answer:
+            "Tidak harus. AI dapat mewawancarai sales terbaik Anda dengan suara, lalu menyusun draf artikel dari jawaban mereka. Anda juga bisa mengunggah dokumen dan video yang sudah ada.",
+        },
+        {
+          question: "Apakah manajer bisa mendengarkan panggilan latihan?",
+          answer:
+            "Secara bawaan tidak. Manajer melihat penilaian dan transkrip, sedangkan rekamannya tetap di tangan sales. Jika perusahaan Anda mengizinkannya, sales diberi tahu sebelum panggilan dimulai.",
+        },
+        {
+          question: "Apakah Repskill bisa disesuaikan untuk perusahaan kami?",
+          answer:
+            "Bisa. Organisasi yang lebih besar dapat meminta sambungan ke sistem mereka, alur kerja mereka sendiri, dan penerapan yang kami jalankan bersama. Lihat halaman Enterprise.",
+        },
+      ],
+    },
+    cta: {
+      eyebrow: "Mulai",
+      title: "Buat keahlian sales mudah dibagikan",
+      highlight: "dibagikan",
+      body: "Lihat bagaimana Repskill membantu mengubah keahlian organisasi Anda menjadi kemampuan yang bisa dibangun seluruh tim sales.",
+      primary: idPrimaryCta,
+      secondary: { label: "Lihat Harga", href: idPages.pricing.href },
+    },
+  } satisfies HomeContent,
 };

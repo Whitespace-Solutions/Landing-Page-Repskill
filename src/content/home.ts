@@ -10,6 +10,8 @@ import practiceImage from "@/assets/images/hero/practice-woman.webp";
 import type { TourStep } from "@/components/mockups/product-tour";
 import type { DuoIconName } from "@/components/ui/duo-icon";
 import type { FeatureIconName } from "@/components/ui/feature-icon";
+import type { enterpriseBand } from "./enterprise";
+import { primaryCta } from "./navigation";
 import type { CtaData, FaqData } from "./types";
 
 export const heroHeadline = {
@@ -27,6 +29,16 @@ export const heroPersonas: { icon: FeatureIconName; title: string; body: string;
     { icon: "learn", title: "Learn", body: "Personalized AI coaching", image: learnImage },
     { icon: "practice", title: "Practice", body: "Real scenarios and feedback", image: practiceImage },
   ];
+
+export const heroSection = {
+  eyebrow: "AI-Powered Sales Capability Platform",
+  headline: heroHeadline,
+  lead: "Your reps practice real sales calls with an AI buyer, in Bahasa Indonesia or English, and see what to fix after every call.",
+  primary: primaryCta,
+  /** Tombol kedua: turun ke tur produk di halaman yang sama */
+  exploreLabel: "Explore Repskill",
+  personas: heroPersonas,
+};
 
 export const clientsSection = {
   eyebrow: "Our Clients",
@@ -208,4 +220,17 @@ export const homeCta: CtaData = {
   highlight: "Scalable",
   body: "See how Repskill can help turn your organization's expertise into capability your whole sales team can build.",
   secondary: { label: "View Pricing", href: "/pricing/" },
+};
+
+/** Isi Home dalam satu bahasa, dirender oleh `HomeSections`. Versi Bahasa Indonesia: `src/content/id/home.ts`. */
+export type HomeContent = {
+  hero: typeof heroSection;
+  solution: typeof solutionSection;
+  problem: typeof problemSection;
+  differentiators: typeof differentiators;
+  caseStudies: typeof caseStudiesSection;
+  clients: typeof clientsSection;
+  enterprise: typeof enterpriseBand;
+  faq: FaqData;
+  cta: CtaData;
 };

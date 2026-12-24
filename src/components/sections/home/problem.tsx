@@ -6,8 +6,8 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { problemSection } from "@/content/home";
 
 /** Section masalah di Home: tiga kartu "where it hurts" lalu panel "the usual fixes don't stick". */
-export function Problem() {
-  const { pains, fixesLabel, fixes, closing, ...header } = problemSection;
+export function Problem(props: Partial<typeof problemSection>) {
+  const { pains, fixesLabel, fixes, closing, ...header } = { ...problemSection, ...props };
 
   return (
     <Section id="problem" tone="white">

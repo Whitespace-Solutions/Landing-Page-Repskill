@@ -222,14 +222,14 @@ export function RelatedPages({
 }: {
   eyebrow: string;
   title: string;
-  current?: IdPage;
+  current: IdPage;
   tone?: SectionTone;
 }) {
-  const pages: IdPage[] = Object.values(idPages).filter((page) => page.href !== current?.href);
+  const pages: IdPage[] = Object.values(idPages).filter((page) => page.href !== current.href);
   return (
     <Section tone={tone}>
       <SectionHeader {...header} centerOnMobile />
-      <Stagger className={cn("mt-10 grid gap-3", pages.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2")}>
+      <Stagger className="mt-10 grid gap-3 lg:grid-cols-3">
         {pages.map((page) => (
           <StaggerItem key={page.href}>
             <Link

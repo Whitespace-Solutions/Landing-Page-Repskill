@@ -9,7 +9,7 @@ export const idSite = {
   ogLocale: "id_ID",
 } as const;
 
-/** Butir tanya-jawab yang sama di setiap halaman `/id` selain beranda. */
+/** Butir tanya-jawab yang sama di setiap halaman `/id`. */
 export const whatIsRepskill = {
   question: "Apa itu Repskill?",
   answer: `${idSite.description} Perusahaan mengumpulkan cara kerja sales terbaiknya, menyetujuinya, lalu memakainya sebagai bahan belajar dan latihan.`,
