@@ -30,11 +30,23 @@
 
 	file_server
 
-	# repskill.ai is the marketing site; the product lives on app.repskill.ai. Anything this site
+	# Unknown addresses inside this site's own sections (a mistyped or removed page) get its 404 page.
+	# repskill.ai is the marketing site; the product lives on app.repskill.ai. Anything else this site
 	# does not have (old emailed links such as /reset-password?token=..., /join/..., /login, /api/...)
 	# goes to the same path on the app. 308 keeps method, path and query.
 	handle_errors {
+		@own {
+			expression {err.status_code} == 404
+			path_regexp (?i)^/(features|guide|pricing|enterprise|about|book-demo)(/|$)
+		}
+		handle @own {
+			rewrite * /404.html
+			file_server
+		}
+
 		@notfound expression {err.status_code} == 404
-		redir @notfound https://app.repskill.ai{uri} 308
+		handle @notfound {
+			redir https://app.repskill.ai{uri} 308
+		}
 	}
 }
