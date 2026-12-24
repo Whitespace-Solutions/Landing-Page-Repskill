@@ -1,8 +1,8 @@
 /** Konten halaman Home. Teks dipisah dari komponen agar mudah diganti tanpa menyentuh layout. */
 import type { StaticImageData } from "next/image";
-import captureImage from "@/assets/images/hero/capture-woman.png";
-import learnImage from "@/assets/images/hero/learn-man.png";
-import practiceImage from "@/assets/images/hero/practice-woman.png";
+import captureImage from "@/assets/images/hero/capture-woman.webp";
+import learnImage from "@/assets/images/hero/learn-man.webp";
+import practiceImage from "@/assets/images/hero/practice-woman.webp";
 import type { DuoIconName } from "@/components/ui/duo-icon";
 import type { FeatureIconName } from "@/components/ui/feature-icon";
 import { screens } from "./screens";

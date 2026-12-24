@@ -13,11 +13,9 @@ export default function NotFound() {
       <main>
         <Container className="flex min-h-[60vh] flex-col items-start justify-center gap-6 py-24">
           <Eyebrow>404</Eyebrow>
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
-            This page is still being built
-          </h1>
+          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">This page doesn&apos;t exist</h1>
           <p className="max-w-xl text-lg text-brand-charcoal">
-            The page you are looking for doesn&apos;t exist yet or has moved.
+            Check the address for a typo, or start again from the home page.
           </p>
           <ButtonLink href="/" size="lg" withArrow>
             Back to home

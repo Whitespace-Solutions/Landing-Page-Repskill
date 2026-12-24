@@ -52,6 +52,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 email: contactEmail,
               },
               {
+                "@type": "WebSite",
+                "@id": `${siteConfig.url}/#website`,
+                name: siteConfig.name,
+                alternateName: ["Repskill AI", "repskill.ai"],
+                url: siteConfig.url,
+                publisher: { "@id": `${siteConfig.url}/#organization` },
+              },
+              {
                 "@type": "SoftwareApplication",
                 name: siteConfig.name,
                 description: siteConfig.description,

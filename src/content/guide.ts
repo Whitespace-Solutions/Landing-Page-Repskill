@@ -566,6 +566,18 @@ export const articlePlainText = (article: GuideArticle) =>
     .join(" ")
     .replace(/\*\*/g, "");
 
+/** Deskripsi untuk mesin pencari: paragraf pertama artikel, hanya kalimat utuh, sampai ±200 karakter. */
+export const articleDescription = (article: GuideArticle) => {
+  const first = article.blocks.find((b) => b.type === "p");
+  const [lead = "", ...rest] = (first?.text ?? "").replace(/\*\*/g, "").split(/(?<=[.!?])\s+/);
+  let text = lead;
+  for (const sentence of rest) {
+    if (text.length + 1 + sentence.length > 200) break;
+    text += ` ${sentence}`;
+  }
+  return text;
+};
+
 export const guideRoutes: string[] = [
   "/guide/",
   ...guides.map((g) => guideHref(g.id)),
