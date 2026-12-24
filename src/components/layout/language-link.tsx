@@ -28,7 +28,7 @@ export function LanguageLink({
       lang={lang}
       hrefLang={lang}
       onClick={onClick}
-      aria-label={short ? name : undefined}
+      aria-label={short ? `${code}, ${name}` : undefined}
       title={short ? name : undefined}
       className={className}
     >

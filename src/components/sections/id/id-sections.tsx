@@ -13,7 +13,7 @@ import type { DialogueData, NumberedStepsData, ScorecardData, Topics } from "@/c
 import { cn } from "@/lib/cn";
 import { PrintButton } from "./print-button";
 
-/** Data terstruktur BreadcrumbList; alamat dari akar situs, mis. `/id/harga/`. */
+/** Data terstruktur BreadcrumbList; alamat dari akar situs, mis. `/id/ai-role-play-sales/`. */
 export function BreadcrumbJsonLd({ items }: { items: { label: string; href: string }[] }) {
   return (
     <JsonLd

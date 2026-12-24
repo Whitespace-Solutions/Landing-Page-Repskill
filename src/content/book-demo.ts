@@ -3,10 +3,18 @@ import { contactEmail } from "@/config/site";
 /** Konten halaman Book Demo. Formulir 3 langkah (data diri → tim → pilih jadwal) adalah fokus visual utama halaman. */
 
 export const bookDemoPage = {
+  metadata: {
+    title: "Book a Demo",
+    description:
+      "Share a few details about your team, then pick a time that works for you. It takes less than a minute.",
+  },
+  /** Asal formulir di email ke tim */
+  source: "repskill.ai/book-demo",
   eyebrow: "Book Demo",
   /** `\n` = patah baris di HP saja (dua baris); mulai `sm` jadi spasi biasa */
   title: "Let's Talk About Your\nSales Capability",
   lead: "Share a few details about your team, then pick a time that works for you. It takes less than a minute.",
+  expectationsLabel: "WHAT TO EXPECT",
   expectations: [
     "A conversation about your sales team and goals",
     "A walkthrough of Capture Knowledge, Learn Knowledge, and Practice",
@@ -14,7 +22,16 @@ export const bookDemoPage = {
   ],
   form: {
     steps: ["Your details", "Your team", "Pick a time"],
-    contact: { title: "Tell us about you", next: "Next" },
+    /** `{n}` = langkah sekarang, `{total}` = jumlah langkah */
+    progress: "Step {n} of {total}",
+    contact: {
+      title: "Tell us about you",
+      email: "Work Email",
+      firstName: "First Name",
+      lastName: "Last Name",
+      company: "Company",
+      next: "Next",
+    },
     team: {
       title: "About your team",
       businessModel: {
@@ -52,6 +69,15 @@ export const bookDemoPage = {
       back: "Back",
       submit: "Get a Demo",
     },
+    errors: {
+      email: "Please enter a valid work email.",
+      firstName: "Please enter your first name.",
+      lastName: "Please enter your last name.",
+      company: "Please enter your company.",
+      businessModel: "Please choose your business model.",
+      industry: "Please choose your industry.",
+      reps: "Please choose the size of your team.",
+    },
     sending: "Sending…",
     consent: "By submitting, you agree to be contacted by Repskill about your request.",
     error: `Your request was not sent. Please try again, or email ${contactEmail}.`,
@@ -72,3 +98,6 @@ export const bookDemoPage = {
     skip: "Skip for now, contact me by email",
   },
 };
+
+/** Isi halaman Book Demo dalam satu bahasa. Versi Bahasa Indonesia: `src/content/id/book-demo.ts`. */
+export type BookDemoPage = typeof bookDemoPage;

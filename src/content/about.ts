@@ -3,7 +3,9 @@ import type { DuoIconName } from "@/components/ui/duo-icon";
 import { showSuccessStories } from "@/config/visibility";
 import type { CtaData, StepsData } from "./types";
 
-export const aboutPage: {
+/** Isi halaman About dalam satu bahasa. Versi Bahasa Indonesia: `src/content/id/about.ts`. */
+export type AboutPage = {
+  metadata: { title: string; description: string };
   /** Hero pernyataan: hanya kalimat pembuka, tanpa tombol atau visual. */
   hero: { eyebrow: string; title: string; highlight?: string; lead: string };
   why: {
@@ -22,7 +24,14 @@ export const aboutPage: {
   };
   approach: StepsData;
   cta: CtaData;
-} = {
+};
+
+export const aboutPage: AboutPage = {
+  metadata: {
+    title: "About Us",
+    description:
+      "Repskill exists to make great sales expertise scalable. Learn about our vision, mission, philosophy, and approach.",
+  },
   hero: {
     eyebrow: "About Repskill",
     // Spasi tak-putus: "Their Best" selalu satu baris, jadi baris pertama judul memanjang.

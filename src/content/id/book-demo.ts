@@ -1,0 +1,81 @@
+/** Terjemahan `src/content/book-demo.ts`. Kalender pemesanannya sama dengan versi Inggris. */
+import { contactEmail } from "@/config/site";
+import { bookDemoPage, type BookDemoPage } from "../book-demo";
+
+export const idBookDemoPage: BookDemoPage = {
+  metadata: {
+    title: "Jadwalkan Demo",
+    description: "Ceritakan sedikit tentang tim Anda, lalu pilih waktu yang cocok. Kurang dari satu menit.",
+  },
+  source: "repskill.ai/id/book-demo",
+  eyebrow: "Jadwalkan Demo",
+  title: "Mari bicara tentang\nkemampuan sales Anda",
+  lead: "Ceritakan sedikit tentang tim Anda, lalu pilih waktu yang cocok. Kurang dari satu menit.",
+  expectationsLabel: "YANG AKAN ANDA DAPATKAN",
+  expectations: [
+    "Pembicaraan tentang tim sales dan tujuan Anda",
+    "Tur singkat Kumpulkan Pengetahuan, Pelajari Pengetahuan, dan Latihan",
+    "Saran pendekatan untuk organisasi Anda",
+  ],
+  form: {
+    steps: ["Data Anda", "Tim Anda", "Pilih waktu"],
+    /** `{n}` = langkah sekarang, `{total}` = jumlah langkah */
+    progress: "Langkah {n} dari {total}",
+    contact: {
+      title: "Kenalkan diri Anda",
+      email: "Email Kantor",
+      firstName: "Nama Depan",
+      lastName: "Nama Belakang",
+      company: "Perusahaan",
+      next: "Lanjut",
+    },
+    team: {
+      title: "Tentang tim Anda",
+      businessModel: { label: "Model bisnis", options: ["B2B", "B2C", "B2B dan B2C"] },
+      industry: {
+        label: "Industri",
+        options: [
+          "Otomotif",
+          "Properti",
+          "Asuransi",
+          "Kesehatan & alat medis",
+          "Makanan & minuman",
+          "Ritel & barang konsumen",
+          "Jasa keuangan",
+          "Lainnya",
+        ],
+      },
+      reps: { label: "Jumlah sales", options: bookDemoPage.form.team.reps.options },
+      source: {
+        label: "Dari mana Anda mengenal kami?",
+        options: [
+          "Pencarian Google",
+          "LinkedIn",
+          "Instagram",
+          "Teman atau rekan kerja",
+          "Acara atau webinar",
+          "Lainnya",
+        ],
+      },
+      back: "Kembali",
+      submit: "Minta Demo",
+    },
+    errors: {
+      email: "Isi email kantor yang benar.",
+      firstName: "Isi nama depan Anda.",
+      lastName: "Isi nama belakang Anda.",
+      company: "Isi nama perusahaan Anda.",
+      businessModel: "Pilih model bisnis Anda.",
+      industry: "Pilih industri Anda.",
+      reps: "Pilih jumlah sales Anda.",
+    },
+    sending: "Mengirim…",
+    consent: "Dengan mengirim, Anda setuju dihubungi Repskill tentang permintaan ini.",
+    error: `Permintaan Anda belum terkirim. Coba lagi, atau kirim email ke ${contactEmail}.`,
+    requested: {
+      title: "Terima kasih. Permintaan Anda sudah kami terima.",
+      body: "Tim kami akan segera menghubungi Anda untuk mengatur demo.",
+    },
+  },
+  booking: { ...bookDemoPage.booking, skip: "Lewati dulu, hubungi saya lewat email" },
+};

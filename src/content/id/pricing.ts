@@ -35,7 +35,11 @@ export const idPricingPage = {
       body: "Ceritakan tentang tim Anda, dan kami kirimkan harga terbarunya.",
       cta: idTalkToUs,
       notPublished: "Harga belum diterbitkan.",
-      failed: "Harga tidak bisa dimuat: {reason}",
+      failed: {
+        unreachable: "Harga tidak bisa dimuat: server tidak bisa dihubungi ({detail})",
+        refused: "Harga tidak bisa dimuat: server menjawab {detail}",
+        unexpected: "Harga tidak bisa dimuat: jawaban server tidak sesuai ({detail})",
+      },
     },
     copy: {
       eyebrow: "Langganan",

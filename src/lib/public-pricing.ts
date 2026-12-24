@@ -36,7 +36,7 @@ export type PublishedPricing = {
 export type PricingResult =
   | { status: "ready"; pricing: PublishedPricing }
   | { status: "not-published" }
-  | { status: "unavailable"; reason: string };
+  | { status: "unavailable"; cause: "unreachable" | "refused" | "unexpected"; detail: string };
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v) && v >= 0;
@@ -78,10 +78,10 @@ function parseFaq(v: unknown): PublishedPricing["faq"] {
 }
 
 function parse(body: unknown): PricingResult {
-  if (!isRecord(body)) return { status: "unavailable", reason: "the server answered something unexpected" };
+  if (!isRecord(body)) return { status: "unavailable", cause: "unexpected", detail: "no price list" };
   if (body.published === false) return { status: "not-published" };
   if (body.published !== true || !Array.isArray(body.plans) || !Array.isArray(body.topups)) {
-    return { status: "unavailable", reason: "the server answered something unexpected" };
+    return { status: "unavailable", cause: "unexpected", detail: "no price list" };
   }
   const plans = body.plans.map(parsePlan);
   const topups = body.topups.map((t) =>
@@ -92,7 +92,7 @@ function parse(body: unknown): PricingResult {
   const monthly = plans.find((p) => p?.id === "monthly");
   const annual = plans.find((p) => p?.id === "annual");
   if (!monthly || !annual || topups.includes(null) || plans.includes(null)) {
-    return { status: "unavailable", reason: "the price list has an unexpected shape" };
+    return { status: "unavailable", cause: "unexpected", detail: "price list shape" };
   }
   return {
     status: "ready",
@@ -113,7 +113,8 @@ export async function fetchPublicPricing(signal?: AbortSignal): Promise<PricingR
     if (err instanceof DOMException && err.name === "AbortError") throw err;
     return {
       status: "unavailable",
-      reason: `the server cannot be reached (${err instanceof Error ? err.message : "network error"})`,
+      cause: "unreachable",
+      detail: err instanceof Error ? err.message : "network error",
     };
   }
   let body: unknown = null;
@@ -124,7 +125,7 @@ export async function fetchPublicPricing(signal?: AbortSignal): Promise<PricingR
   }
   if (!res.ok) {
     const said = isRecord(body) && typeof body.error === "string" ? `: ${body.error}` : "";
-    return { status: "unavailable", reason: `the server answered ${res.status}${said}` };
+    return { status: "unavailable", cause: "refused", detail: `${res.status}${said}` };
   }
   return parse(body);
 }

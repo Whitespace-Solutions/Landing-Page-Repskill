@@ -104,7 +104,7 @@ function Unavailable({
   const reason =
     result.status === "not-published"
       ? unavailable.notPublished
-      : unavailable.failed.replace("{reason}", result.reason);
+      : unavailable.failed[result.cause].replace("{detail}", result.detail);
   return (
     <div className={cn(PANEL, "flex flex-col items-center gap-3 p-8 text-center sm:p-12")}>
       <h3 className="text-h3 text-brand-grey">{unavailable.title}</h3>

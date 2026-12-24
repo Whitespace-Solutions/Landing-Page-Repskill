@@ -87,13 +87,20 @@ sitemap ikut terbuat otomatis. Set `draft: false` setelah kontennya disetujui kl
 3. Daftarkan link-nya di `src/content/navigation.ts` (header, footer, dan sitemap ikut berubah).
 4. Ikuti pola di [`docs/design-system/`](docs/design-system/).
 
-**Halaman Bahasa Indonesia:** buat `src/app/id/<nama-url>/page.tsx`, taruh teksnya di `src/content/id/`, lalu daftarkan di
-`src/content/id/routes.ts` (menu, footer, kartu "Baca juga", dan sitemap ikut berubah). Penjelasan tentang Repskill selalu
-diambil dari `src/content/id/site.ts`. Pasang `hreflang` hanya bila ada halaman Inggris yang benar-benar terjemahannya; saat
-ini hanya Home (`/` dan `/id/`, ditulis di `src/app/sitemap.ts`).
+### Dua bahasa, satu desain
 
-**Home dua bahasa, satu desain:** `/` dan `/id/` sama-sama merender `HomeSections`. Mengubah section, urutan, atau gambar di
-situ mengubah keduanya. Kalau teks di `src/content/home.ts` berubah, ubah juga terjemahannya di `src/content/id/home.ts`.
+Setiap halaman Inggris punya terjemahan di alamat yang sama dengan awalan `/id` (`/pricing/` → `/id/pricing/`), kecuali
+Success Stories. Kedua halaman merender komponen yang sama; yang berbeda hanya teksnya.
+
+- **Mengubah teks:** ubah di `src/content/<halaman>.ts` dan terjemahannya di `src/content/id/<halaman>.ts`.
+- **Halaman baru:** buat juga `src/app/id/<nama-url>/page.tsx`, lalu tambahkan alamat Inggrisnya ke `translatedRoutes` di
+  `src/content/navigation.ts` dan tautannya ke `src/content/id/navigation.ts`. Tautan ganti bahasa ("ID" / "EN") dan
+  `hreflang` di sitemap mengikuti sendiri.
+- **Tautan di teks Indonesia** selalu lewat `idHref("/alamat-inggris/")`.
+- **Halaman yang hanya ada dalam Bahasa Indonesia** (AI Role Play Sales, Contoh Dialog, Cara Memilih Platform) didaftarkan di
+  `idPages` (`src/content/id/routes.ts`); footer, kartu "Baca juga", dan sitemap mengambil dari sana.
+- Penjelasan tentang Repskill di halaman Indonesia selalu diambil dari `src/content/id/site.ts`. Nama menu dan tombol aplikasi
+  memakai kata yang tampil di aplikasi versi Indonesia.
 
 ### Setelah deploy: beri tahu Bing (IndexNow)
 
@@ -149,7 +156,7 @@ Caddy memakai `Caddyfile`). Project Railway: **repskill-landing**, service **lan
 
 - Variable service `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_LOGIN_URL`, `NEXT_PUBLIC_FORM_ENDPOINT`, `NEXT_PUBLIC_WEB3FORMS_KEY`
   dipakai saat build (sama dengan GitHub variable di atas). Ubah variable lalu **redeploy**, karena nilainya ditanam saat build.
-- Harga di `/pricing/` dan `/id/harga/` tidak ada di kode: dimuat dari `GET https://app.repskill.ai/api/public/pricing` (daftar harga yang Super Admin publikasikan), sekali saat build (supaya ada di HTML untuk mesin pencari) dan sekali di browser (supaya pengunjung selalu melihat harga terbaru). Setelah harga diubah, deploy ulang supaya angka di HTML ikut berubah. Backend tidak terjangkau saat build = build tetap jalan, HTML tanpa angka. Untuk menunjuk ke backend lain (mis. staging) isi `NEXT_PUBLIC_PRICING_API_URL` saat build atau dev; belum ada harga yang dipublikasikan = halaman menampilkan Talk to Us.
+- Harga di `/pricing/` dan `/id/pricing/` tidak ada di kode: dimuat dari `GET https://app.repskill.ai/api/public/pricing` (daftar harga yang Super Admin publikasikan), sekali saat build (supaya ada di HTML untuk mesin pencari) dan sekali di browser (supaya pengunjung selalu melihat harga terbaru). Setelah harga diubah, deploy ulang supaya angka di HTML ikut berubah. Backend tidak terjangkau saat build = build tetap jalan, HTML tanpa angka. Untuk menunjuk ke backend lain (mis. staging) isi `NEXT_PUBLIC_PRICING_API_URL` saat build atau dev; belum ada harga yang dipublikasikan = halaman menampilkan Talk to Us.
 - Deploy manual dari komputer: `railway up --service landing`.
 - Jalankan container lokal: `docker build -t repskill-web . && docker run -p 8080:8080 repskill-web`.
 

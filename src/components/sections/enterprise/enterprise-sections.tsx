@@ -3,12 +3,29 @@ import { Reveal } from "@/components/motion/reveal";
 import { MessageForm } from "@/components/sections/shared/message-form";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
-import { enterprisePage } from "@/content/enterprise";
+import { Faq } from "@/components/sections/shared/faq";
+import { PageHero } from "@/components/sections/shared/page-hero";
+import type { EnterprisePage } from "@/content/enterprise";
 import { cn } from "@/lib/cn";
 
+/** Seluruh halaman Enterprise, satu desain untuk `/enterprise/` dan `/id/enterprise/`. */
+export function EnterprisePageView({ page }: { page: EnterprisePage }) {
+  return (
+    <>
+      <PageHero {...page.hero} centerOnMobile />
+      <EnterpriseOptions page={page} />
+      <EnterpriseBuild page={page} />
+      <EnterpriseProcess page={page} />
+      <EnterpriseSecurity page={page} />
+      <Faq {...page.faq} />
+      <EnterpriseTalk page={page} />
+    </>
+  );
+}
+
 /** Langganan vs solusi khusus. Tabel mulai `md`; di bawahnya tiap kolom jadi satu kartu supaya tidak perlu digeser. */
-export function EnterpriseOptions() {
-  const { columns, rows, ...header } = enterprisePage.options;
+function EnterpriseOptions({ page }: { page: EnterprisePage }) {
+  const { topic, columns, rows, ...header } = page.options;
   return (
     <Section tone="surface">
       <SectionHeader {...header} centerOnMobile />
@@ -17,7 +34,7 @@ export function EnterpriseOptions() {
           <thead>
             <tr className="border-b border-line">
               <th className="w-[18%] px-6 py-5">
-                <span className="sr-only">Topic</span>
+                <span className="sr-only">{topic}</span>
               </th>
               {columns.map((c, i) => (
                 <th
@@ -69,8 +86,8 @@ export function EnterpriseOptions() {
 }
 
 /** Daftar yang bisa dibuat khusus: dua kolom bergaris, bukan kartu. */
-export function EnterpriseBuild() {
-  const { items, ...header } = enterprisePage.build;
+function EnterpriseBuild({ page }: { page: EnterprisePage }) {
+  const { items, ...header } = page.build;
   return (
     <Section>
       <SectionHeader {...header} centerOnMobile />
@@ -88,8 +105,8 @@ export function EnterpriseBuild() {
   );
 }
 
-export function EnterpriseProcess() {
-  const { steps, ...header } = enterprisePage.process;
+function EnterpriseProcess({ page }: { page: EnterprisePage }) {
+  const { steps, ...header } = page.process;
   return (
     <Section tone="linen">
       <SectionHeader {...header} layout="side" centerOnMobile />
@@ -108,8 +125,8 @@ export function EnterpriseProcess() {
   );
 }
 
-export function EnterpriseSecurity() {
-  const { items, ...header } = enterprisePage.security;
+function EnterpriseSecurity({ page }: { page: EnterprisePage }) {
+  const { items, ...header } = page.security;
   return (
     <Section id="security" tone="dark">
       <SectionHeader {...header} layout="side" tone="dark" centerOnMobile />
@@ -128,8 +145,8 @@ export function EnterpriseSecurity() {
 }
 
 /** Penutup halaman: "Talk to Us" mengirim email ke tim. Demo dengan jadwal tetap lewat Book Demo. */
-export function EnterpriseTalk() {
-  const { form, demo, ...header } = enterprisePage.talk;
+function EnterpriseTalk({ page }: { page: EnterprisePage }) {
+  const { form, demo, ...header } = page.talk;
   return (
     <Section id="talk" tone="linen">
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">

@@ -29,7 +29,7 @@ const alts: Record<keyof typeof screens, string> = {
   reflection:
     "Hasil Studio Refleksi di Repskill untuk rapat perpanjangan kontrak yang nyata: 11 dari 15 kriteria terpenuhi, ringkasan, dan yang perlu diperbaiki lebih dulu.",
   reflectionScorecard:
-    "Lembar penilaian Studio Refleksi di Repskill: 11 dari 15 kriteria sales terpenuhi, dikelompokkan dari pembukaan sampai penutupan, masing-masing ditandai lulus atau belum.",
+    "Scorecard Studio Refleksi di Repskill: 11 dari 15 kriteria sales terpenuhi, dikelompokkan dari pembukaan sampai penutupan, masing-masing ditandai lulus atau belum.",
   team: "Dasbor Tim di Repskill: siapa yang aktif hari ini, jalur belajar yang lewat batas waktu, dan siapa yang perlu dibantu.",
   teamRoleplays:
     "Role play di Dasbor Tim Repskill: setiap panggilan yang selesai dengan penilaiannya dan perubahannya sejak percobaan sebelumnya.",

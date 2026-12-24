@@ -36,7 +36,7 @@ export function PricingData({ initial, children }: { initial: PricingResult | nu
   }, []);
 
   useEffect(() => {
-    if (result?.status === "unavailable") console.error(`Pricing: ${result.reason}`);
+    if (result?.status === "unavailable") console.error(`Pricing: ${result.cause} (${result.detail})`);
   }, [result]);
 
   return <PricingContext value={result}>{children}</PricingContext>;

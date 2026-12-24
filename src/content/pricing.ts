@@ -3,6 +3,7 @@ import type { StaticImageData } from "next/image";
 import learnPortrait from "@/assets/images/cta/learn-portrait.webp";
 import { showSuccessStories } from "@/config/visibility";
 import type { VisualCtaLayout } from "@/components/sections/shared/visual-cta";
+import type { PricingResult } from "@/lib/public-pricing";
 import { primaryCta, talkToUs } from "./navigation";
 import type { CtaData, FaqData, Link, PageHeroData } from "./types";
 
@@ -94,8 +95,8 @@ export type PricingUnavailable = {
   cta: Link;
   /** Alasan sebenarnya ditampilkan di bawah tombol */
   notPublished: string;
-  /** `{reason}` = alasan dari server atau browser */
-  failed: string;
+  /** Satu kalimat per penyebab; `{detail}` = jawaban asli server atau browser */
+  failed: Record<Extract<PricingResult, { status: "unavailable" }>["cause"], string>;
 };
 
 export const pricingPage: {
@@ -121,7 +122,11 @@ export const pricingPage: {
       body: "Tell us about your team and we will send you the current prices.",
       cta: talkToUs,
       notPublished: "Prices are not published yet.",
-      failed: "Could not load prices: {reason}",
+      failed: {
+        unreachable: "Could not load prices: the server cannot be reached ({detail})",
+        refused: "Could not load prices: the server answered {detail}",
+        unexpected: "Could not load prices: the server sent something unexpected ({detail})",
+      },
     },
     copy: {
       eyebrow: "Subscription",

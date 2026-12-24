@@ -21,7 +21,9 @@ export function TokenAddOnCard({ addOn }: { addOn: TokenAddOn }) {
         <PlanTag>{addOn.eyebrow}</PlanTag>
       </div>
       {addOn.rate && <p className="mt-5 text-sm font-semibold text-brand-grey">{addOn.rate}</p>}
-      <p className={cn("text-sm text-pretty text-brand-charcoal", addOn.rate ? "mt-1" : "mt-5")}>{addOn.body}</p>
+      <p className={cn("text-sm text-pretty text-brand-charcoal", addOn.rate ? "mt-1" : "mt-5")}>
+        {addOn.body}
+      </p>
 
       <fieldset className="mt-6 flex min-w-0 flex-col gap-2 border-t border-line pt-6">
         <legend className="sr-only">{addOn.title}</legend>

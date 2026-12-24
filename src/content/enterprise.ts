@@ -14,13 +14,16 @@ export const enterpriseBand = {
   cta: { label: "See Enterprise", href: "/enterprise/" },
 };
 
-export const enterprisePage: {
+/** Isi halaman Enterprise dalam satu bahasa. Versi Bahasa Indonesia: `src/content/id/enterprise.ts`. */
+export type EnterprisePage = {
   metadata: { title: string; description: string };
   hero: PageHeroData;
   options: {
     eyebrow: string;
     title: string;
     lead: string;
+    /** Judul kolom pertama, hanya untuk pembaca layar */
+    topic: string;
     columns: [string, string];
     rows: { label: string; values: [string, string] }[];
   };
@@ -36,7 +39,9 @@ export const enterprisePage: {
     demo: { text: string; link: Link };
     form: MessageFormData;
   };
-} = {
+};
+
+export const enterprisePage: EnterprisePage = {
   metadata: {
     title: "Enterprise: Custom AI Sales Training Solutions",
     description:
@@ -58,6 +63,7 @@ export const enterprisePage: {
     eyebrow: "Two ways to work with us",
     title: "Start standard or go custom",
     lead: "Many companies need only the subscription. We will tell you if that is you.",
+    topic: "Topic",
     columns: ["Subscription", "Custom solution"],
     rows: [
       {

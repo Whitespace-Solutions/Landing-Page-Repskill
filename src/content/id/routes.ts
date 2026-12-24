@@ -35,10 +35,11 @@ export const idPages = {
 
 export const idOnlyRoutes: string[] = Object.values(idPages).map((page) => page.href);
 
-/** Halaman yang sama dalam bahasa lainnya. Kisah sukses belum diterjemahkan, jadi dari sana ke beranda. */
+/** Halaman yang sama dalam bahasa lainnya. Kisah sukses dan halaman 404 tidak punya terjemahan, jadi dari sana ke beranda. */
 export function otherLanguageHref(pathname: string): string {
   const path = pathname.replace(/\/*$/, "/");
-  if (!path.startsWith("/id/")) return path.startsWith("/success-stories/") ? idHome.href : idHref(path);
+  if (!path.startsWith("/id/"))
+    return /^\/(success-stories|_not-found)\//.test(path) ? idHome.href : idHref(path);
   const idOnly = Object.values(idPages).find((page) => page.href === path);
   return idOnly?.english ?? path.slice("/id".length);
 }
