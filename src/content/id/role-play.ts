@@ -1,6 +1,6 @@
 /** Konten `/id/ai-role-play-sales/`. */
-import practiceReview from "@/assets/images/app/practice-review.webp";
-import practiceScenario from "@/assets/images/app/practice-scenario.webp";
+import practiceReview from "@/assets/images/app/id/practice-review.webp";
+import practiceScenario from "@/assets/images/app/id/practice-scenario.webp";
 import learnPortrait from "@/assets/images/cta/learn-portrait.webp";
 import practicePortrait from "@/assets/images/cta/practice-portrait.webp";
 import type { CtaData, FaqData, FeatureBlockData, PageHeroData } from "../types";
