@@ -31,7 +31,10 @@ export function SiteFooter({ nav = siteFooterNav }: { nav?: FooterNav }) {
             <p className="text-lg font-semibold">{nav.tagline}</p>
           </div>
 
-          <nav className="grid grid-cols-2 gap-x-12 gap-y-10 sm:grid-cols-4" aria-label="Footer">
+          <nav
+            className="grid grid-cols-2 gap-x-12 gap-y-10 sm:grid-cols-4 sm:gap-x-8 lg:gap-x-12"
+            aria-label="Footer"
+          >
             {nav.groups.map((group) => (
               <div key={group.title} className="flex flex-col gap-3">
                 <span className="text-xs font-bold tracking-[0.14em] text-brand-amber">{group.title}</span>

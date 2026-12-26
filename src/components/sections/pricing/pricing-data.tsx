@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Faq } from "@/components/sections/shared/faq";
-import { pricingPage } from "@/content/pricing";
+import type { FaqData } from "@/content/types";
 import { fetchPublicPricing, type PricingResult } from "@/lib/public-pricing";
 
 const PricingContext = createContext<PricingResult | null>(null);
@@ -43,11 +43,11 @@ export function PricingData({ initial, children }: { initial: PricingResult | nu
 }
 
 /**
- * Tanya-jawab harga. Isinya diubah di Super Admin (Plans & prices) tanpa deploy situs ini; teks di `src/content/pricing.ts`
- * tampil selama memuat, saat backend gagal, dan selama Super Admin belum menerbitkan tanya-jawabnya sendiri.
+ * Tanya-jawab harga. Isinya diubah di Super Admin (Plans & prices) tanpa deploy situs ini; teks bawaan halaman
+ * (`text`) tampil selama memuat, saat backend gagal, dan selama Super Admin belum menerbitkan tanya-jawabnya sendiri.
  */
-export function PricingFaq() {
+export function PricingFaq({ text, list }: { text: FaqData; list: "faq" | "faqId" }) {
   const result = usePublicPricing();
-  const published = result?.status === "ready" ? result.pricing.faq : undefined;
-  return <Faq {...pricingPage.faq} items={published ?? pricingPage.faq.items} />;
+  const published = result?.status === "ready" ? result.pricing[list] : undefined;
+  return <Faq {...text} items={published ?? text.items} />;
 }

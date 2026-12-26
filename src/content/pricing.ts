@@ -22,7 +22,7 @@ export type ComparisonText = { eyebrow: string; title: string; lead: string } & 
 /** Satu kolom paket yang siap dirender; angka dan fitur datang dari daftar harga yang dipublikasikan (lihat `src/lib/public-pricing.ts`). */
 export type PricingPlan = {
   name: string;
-  /** Label isi gelap di kanan nama, mis. "Recommended"; paket dengan badge memakai tombol primer */
+  /** Label di kanan nama, mis. "Recommended"; paket dengan badge memakai tombol primer */
   badge?: string;
   currency: string;
   price: string;
@@ -203,7 +203,7 @@ export const pricingPage: {
     eyebrow: "Get Started",
     title: "Not Sure Which Plan Fits?",
     highlight: "Which Plan Fits?",
-    body: "Tell us about your team. We will say which plan is enough, even when it is the smaller one.",
+    body: "Tell us about your team. We will say which plan is enough, even when that is Monthly.",
     primary: primaryCta,
     secondary: showSuccessStories ? { label: "Read Success Stories", href: "/success-stories/" } : undefined,
   },

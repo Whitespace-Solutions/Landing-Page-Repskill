@@ -2,9 +2,9 @@ import Link from "next/link";
 import { AppScreen } from "@/components/mockups/product-tour";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { MessageForm } from "@/components/sections/shared/message-form";
-import { ArrowRight, ButtonLink } from "@/components/ui/button";
+import { ArrowRight } from "@/components/ui/button";
 import { RichText } from "@/components/ui/rich-text";
-import { contactEmail } from "@/config/site";
+import { GuideHelpLinks } from "./guide-help-links";
 import {
   articleHref,
   guideHref,
@@ -68,19 +68,6 @@ export function GuideHome({ content }: { content: GuideContent }) {
         </div>
         <GuideHelpLinks content={content} />
       </Reveal>
-    </div>
-  );
-}
-
-/** Dua jalan keluar bila artikelnya tidak ada: bertanya ke orang, atau mengusulkan fitur. Dipakai juga di hasil pencarian kosong. */
-export function GuideHelpLinks({ content, onNavigate }: { content: GuideContent; onNavigate?: () => void }) {
-  const { page, featureRequest } = content;
-  return (
-    <div className="flex flex-none flex-wrap gap-3">
-      <ButtonLink href={`mailto:${contactEmail}`}>{page.emailUs}</ButtonLink>
-      <ButtonLink href={featureRequest.href} variant="outline" onClick={onNavigate}>
-        {featureRequest.label}
-      </ButtonLink>
     </div>
   );
 }

@@ -144,7 +144,7 @@ const guides: Guide[] = [
               {
                 type: "screen",
                 screen: screens.interview,
-                caption: "The AI interview, with the insights it writes down on the right",
+                caption: "The AI interview, asking a top rep how they answer “too expensive”",
               },
             ],
           },

@@ -125,7 +125,7 @@ const guides: Guide[] = [
               {
                 type: "screen",
                 screen: idScreens.interview,
-                caption: "Wawancara AI, dengan wawasan yang dicatatnya di sebelah kanan",
+                caption: "Wawancara AI, menanyakan cara sales terbaik menjawab “kemahalan”",
               },
             ],
           },

@@ -25,7 +25,7 @@ export default async function PricingPage() {
       <PricingPlans />
       <EnterpriseBand flush />
       <FeatureComparison />
-      <PricingFaq />
+      <PricingFaq text={pricingPage.faq} list="faq" />
       <VisualCta {...pricingPage.cta} visual={pricingPage.ctaVisual} centerOnMobile />
     </PricingData>
   );

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { ArrowRight } from "@/components/ui/button";
-import { GuideHelpLinks } from "./guide-parts";
+import { GuideHelpLinks } from "./guide-help-links";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { articleHref, articlePlainText, type GuideContent, type GuideEntry } from "@/content/guide";
@@ -14,7 +14,7 @@ import { cn } from "@/lib/cn";
 const trimSlash = (path: string) => path.replace(/\/+$/, "") || "/";
 
 /**
- * Kerangka Help Center: hero + pencarian, area konten, dan (hanya di dalam artikel) sidebar daftar artikel.
+ * Kerangka Help Center: hero + pencarian, area konten, dan sidebar daftar artikel (di artikel dan halaman Request a Feature).
  * Saat pencarian terisi, area konten diganti hasil pencarian. Dipasang lewat `EnglishGuideShell` / `IdGuideShell`,
  * supaya browser hanya memuat teks bahasa yang sedang dibuka.
  */
@@ -27,7 +27,10 @@ export function GuideShell({ content, children }: { content: GuideContent; child
   const showNav = Boolean(articleSlug) || pathname === trimSlash(content.featureRequest.href);
 
   const [query, setQuery] = useState("");
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  // Diingat per halaman, jadi menu tidak pernah terbuka sendiri di halaman berikutnya
+  const [navOpenOn, setNavOpenOn] = useState<string | null>(null);
+  const mobileNavOpen = navOpenOn === pathname;
+  const setMobileNavOpen = (open: boolean) => setNavOpenOn(open ? pathname : null);
 
   const q = query.trim().toLowerCase();
   // Teks yang dicari per artikel, disiapkan sekali
@@ -98,7 +101,7 @@ export function GuideShell({ content, children }: { content: GuideContent; child
           <aside className="lg:sticky lg:top-[96px] lg:self-start">
             <button
               type="button"
-              onClick={() => setMobileNavOpen((o) => !o)}
+              onClick={() => setMobileNavOpen(!mobileNavOpen)}
               aria-expanded={mobileNavOpen}
               aria-controls="guide-nav"
               className="flex w-full items-center justify-between rounded-button border border-line bg-white px-4 py-3 font-semibold text-brand-grey lg:hidden"

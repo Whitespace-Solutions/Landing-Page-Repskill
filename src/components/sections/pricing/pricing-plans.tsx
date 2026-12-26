@@ -117,7 +117,7 @@ function PlanCard({ plan, hint }: { plan: PricingPlan; hint: string }) {
     <article
       className={cn(
         CARD,
-        "flex min-w-0 flex-col p-6 sm:p-8 md:row-span-4 md:grid md:grid-rows-subgrid md:gap-y-0 lg:p-10",
+        "flex min-w-0 flex-col p-6 sm:p-8 md:row-span-4 md:grid md:grid-cols-[minmax(0,1fr)] md:grid-rows-subgrid md:gap-y-0 lg:p-10",
         featured ? "border-brand-orange shadow-float" : "border-line",
       )}
     >
@@ -152,14 +152,14 @@ function PlanCard({ plan, hint }: { plan: PricingPlan; hint: string }) {
         >
           {plan.cta.label}
         </ButtonLink>
-        <span className="text-center text-caption text-brand-charcoal">{hint}</span>
+        <span className="text-center text-caption text-balance text-brand-charcoal">{hint}</span>
       </div>
 
       <ul className="mt-7 flex flex-col gap-3.5 border-t border-line pt-7">
         {plan.features.map((feature) => (
           <li key={feature} className="flex items-start gap-3 text-brand-charcoal">
             <PlanCheck className="mt-1" />
-            <span>
+            <span className="min-w-0 break-words">
               <RichText text={feature} />
             </span>
           </li>

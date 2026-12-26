@@ -22,6 +22,8 @@ type ApiPlan = {
   savePct: number;
   credits: number;
   features: string[];
+  /** Baris yang sama dalam bahasa Indonesia dari Super Admin; `null` bila belum diisi */
+  featuresId?: (string | null)[];
   recommended: boolean;
 };
 
@@ -29,8 +31,9 @@ export type PublishedPricing = {
   ppnBps: number | null;
   plans: ApiPlan[];
   topups: { credits: number; priceIdr: number }[];
-  /** Tanya-jawab dari Super Admin; tidak ada = situs memakai teks bawaannya */
+  /** Tanya-jawab dari Super Admin untuk /pricing/ dan (`faqId`) /id/pricing/; tidak ada = halaman itu memakai teks bawaannya */
   faq?: FaqData["items"];
+  faqId?: FaqData["items"];
 };
 
 export type PricingResult =
@@ -53,7 +56,10 @@ function parsePlan(v: unknown): ApiPlan | null {
     Array.isArray(v.features) &&
     v.features.every((f) => typeof f === "string") &&
     typeof v.recommended === "boolean";
-  return ok ? (v as ApiPlan) : null;
+  if (!ok) return null;
+  const lines = v.featuresId;
+  const known = Array.isArray(lines) && lines.every((f) => f === null || typeof f === "string");
+  return { ...(v as ApiPlan), featuresId: known ? lines : undefined };
 }
 
 /** Isi yang tidak dikenal tidak menghalangi harga: tanya-jawabnya saja yang dilewati, dengan catatan di console. */
@@ -101,6 +107,7 @@ function parse(body: unknown): PricingResult {
       plans: [monthly, annual],
       topups: topups as PublishedPricing["topups"],
       faq: parseFaq(body.faq),
+      faqId: parseFaq(body.faqId),
     },
   };
 }
@@ -174,7 +181,10 @@ export function buildPlanColumns(
       savings,
       features: [
         fill(words.credits, { credits: count(plan.credits) }),
-        ...plan.features.map((feature) => copy.features?.[feature] ?? feature),
+        // `copy.features` hanya ada di halaman Indonesia: teks Super Admin dulu, lalu terjemahan situs, lalu bahasa Inggris
+        ...plan.features.map((line, i) =>
+          copy.features ? plan.featuresId?.[i]?.trim() || (copy.features[line] ?? line) : line,
+        ),
       ],
       cta: { label: words.cta, href: `${copy.href}?plan=${plan.id}` },
     };

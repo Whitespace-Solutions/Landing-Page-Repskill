@@ -23,7 +23,7 @@ export function PlanCheck({ className }: { className?: string }) {
 /** Label di kanan nama paket: "Recommended". */
 export function PlanTag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-md bg-brand-orange/10 px-2.5 py-1.5 text-caption leading-none font-bold whitespace-nowrap text-brand-orange-deep">
+    <span className="rounded-md bg-brand-orange/10 px-2.5 py-1.5 text-caption leading-none font-bold whitespace-nowrap text-brand-grey">
       {children}
     </span>
   );

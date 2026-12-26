@@ -9,7 +9,6 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { solutionSection } from "@/content/home";
 import { cn } from "@/lib/cn";
 
-const tabId = (i: number) => `solution-tab-${i}`;
 const panelId = (i: number) => `solution-panel-${i}`;
 
 /**
@@ -35,18 +34,10 @@ export function Solution(props: Partial<typeof solutionSection>) {
       <Reveal className="mt-10 lg:mt-14">
         <div
           ref={ref}
+          {...hold}
           className="grid grid-cols-[repeat(4,auto)] items-start gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.3fr)] lg:gap-10"
         >
           <div className="contents lg:flex lg:flex-col">
-            {/* Isi tiap tab tampil tepat di bawah tombolnya, jadi tablist menunjuk tab-nya lewat aria-owns;
-                `absolute` supaya elemen kosong ini tidak memakan satu kolom di bawah `lg`. */}
-            <div
-              role="tablist"
-              className="absolute"
-              aria-label={header.eyebrow}
-              aria-orientation="vertical"
-              aria-owns={tour.map((_, i) => tabId(i)).join(" ")}
-            />
             {tour.map((item, i) => {
               const selected = i === index;
               return (
@@ -59,27 +50,19 @@ export function Solution(props: Partial<typeof solutionSection>) {
                 >
                   <button
                     type="button"
-                    role="tab"
-                    id={tabId(i)}
+                    aria-pressed={selected}
                     aria-controls={panelId(i)}
-                    aria-selected={selected}
                     onClick={() => select(firstFrame(i))}
                     className={cn(
                       "flex min-h-12 w-full items-center justify-center border-b-2 py-2 text-base font-bold transition-colors lg:justify-start lg:border-b-0 lg:text-left lg:text-h3",
                       selected
                         ? "border-brand-orange text-brand-grey"
-                        : "border-line text-brand-charcoal/80 hover:text-brand-grey",
+                        : "border-line text-brand-charcoal hover:text-brand-grey",
                     )}
                   >
                     {item.label}
                   </button>
-                  <div
-                    role="tabpanel"
-                    id={panelId(i)}
-                    aria-labelledby={tabId(i)}
-                    hidden={!selected}
-                    className="order-3 col-span-4 max-lg:mt-1 lg:pb-5"
-                  >
+                  <div id={panelId(i)} hidden={!selected} className="order-3 col-span-4 max-lg:mt-1 lg:pb-5">
                     <p className="text-base leading-relaxed text-brand-charcoal">{item.body}</p>
                     <Link
                       href={item.href}
@@ -94,8 +77,8 @@ export function Solution(props: Partial<typeof solutionSection>) {
             })}
           </div>
 
-          <div {...hold} className="flex min-w-0 flex-col gap-3 max-lg:order-2 max-lg:col-span-4">
-            <AppScreen {...screen} next={auto ? frames[frame + 1]?.screen : undefined} />
+          <div className="flex min-w-0 flex-col gap-3 max-lg:order-2 max-lg:col-span-4">
+            <AppScreen {...screen} next={auto ? frames[frame + 1]?.screen : undefined} onOpen={pause} />
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
               <TourButtons
                 labels={tour[index].screens.map((s) => s.label)}
@@ -104,7 +87,7 @@ export function Solution(props: Partial<typeof solutionSection>) {
                 auto={auto}
                 onPause={pause}
               />
-              <p className="text-caption text-brand-charcoal">{sampleNote}</p>
+              <p className="text-caption text-brand-charcoal max-xl:basis-full">{sampleNote}</p>
             </div>
           </div>
         </div>

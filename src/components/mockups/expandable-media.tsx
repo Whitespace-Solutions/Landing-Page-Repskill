@@ -17,6 +17,7 @@ export function ExpandableMedia({
   label,
   children,
   expanded,
+  onOpen,
 }: {
   /** Nama aset untuk pembaca layar, mis. alt screenshot */
   label: string;
@@ -24,12 +25,14 @@ export function ExpandableMedia({
   children: React.ReactNode;
   /** Tampilan besar di dalam lightbox */
   expanded: React.ReactNode;
+  onOpen?: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const text = words[useLocale()];
 
   const show = () => {
+    onOpen?.();
     setOpen(true);
     dialogRef.current?.showModal();
   };

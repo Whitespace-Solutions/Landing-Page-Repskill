@@ -6,7 +6,6 @@ import learnPortrait from "@/assets/images/cta/learn-portrait.webp";
 import type { ComparisonText, PlansText } from "../pricing";
 import type { CtaData, FaqData } from "../types";
 import { idPrimaryCta, idTalkToUs } from "./navigation";
-import { whatIsRepskill } from "./site";
 
 export const idPricingPage = {
   metadata: {
@@ -54,14 +53,14 @@ export const idPricingPage = {
       annual: {
         name: "Tahunan",
         billing: "ditagih setahun sekali",
-        credits: "**{credits}** kredit per tahun, dibagikan setiap bulan",
+        credits: "**{credits}** kredit per tahun, dibuka setiap bulan",
         cta: "Pilih Tahunan",
       },
       saveYear: "Hemat Rp\u00a0{amount} setahun ({pct}%)",
       savePct: "Hemat {pct}%",
       note: "Harga belum termasuk PPN ({pct}%)",
       noteNoRate: "Harga belum termasuk PPN",
-      ctaHint: "Dimulai dengan obrolan singkat. Tanpa kartu kredit.",
+      ctaHint: "Dimulai dengan pembicaraan singkat. Tanpa kartu kredit.",
       addOn: {
         title: "Perlu kredit lagi?",
         body: "Admin Anda bisa menambahnya di dalam aplikasi kapan saja. Kreditnya tetap ada selama langganan aktif.",
@@ -94,7 +93,13 @@ export const idPricingPage = {
         label: "Latihan",
         values: ["Role play dengan rekan kerja", "Panggilan suara dengan pembeli AI, kapan saja"],
       },
-      { label: "Masukan", values: ["Umum, di akhir kelas", "Setelah setiap panggilan, tepat di momennya"] },
+      {
+        label: "Masukan",
+        values: [
+          "Umum, di akhir kelas",
+          "Setelah setiap panggilan, dengan bagian mana yang perlu diperbaiki",
+        ],
+      },
       {
         label: "Pertemuan nyata",
         values: ["Tidak dibahas", "Unggah, lalu lihat yang perlu diperbaiki dulu"],
@@ -148,14 +153,13 @@ export const idPricingPage = {
         answer:
           "Pilih paket, lalu jadwalkan pembicaraan singkat. Kami menjawab pertanyaan Anda, menyiapkan ruang kerja, dan mengundang admin pertama Anda.",
       },
-      whatIsRepskill,
     ],
   } satisfies FaqData,
   cta: {
     eyebrow: "Mulai",
     title: "Belum yakin paket mana yang cocok?",
     highlight: "paket mana yang cocok?",
-    body: "Ceritakan tim Anda. Kami akan bilang paket mana yang cukup, termasuk kalau yang lebih kecil sudah cukup.",
+    body: "Ceritakan tim Anda. Kami beri tahu paket mana yang cukup, termasuk kalau Bulanan sudah cukup.",
     primary: idPrimaryCta,
   } satisfies CtaData,
   ctaVisual: { image: learnPortrait, layout: "learn" as const },

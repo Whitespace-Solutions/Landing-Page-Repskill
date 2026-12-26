@@ -52,7 +52,7 @@ export function useTour(count: number) {
     setTouring(false);
     setIndex(i);
   };
-  /** Dipasang di area gambar: tur menunggu selama orang sedang melihatnya dari dekat. */
+  /** Dipasang di seluruh tur (teks dan gambar): tur menunggu selama orang sedang membaca atau fokus keyboard ada di dalamnya. */
   const hold = {
     // Gerakan, bukan `enter`: halaman yang di-scroll di bawah kursor yang diam tidak menghentikan tur.
     onPointerMove: (e: React.PointerEvent) => e.pointerType === "mouse" && setHeld(true),
@@ -70,10 +70,27 @@ const PHONE_MEDIA = "(max-width: 639px)";
  * Satu layar aplikasi dalam bingkai: 16:10, atau persegi di ponsel supaya teksnya terbaca (gambar `phone` bila ada,
  * selain itu `image` dipotong dari kiri atas). Klik = layar penuh.
  */
-export function AppScreen({ image, phone, alt, next }: AppScreenData & { next?: AppScreenData }) {
+export function AppScreen({
+  next,
+  onOpen,
+  ...screen
+}: AppScreenData & {
+  /** Gambar yang tampil berikutnya bila tur maju sendiri: diunduh lebih dulu */
+  next?: AppScreenData;
+  /** Layar penuh dibuka: tur berhenti, supaya gambar yang sedang dilihat tidak berganti */
+  onOpen?: () => void;
+}) {
+  // Gambar lama tetap tampil sampai yang baru selesai diunduh, jadi koneksi lambat tidak pernah memperlihatkan bingkai kosong
+  const [shown, setShown] = useState<AppScreenData>(screen);
+  const [ready, setReady] = useState<string[]>([]);
+  if (shown.image.src !== screen.image.src && ready.includes(screen.image.src)) setShown(screen);
+  const { image, phone, alt } = shown;
+  const waiting = image.src === screen.image.src ? next : screen;
+  const markReady = (src: string) => setReady((list) => (list.includes(src) ? list : [...list, src]));
   return (
     <ExpandableMedia
       label={alt}
+      onOpen={onOpen}
       expanded={
         <picture className="contents">
           {phone && <source media={PHONE_MEDIA} srcSet={phone.src} />}
@@ -101,11 +118,16 @@ export function AppScreen({ image, phone, alt, next }: AppScreenData & { next?: 
             </picture>
           </motion.div>
         </AnimatePresence>
-        {/* Gambar berikutnya diunduh lebih dulu (saat bagian ini dekat layar), supaya pergantiannya tidak lewat bingkai kosong */}
-        {next && (
-          <picture className="pointer-events-none absolute inset-0 opacity-0">
-            {next.phone && <source media={PHONE_MEDIA} srcSet={next.phone.src} />}
-            <Image src={next.image} alt="" className="size-full object-cover" />
+        {waiting && (
+          <picture key={waiting.image.src} className="pointer-events-none absolute inset-0 opacity-0">
+            {waiting.phone && <source media={PHONE_MEDIA} srcSet={waiting.phone.src} />}
+            <Image
+              src={waiting.image}
+              alt=""
+              className="size-full object-cover"
+              onLoad={() => markReady(waiting.image.src)}
+              onError={() => markReady(waiting.image.src)}
+            />
           </picture>
         )}
       </div>
@@ -177,7 +199,7 @@ export function ProductTour({ steps }: { steps: TourStep[] }) {
 
   return (
     <div ref={ref} {...hold} className="flex flex-col gap-3">
-      <AppScreen {...steps[index]} />
+      <AppScreen {...steps[index]} next={auto ? steps[index + 1] : undefined} onOpen={pause} />
       {steps.length > 1 && (
         <TourButtons
           labels={steps.map((s) => s.label)}
