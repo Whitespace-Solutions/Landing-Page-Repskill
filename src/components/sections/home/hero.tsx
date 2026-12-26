@@ -1,24 +1,12 @@
 "use client";
 
-import { motion, type Variants } from "motion/react";
 import { usePointerParallax } from "@/components/motion/parallax";
-import { EASE_OUT } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { RotatingWords } from "@/components/ui/rotating-words";
 import { heroSection } from "@/content/home";
 import { HeroOrb } from "./hero-orb";
-
-const intro: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
-};
-
-const rise: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_OUT } },
-};
 
 /** Hero Home. Tanpa props = teks Inggris; `/id/` mengirim versinya sendiri. */
 export function Hero(props: Partial<typeof heroSection>) {
@@ -33,21 +21,17 @@ export function Hero(props: Partial<typeof heroSection>) {
         aria-hidden
       />
       <Container className="relative grid items-center gap-2 pt-14 pb-12 sm:pt-20 sm:pb-20 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:gap-12 lg:pt-20 lg:pb-20">
-        <motion.div
-          variants={intro}
-          initial="hidden"
-          animate="show"
+        <div
           // Mobile & tablet (satu kolom): teks rata tengah; mulai lg kembali rata kiri di samping orb
-          className="mx-auto flex max-w-[820px] flex-col items-center gap-6 text-center lg:mx-0 lg:items-start lg:text-left"
+          className="mx-auto flex max-w-[820px] flex-col items-center gap-6 text-center [--rise-delay:0.05s] [--rise-step:0.1s] lg:mx-0 lg:items-start lg:text-left"
         >
-          <motion.div variants={rise}>
+          <div className="rise-in">
             <Eyebrow>{eyebrow}</Eyebrow>
-          </motion.div>
-          <motion.h1
-            variants={rise}
+          </div>
+          <h1
             // Mobile: text-display-mobile (30–35px, ikut lebar layar) supaya pas dua baris "Make Sales" / "Expertise Scalable", termasuk kata
             // terpanjang yang bergantian; mulai sm ukuran display
-            className="text-display-mobile text-balance sm:text-display"
+            className="rise-in text-display-mobile text-balance sm:text-display"
             // Nama tetap untuk pembaca layar: "Make Sales Expertise Scalable" (kata pertama), tanpa ikut berganti
             aria-label={`${headline.lead} ${headline.lastWord} ${headline.rotatingWords[0]}`}
           >
@@ -58,14 +42,9 @@ export function Hero(props: Partial<typeof heroSection>) {
               {/* Lebar dikunci ke kata terpanjang; kata rata kiri di kotaknya supaya tidak ada celah setelah "Expertise" */}
               <RotatingWords words={headline.rotatingWords} className="text-left text-brand-orange" />
             </span>
-          </motion.h1>
-          <motion.p variants={rise} className="max-w-[620px] text-lead text-pretty text-brand-charcoal">
-            {lead}
-          </motion.p>
-          <motion.div
-            variants={rise}
-            className="mt-2 grid w-full max-w-[440px] grid-cols-2 gap-3 max-[359px]:grid-cols-1 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:justify-center lg:justify-start"
-          >
+          </h1>
+          <p className="rise-in max-w-[620px] text-lead text-pretty text-brand-charcoal">{lead}</p>
+          <div className="rise-in mt-2 grid w-full max-w-[440px] grid-cols-2 gap-3 max-[359px]:grid-cols-1 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:justify-center lg:justify-start">
             <ButtonLink
               href={primary.href}
               size="lg"
@@ -82,16 +61,12 @@ export function Hero(props: Partial<typeof heroSection>) {
             >
               {exploreLabel}
             </ButtonLink>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.25, ease: EASE_OUT }}
-        >
+        <div className="rise-in rise-in--grow [--rise-delay:0.2s]">
           <HeroOrb personas={personas} mx={mx} my={my} />
-        </motion.div>
+        </div>
       </Container>
     </section>
   );

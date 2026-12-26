@@ -2,7 +2,7 @@
 
 import { motion, type Variants } from "motion/react";
 import Link from "next/link";
-import { EASE_OUT } from "@/components/motion/reveal";
+import { EASE_OUT, useWaitsBelowScreen } from "@/components/motion/reveal";
 import type { StepsData } from "@/content/types";
 import { cn } from "@/lib/cn";
 
@@ -12,7 +12,7 @@ const STEP = 0.55;
 const PING_GAP = 0.5;
 
 const dotVariants: Variants = {
-  hidden: { scale: 0, opacity: 0 },
+  hidden: { scale: 0, opacity: 0, transition: { duration: 0 } },
   show: (i: number) => ({
     scale: 1,
     opacity: 1,
@@ -21,7 +21,7 @@ const dotVariants: Variants = {
 };
 
 const rippleVariants: Variants = {
-  hidden: { scale: 1, opacity: 0 },
+  hidden: { scale: 1, opacity: 0, transition: { duration: 0 } },
   show: (i: number) => ({
     scale: [1, 2.8],
     opacity: [0.6, 0],
@@ -30,7 +30,7 @@ const rippleVariants: Variants = {
 };
 
 const lineVariants: Variants = {
-  hidden: { scaleX: 0 },
+  hidden: { scaleX: 0, transition: { duration: 0 } },
   show: (i: number) => ({
     scaleX: 1,
     transition: { delay: i * STEP, duration: STEP, ease: "linear" },
@@ -38,7 +38,7 @@ const lineVariants: Variants = {
 };
 
 const textVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 16, transition: { duration: 0 } },
   show: (i: number) => ({
     opacity: 1,
     y: 0,
@@ -52,10 +52,13 @@ const textVariants: Variants = {
  */
 export function StepsTimelineList({ steps, dark }: { steps: StepsData["steps"]; dark: boolean }) {
   const introEnd = steps.length * STEP + 0.6;
+  const [ref, waits] = useWaitsBelowScreen<HTMLOListElement>();
 
   return (
     <motion.ol
-      initial="hidden"
+      ref={ref}
+      initial={false}
+      animate={waits ? "hidden" : "show"}
       whileInView="show"
       viewport={{ once: true, margin: "-80px" }}
       className={cn("mt-12 grid lg:mt-18", steps.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4")}
