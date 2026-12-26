@@ -1,12 +1,12 @@
 /**
  * Penerima formulir, dipakai bersama oleh Book Demo dan Feature Request.
  *
- * Default: Web3Forms meneruskan setiap kiriman ke email yang didaftarkan saat membuat access key (dashboard di
+ * Default: Web3Forms meneruskan setiap kiriman ke help@repskill.ai, pemilik access key ini (dashboard di
  * web3forms.com). Access key ini memang publik (aman ditaruh di kode client). Ganti lewat GitHub: Settings → Secrets and
  * variables → Actions → Variables → WEB3FORMS_KEY, atau pakai endpoint lain sepenuhnya lewat FORM_ENDPOINT
  * (mis. Formspree, HubSpot, atau API sendiri; menerima JSON via POST).
  */
-const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "af132429-1542-4576-97a5-0a8b480d4ccd";
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "a7116447-9114-4c76-9ea3-594de69b02b0";
 const CUSTOM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
 
 /**
