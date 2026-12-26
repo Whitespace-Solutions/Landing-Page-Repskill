@@ -17,6 +17,7 @@ import practiceAiCustomerPhone from "@/assets/images/app/id/practice-ai-customer
 import practiceAiRep from "@/assets/images/app/id/practice-ai-rep.webp";
 import practiceAiRepPhone from "@/assets/images/app/id/practice-ai-rep-phone.webp";
 import practiceCreate from "@/assets/images/app/id/practice-create.webp";
+import practiceCreatePhone from "@/assets/images/app/id/practice-create-phone.webp";
 import practiceReady from "@/assets/images/app/id/practice-ready.webp";
 import practiceReview from "@/assets/images/app/id/practice-review.webp";
 import practiceReviewPhone from "@/assets/images/app/id/practice-review-phone.webp";
@@ -80,7 +81,7 @@ const images: Record<keyof typeof screens, Pick<AppScreenData, "image" | "phone"
   aiCustomer: { image: practiceAiCustomer, phone: practiceAiCustomerPhone },
   aiRep: { image: practiceAiRep, phone: practiceAiRepPhone },
   scenarioStart: { image: practiceScenario, phone: practiceScenarioPhone },
-  scenarioCreate: { image: practiceCreate },
+  scenarioCreate: { image: practiceCreate, phone: practiceCreatePhone },
   scenarioReady: { image: practiceReady },
   practiceReview: { image: practiceReview, phone: practiceReviewPhone },
   reflection: { image: reflectionResult, phone: reflectionResultPhone },

@@ -8,7 +8,19 @@ import type { FeatureIconName } from "@/components/ui/feature-icon";
 import type { enterpriseBand } from "./enterprise";
 import { primaryCta } from "./navigation";
 import { screens } from "./screens";
-import type { AppScreenData, CtaData, FaqData } from "./types";
+import type { CtaData, FaqData, TourStep } from "./types";
+
+/** Satu sales di gambar The Problem; `best` = jawaban yang ingin dimiliki semua orang */
+export type ProblemRep = {
+  initials: string;
+  name: string;
+  role: string;
+  answer: string;
+  icon: DuoIconName;
+  title: string;
+  body: string;
+  best?: boolean;
+};
 
 export const heroHeadline = {
   /** Baris pertama, lalu kata yang selalu satu baris dengan kata bergantian (mulai layar xl) */
@@ -42,41 +54,53 @@ export const clientsSection = {
 };
 
 /** Section masalah (sales deck, slide 2–4): tiga hal yang rusak + kenapa cara biasa tidak menempel. */
+/**
+ * Masalahnya digambar, bukan dijelaskan: satu keberatan pelanggan, tiga jawaban, dan tiap jawaban menunjukkan satu masalah.
+ * Orang-orangnya sama dengan di layar aplikasi (Dimas menulis artikel "your price is too high", Maya belum pernah berlatih).
+ */
 export const problemSection = {
   eyebrow: "The Problem",
   title: "The gap between top reps and the rest is costing you sales",
   highlight: "costing you sales",
-  lead: "Top reps close deals, but winning skills are hard to share, so the rest of the team learns slowly on real customers.",
-  pains: [
+  lead: "Ask three of your reps the same question and you hear three different companies.",
+  customer: { label: "Your customer", quote: "Your price is too high." },
+  reps: [
     {
-      icon: "ramp",
-      title: "Slow to learn",
-      body: "New reps need months to get good, and every week costs deals.",
-    },
-    {
-      icon: "pitch",
-      title: "Mixed messages",
-      body: "Same product, but customers hear a different story from each rep.",
-    },
-    {
+      initials: "DP",
+      name: "Dimas",
+      role: "Top rep",
+      answer: "Which quote are you comparing us with?",
       icon: "walkout",
       title: "Skills walk out",
-      body: "When a top rep leaves, their know-how leaves too.",
+      body: "When he leaves, this answer leaves too.",
+      best: true,
     },
-  ] satisfies { icon: DuoIconName; title: string; body: string }[],
-  fixesLabel: "WHY THE USUAL FIXES FAIL",
-  fixes: [
-    { label: "Classroom training", verdict: "Easy to forget and hard to use." },
-    { label: "Role play with coworkers", verdict: "Awkward, rare, and never scored." },
-    { label: "Generic AI", verdict: "Sounds smart but doesn't know the business." },
-  ],
+    {
+      initials: "MK",
+      name: "Maya",
+      role: "Second month",
+      answer: "Hmm, let me ask my manager first.",
+      icon: "ramp",
+      title: "Slow to learn",
+      body: "It takes months, on real customers.",
+    },
+    {
+      initials: "YP",
+      name: "Yoga",
+      role: "Third year",
+      answer: "OK, I can give you 20% off.",
+      icon: "pitch",
+      title: "Mixed messages",
+      body: "Same product, a different story.",
+    },
+  ] satisfies ProblemRep[] as ProblemRep[],
   closing: {
     text: "Selling is a skill, and you get better by practice, not by reading more.",
     highlight: "practice",
   },
 };
 
-/** Tur produk di bawah hero: satu layar aplikasi per langkah (`screens.ts`), maju sendiri tanpa perlu diklik. */
+/** Tur produk di bawah hero: empat langkah, dua layar aplikasi per langkah (`screens.ts`), maju sendiri tanpa perlu diklik. */
 export const solutionSection = {
   eyebrow: "How it works",
   title: "Meet Repskill: capture what works,\nlearn it, then practice it",
@@ -89,30 +113,42 @@ export const solutionSection = {
       body: "Interview your top performers by voice or upload what you already have. A content manager approves it before anyone uses it.",
       href: "/features/capture-knowledge/",
       linkLabel: "Explore Capture Knowledge",
-      screen: screens.approval,
+      screens: [
+        { label: "AI interview", ...screens.interview },
+        { label: "Approval", ...screens.approval },
+      ],
     },
     {
       label: "Learn",
-      body: "Reps ask questions and get answers from your approved knowledge, with the source next to each answer.",
+      body: "Reps ask the AI and get answers from your approved knowledge, with the source. A learning path shows what to master next.",
       href: "/features/learn-knowledge/",
       linkLabel: "Explore Learn Knowledge",
-      screen: screens.chat,
+      screens: [
+        { label: "AI Chat", ...screens.chat },
+        { label: "Learning Path", ...screens.path },
+      ],
     },
     {
       label: "Practice",
-      body: "Reps talk to an AI buyer out loud, then see what to fix first and the exact moment in the call where it happened.",
+      body: "Describe a meeting and the AI builds the scenario. Reps talk to an AI buyer out loud, then see what to fix first.",
       href: "/features/practice/",
       linkLabel: "Explore Practice",
-      screen: screens.aiCustomer,
+      screens: [
+        { label: "Scenario Studio", ...screens.scenarioCreate },
+        { label: "AI Role Play", ...screens.aiCustomer },
+      ],
     },
     {
       label: "Coach",
-      body: "Managers see who practiced, how each call was rated, and who improved since last time.",
-      href: "/features/practice/#team-dashboard",
-      linkLabel: "Explore Team Dashboard",
-      screen: screens.teamRoleplays,
+      body: "Upload a real meeting to see what worked and what did not. Managers see who practiced and who improved.",
+      href: "/features/practice/#reflection-studio",
+      linkLabel: "Explore Coaching",
+      screens: [
+        { label: "Reflection Studio", ...screens.reflection },
+        { label: "Team Dashboard", ...screens.teamRoleplays },
+      ],
     },
-  ] satisfies { label: string; body: string; href: string; linkLabel: string; screen: AppScreenData }[],
+  ] satisfies { label: string; body: string; href: string; linkLabel: string; screens: TourStep[] }[],
 };
 
 /** Pembeda (sales deck, slide 23 & 26): dibangun untuk Indonesia, tata kelola kelas enterprise. */

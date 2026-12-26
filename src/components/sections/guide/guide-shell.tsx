@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
-import { ArrowRight, ButtonLink } from "@/components/ui/button";
+import { ArrowRight } from "@/components/ui/button";
+import { GuideHelpLinks } from "./guide-parts";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { articleHref, articlePlainText, type GuideContent, type GuideEntry } from "@/content/guide";
@@ -13,7 +14,7 @@ import { cn } from "@/lib/cn";
 const trimSlash = (path: string) => path.replace(/\/+$/, "") || "/";
 
 /**
- * Kerangka Help Center: hero + pencarian, sidebar daftar artikel, dan area konten.
+ * Kerangka Help Center: hero + pencarian, area konten, dan (hanya di dalam artikel) sidebar daftar artikel.
  * Saat pencarian terisi, area konten diganti hasil pencarian. Dipasang lewat `EnglishGuideShell` / `IdGuideShell`,
  * supaya browser hanya memuat teks bahasa yang sedang dibuka.
  */
@@ -21,7 +22,9 @@ export function GuideShell({ content, children }: { content: GuideContent; child
   const { page, entries } = content;
   const pathname = trimSlash(usePathname());
   const isIndex = pathname === trimSlash(content.home);
-  const activeGuideId = pathname.slice(content.home.length).split("/")[0];
+  const [activeGuideId, articleSlug] = pathname.slice(content.home.length).split("/");
+  // Halaman daftar (indeks dan isi satu panduan) sudah berisi semua tautannya; menu samping hanya mengulanginya.
+  const showNav = Boolean(articleSlug) || pathname === trimSlash(content.featureRequest.href);
 
   const [query, setQuery] = useState("");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -85,31 +88,37 @@ export function GuideShell({ content, children }: { content: GuideContent; child
         )}
       </section>
 
-      <Container className="grid gap-6 pt-8 pb-16 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14 lg:pt-12 lg:pb-28">
-        <aside className="lg:sticky lg:top-[96px] lg:self-start">
-          <button
-            type="button"
-            onClick={() => setMobileNavOpen((o) => !o)}
-            aria-expanded={mobileNavOpen}
-            aria-controls="guide-nav"
-            className="flex w-full items-center justify-between rounded-button border border-line bg-white px-4 py-3 font-semibold text-brand-grey lg:hidden"
-          >
-            {page.browse}
-            <Chevron open={mobileNavOpen} />
-          </button>
-          <GuideNav
-            content={content}
-            id="guide-nav"
-            pathname={pathname}
-            isIndex={isIndex}
-            activeGuideId={activeGuideId}
-            onNavigate={onNavigate}
-            className={cn(
-              "max-lg:mt-2 max-lg:rounded-card max-lg:border max-lg:border-line max-lg:p-3",
-              !mobileNavOpen && "max-lg:hidden",
-            )}
-          />
-        </aside>
+      <Container
+        className={cn(
+          "grid gap-6 pt-8 pb-16 lg:gap-14 lg:pt-12 lg:pb-28",
+          showNav && "lg:grid-cols-[260px_minmax(0,1fr)]",
+        )}
+      >
+        {showNav && (
+          <aside className="lg:sticky lg:top-[96px] lg:self-start">
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen((o) => !o)}
+              aria-expanded={mobileNavOpen}
+              aria-controls="guide-nav"
+              className="flex w-full items-center justify-between rounded-button border border-line bg-white px-4 py-3 font-semibold text-brand-grey lg:hidden"
+            >
+              {page.browse}
+              <Chevron open={mobileNavOpen} />
+            </button>
+            <GuideNav
+              content={content}
+              id="guide-nav"
+              pathname={pathname}
+              activeGuideId={activeGuideId}
+              onNavigate={onNavigate}
+              className={cn(
+                "max-lg:mt-2 max-lg:rounded-card max-lg:border max-lg:border-line max-lg:p-3",
+                !mobileNavOpen && "max-lg:hidden",
+              )}
+            />
+          </aside>
+        )}
 
         <div className="min-w-0">
           {q ? (
@@ -191,7 +200,6 @@ function GuideNav({
   content,
   id,
   pathname,
-  isIndex,
   activeGuideId,
   onNavigate,
   className,
@@ -199,19 +207,18 @@ function GuideNav({
   content: GuideContent;
   id: string;
   pathname: string;
-  isIndex: boolean;
   activeGuideId?: string;
   onNavigate: () => void;
   className?: string;
 }) {
   const { page, guides, featureRequest } = content;
-  // Grup yang dibuka/tutup manual oleh pengguna; selain itu grup aktif (atau semua di halaman indeks) terbuka.
+  // Grup yang dibuka/tutup manual oleh pengguna; selain itu hanya grup aktif yang terbuka.
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
 
   return (
     <nav id={id} aria-label={page.home} className={cn("flex flex-col gap-1", className)}>
       {guides.map((guide) => {
-        const open = toggled[guide.id] ?? (isIndex || guide.id === activeGuideId);
+        const open = toggled[guide.id] ?? guide.id === activeGuideId;
         return (
           <div key={guide.id}>
             <button
@@ -291,7 +298,7 @@ function SearchResults({
   results: GuideEntry[];
   onNavigate: () => void;
 }) {
-  const { page, featureRequest } = content;
+  const { page } = content;
   const found = results.length === 1 ? page.foundOne : page.foundMany;
   return (
     <div>
@@ -323,9 +330,7 @@ function SearchResults({
         </ul>
       ) : (
         <div className="mt-8">
-          <ButtonLink href={featureRequest.href} variant="outline" onClick={onNavigate}>
-            {featureRequest.label}
-          </ButtonLink>
+          <GuideHelpLinks content={content} onNavigate={onNavigate} />
         </div>
       )}
     </div>

@@ -4,6 +4,7 @@
  */
 import { contactEmail } from "@/config/site";
 import { buildGuide, type Guide } from "../guide";
+import { idScreens } from "./screens";
 
 const guides: Guide[] = [
   {
@@ -14,7 +15,7 @@ const guides: Guide[] = [
       "Siapkan workspace, atur orang dan perannya, dan jaga pustaka pengetahuan Anda tetap tepercaya.",
     sections: [
       {
-        title: "Memulai",
+        title: "Persiapan & akses",
         articles: [
           {
             slug: "create-workspace",
@@ -59,32 +60,11 @@ const guides: Guide[] = [
                 ],
               },
               {
-                type: "shot",
-                label: "Admin Workspace → Anggota",
-                caption: "Undang orang dan atur perannya",
-                visual: {
-                  type: "checklist",
-                  title: "Anggota",
-                  meta: "4 orang",
-                  items: [
-                    { label: "Rina Pratama", meta: "Supervisor · Bergabung", status: "done" },
-                    { label: "Dimas Saputra", meta: "Karyawan · Bergabung", status: "done" },
-                    { label: "Sari Wulandari", meta: "Manajer Konten · Diundang", status: "now" },
-                    { label: "Budi Hartono", meta: "Kontributor · Diundang", status: "todo" },
-                  ],
-                },
-              },
-              {
                 type: "p",
                 text: "Data setiap anggota menunjukkan kapan ia bergabung dan, bila ada, undangan mana yang dipakainya.",
               },
             ],
           },
-        ],
-      },
-      {
-        title: "Peran & akses",
-        articles: [
           {
             slug: "role-model",
             title: "Pahami pembagian peran",
@@ -122,7 +102,7 @@ const guides: Guide[] = [
         ],
       },
       {
-        title: "Konten & pengetahuan",
+        title: "Konten & tim",
         articles: [
           {
             slug: "extract-performers",
@@ -143,35 +123,9 @@ const guides: Guide[] = [
                 ],
               },
               {
-                type: "shot",
-                label: "Studio Ekstraksi",
-                caption: "Wawancara AI dan hasil yang sudah diberi tag",
-                visual: {
-                  type: "chat",
-                  title: "Wawancara · Sales terbaik",
-                  meta: "Suara",
-                  messages: [
-                    {
-                      side: "left",
-                      label: "PEWAWANCARA AI",
-                      text: "Saat pembeli bilang harganya kemahalan, apa yang Anda tanyakan lebih dulu?",
-                    },
-                    {
-                      side: "right",
-                      label: "SALES TERBAIK",
-                      text: "Saya tanya mereka membandingkan kami dengan apa. Biasanya bukan soal harga, tapi soal lingkupnya.",
-                    },
-                    {
-                      side: "left",
-                      label: "PEWAWANCARA AI",
-                      text: "Bagaimana Anda membawa percakapan kembali ke lingkup itu?",
-                    },
-                  ],
-                  chips: [
-                    { text: "Tag: Keberatan harga", tone: "good" },
-                    { text: "Siap ditinjau", tone: "next" },
-                  ],
-                },
+                type: "screen",
+                screen: idScreens.interview,
+                caption: "Wawancara AI, dengan wawasan yang dicatatnya di sebelah kanan",
               },
             ],
           },
@@ -192,17 +146,17 @@ const guides: Guide[] = [
                 ],
               },
               {
+                type: "screen",
+                screen: idScreens.approval,
+                caption: "Persetujuan Konten: semua yang menunggu keputusan",
+              },
+              {
                 type: "callout",
                 label: "Catatan",
                 text: "Konten yang disetujui langsung bisa dipakai untuk menjawab di Obrolan dan menjadi acuan coaching.",
               },
             ],
           },
-        ],
-      },
-      {
-        title: "Tim Anda",
-        articles: [
           {
             slug: "team-dashboard",
             title: "Ikuti perkembangan tim Anda",
@@ -220,6 +174,11 @@ const guides: Guide[] = [
                   "**Laporan bulanan** — rangkuman sebulan setiap orang, yang bisa diunduh sebagai PDF.",
                   "**Konten** dan **Kontributor** — apa yang sedang dibaca, dan siapa yang menambah isi pustaka.",
                 ],
+              },
+              {
+                type: "screen",
+                screen: idScreens.team,
+                caption: "Dasbor Tim: siapa yang aktif dan siapa yang perlu dibantu",
               },
               {
                 type: "callout",
@@ -283,7 +242,7 @@ const guides: Guide[] = [
         ],
       },
       {
-        title: "Belajar",
+        title: "Belajar & berlatih",
         articles: [
           {
             slug: "ask-ai-chat",
@@ -302,6 +261,11 @@ const guides: Guide[] = [
                   "Ketuk sebuah sumber untuk melihat isinya tanpa meninggalkan obrolan.",
                   "Ajukan pertanyaan lanjutan. Obrolan mengingat pesan-pesan terakhir dalam percakapan itu.",
                 ],
+              },
+              {
+                type: "screen",
+                screen: idScreens.chat,
+                caption: "Jawaban di Obrolan AI, dengan sumbernya di bawah",
               },
               {
                 type: "callout",
@@ -328,13 +292,13 @@ const guides: Guide[] = [
                   "Lulus tes atau role play yang dinilai untuk menyelesaikan bagian itu.",
                 ],
               },
+              {
+                type: "screen",
+                screen: idScreens.path,
+                caption: "Jalur Belajar: yang sudah selesai dan yang berikutnya",
+              },
             ],
           },
-        ],
-      },
-      {
-        title: "Role play",
-        articles: [
           {
             slug: "start-roleplay",
             title: "Mulai role play dengan AI",
@@ -354,35 +318,9 @@ const guides: Guide[] = [
                 ],
               },
               {
-                type: "shot",
-                label: "Scenario Studio",
-                caption: "Role play langsung dengan suara",
-                visual: {
-                  type: "chat",
-                  title: "Skenario · Ragu memperpanjang",
-                  meta: "Suara · Langsung",
-                  messages: [
-                    {
-                      side: "left",
-                      label: "PEMBELI AI",
-                      text: "Anggaran kami dipotong tahun ini. Saya belum yakin bisa memperpanjang di tingkat yang sama.",
-                    },
-                    {
-                      side: "right",
-                      label: "ANDA",
-                      text: "Saya mengerti. Hasil mana dari tahun ini yang paling penting untuk dipertahankan?",
-                    },
-                    {
-                      side: "left",
-                      label: "PEMBELI AI",
-                      text: "Cepatnya karyawan baru siap bekerja. Itu yang dilihat direktur saya.",
-                    },
-                  ],
-                  chips: [
-                    { text: "Menemukan prioritas sebenarnya", tone: "good" },
-                    { text: "Coba: kaitkan dengan karyawan baru", tone: "next" },
-                  ],
-                },
+                type: "screen",
+                screen: idScreens.aiCustomer,
+                caption: "Panggilan suara langsung dengan pembeli AI",
               },
               {
                 type: "callout",
@@ -440,23 +378,10 @@ const guides: Guide[] = [
                 ],
               },
               {
-                type: "shot",
-                label: "Hasil refleksi",
-                caption: "Penilaian, tanda-tanda, dan coaching",
-                visual: {
-                  type: "bars",
-                  title: "Refleksi · Pertemuan pertama",
-                  meta: "Penilaian: Bagus · membaik",
-                  items: [
-                    { label: "Pertanyaan penggalian", value: 78, tone: "strength", tag: "KEKUATAN" },
-                    { label: "Menjawab keberatan anggaran", value: 62, tone: "strength", tag: "KEKUATAN" },
-                    { label: "Menyepakati langkah berikutnya", value: 38, tone: "gap", tag: "KURANG" },
-                  ],
-                  note: {
-                    label: "COACHING",
-                    text: "Pastikan tanggal pertemuan berikutnya sebelum menutup telepon.",
-                  },
-                },
+                type: "screen",
+                screen: idScreens.reflection,
+                caption:
+                  "Hasil refleksi: ringkasan, yang perlu diperbaiki dulu, dan yang perlu dipertahankan",
               },
             ],
           },
@@ -486,8 +411,9 @@ export const idGuide = buildGuide({
     article: "Artikel",
     prev: "Sebelumnya",
     next: "Berikutnya",
-    readGuide: "Buka panduan",
     notFound: "Tidak menemukan yang Anda cari?",
+    notFoundLead: "Kirim pertanyaan Anda ke kami, atau beri tahu apa yang masih kurang di produknya.",
+    emailUs: "Kirim Email",
     results: "Hasil Pencarian",
     foundOne: "{n} artikel cocok dengan “{q}”.",
     foundMany: "{n} artikel cocok dengan “{q}”.",

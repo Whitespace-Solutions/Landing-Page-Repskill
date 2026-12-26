@@ -74,7 +74,11 @@ animasi khusus, misalnya visual hero.
 - **Footer:** `Wireframe` oranye (opacity 18%) di pojok kanan bawah berputar sangat pelan, 1 putaran per 150 detik
   (`motion-safe:animate-spin-slow`). Animasi berulang lain hanya marquee dan ikon `DuoIcon animated`; semuanya berhenti bila "reduce
   motion" aktif.
-- **Ikon beranimasi (`<DuoIcon animated />`, kartu The Problem di Home):** loop CSS halus hanya di bagian aksen oranye,
+- **Tur layar aplikasi (`useTour`: How it works di Home, halaman fitur):** maju sendiri setiap 6 dtk, satu putaran saja, dan
+  hanya di layar `lg`+ dengan mouse. Menunggu selama kursor atau fokus keyboard ada di gambar; berhenti saat pengunjung memilih
+  layar atau menekan tombol jeda. Di ponsel dan tablet gambar tidak pernah berganti sendiri: orang menekan sambil membaca, jadi
+  gambar yang pindah membuat salah tekan (Baymard, NN/g). Mati saat "reduce motion".
+- **Ikon beranimasi (`<DuoIcon animated />`, The Problem di Home):** loop CSS halus hanya di bagian aksen oranye,
   terinspirasi ikon industri web Whitespace. `ramp`: dua butir pasir jatuh bergantian (1,6 dtk) + tumpukan pasir berdenyut
   (3,2 dtk). `pitch`: tiga bar naik-turun seperti equalizer (1,8 dtk, jeda -0,6 / -1,2 dtk, via `stroke-dashoffset` +
   `pathLength={1}`). `walkout`: panah masuk, diam, lalu keluar sambil memudar (2,4 dtk, `ease-brand`). Juga dipakai di

@@ -65,7 +65,6 @@ export const idPracticePage: FeaturePage = {
         ["Mulai", "scenarioStart"],
         ["Jelaskan pertemuan", "scenarioCreate"],
         ["Siap dijalankan", "scenarioReady"],
-        ["Panggilan langsung", "aiCustomer"],
       ),
     },
     {
@@ -79,7 +78,11 @@ export const idPracticePage: FeaturePage = {
         "Bertukar peran: Anda menjadi pelanggan, AI menjadi sales",
         "Lihat yang perlu diperbaiki lebih dulu dan tepat di bagian mana itu terjadi",
       ],
-      visual: tour(["Hasil Anda", "practiceReview"], ["AI jadi sales", "aiRep"]),
+      visual: tour(
+        ["Panggilan langsung", "aiCustomer"],
+        ["Hasil Anda", "practiceReview"],
+        ["AI jadi sales", "aiRep"],
+      ),
       continued: true,
     },
     {

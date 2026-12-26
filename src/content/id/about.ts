@@ -45,13 +45,11 @@ export const idAboutPage: AboutPage = {
         ...mentor,
         name: "Sang mentor",
         line: "Membantu setiap sales makin baik dalam percakapan yang penting.",
-        traits: ["Berpengetahuan", "Mendukung", "Membimbing"],
       },
       {
         ...builder,
         name: "Sang pembangun",
         line: "Menjadikan bimbingan itu sistem yang bisa dipakai seluruh tim.",
-        traits: ["Tersusun", "Mudah diperluas", "Mengejar hasil"],
       },
     ],
     principles: [

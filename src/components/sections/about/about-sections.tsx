@@ -86,13 +86,6 @@ function OurPhilosophy({ philosophy }: Pick<AboutPage, "philosophy">) {
             <DuoIcon name={a.icon} size={44} tone="dark" animated className="mb-1" />
             <Eyebrow className="text-brand-amber">{a.name}</Eyebrow>
             <span className="text-h3 text-balance text-white">{a.line}</span>
-            <div className="mt-auto flex flex-wrap gap-2 pt-2">
-              {a.traits.map((t) => (
-                <span key={t} className="rounded-md bg-white/15 px-2.5 py-1 text-xs font-semibold text-white">
-                  {t}
-                </span>
-              ))}
-            </div>
           </StaggerItem>
         ))}
       </Stagger>

@@ -90,7 +90,6 @@ export const practicePage: FeaturePage = {
           { label: "Start", ...screens.scenarioStart },
           { label: "Describe the meeting", ...screens.scenarioCreate },
           { label: "Ready to run", ...screens.scenarioReady },
-          { label: "Live call", ...screens.aiCustomer },
         ],
       },
     },
@@ -108,6 +107,7 @@ export const practicePage: FeaturePage = {
       visual: {
         type: "tour",
         steps: [
+          { label: "Live call", ...screens.aiCustomer },
           { label: "Your review", ...screens.practiceReview },
           { label: "AI as sales rep", ...screens.aiRep },
         ],

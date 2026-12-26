@@ -147,7 +147,7 @@ const fill = (template: string, values: Record<string, string>): string =>
 export function buildPlanColumns(
   pricing: PublishedPricing,
   copy: PricingCopy,
-): { plans: PricingPlan[]; addOn: TokenAddOn | null } {
+): { plans: PricingPlan[]; addOn: TokenAddOn | null; note: string } {
   const count = (n: number) => formatCredits(n, copy.thousands);
   const note =
     pricing.ppnBps === null ? copy.noteNoRate : fill(copy.note, { pct: count(pricing.ppnBps / 100) });
@@ -165,7 +165,6 @@ export function buildPlanColumns(
       savings = fill(copy.savePct, { pct: String(plan.savePct) });
     }
     return {
-      eyebrow: copy.eyebrow,
       name: words.name,
       badge: plan.recommended ? copy.recommended : undefined,
       currency: copy.currency,
@@ -178,17 +177,16 @@ export function buildPlanColumns(
         ...plan.features.map((feature) => copy.features?.[feature] ?? feature),
       ],
       cta: { label: words.cta, href: `${copy.href}?plan=${plan.id}` },
-      note,
     };
   });
 
-  if (pricing.topups.length === 0) return { plans, addOn: null };
+  if (pricing.topups.length === 0) return { plans, addOn: null, note };
   const perCredit = pricing.topups.map((t) => t.priceIdr / t.credits);
   const sameRate = perCredit.every((r) => r === perCredit[0]);
   return {
     plans,
+    note,
     addOn: {
-      eyebrow: copy.addOn.eyebrow,
       title: copy.addOn.title,
       body: copy.addOn.body,
       rate: sameRate ? fill(copy.addOn.rate, { rate: formatIdr(perCredit[0]) }) : undefined,
@@ -196,10 +194,7 @@ export function buildPlanColumns(
         credits: count(t.credits),
         price: `${copy.currency} ${formatIdr(t.priceIdr)}`,
       })),
-      ctaLabel: copy.addOn.ctaLabel,
       unit: copy.addOn.unit,
-      href: `${copy.href}?plan=topup`,
-      note,
     },
   };
 }

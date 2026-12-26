@@ -61,7 +61,6 @@ function validateTeam(v: Values, messages: Messages) {
 const PLAN_NAMES: Record<string, string> = {
   monthly: "Monthly",
   annual: "Annual",
-  topup: "Credit top-up",
 };
 
 function interestedPlan(): string | undefined {

@@ -20,15 +20,10 @@ export function PlanCheck({ className }: { className?: string }) {
   );
 }
 
-/** Label kecil di kanan nama kolom, mis. "Subscription"; `strong` (Recommended) = isi Shadow Grey, teks putih. */
-export function PlanTag({ children, strong = false }: { children: React.ReactNode; strong?: boolean }) {
+/** Label di kanan nama paket: "Recommended". */
+export function PlanTag({ children }: { children: React.ReactNode }) {
   return (
-    <span
-      className={cn(
-        "rounded-md border px-2 py-1 text-caption leading-none font-semibold tracking-[0.06em] whitespace-nowrap uppercase",
-        strong ? "border-brand-grey bg-brand-grey text-white" : "border-line text-brand-charcoal",
-      )}
-    >
+    <span className="rounded-md bg-brand-orange/10 px-2.5 py-1.5 text-caption leading-none font-bold whitespace-nowrap text-brand-orange-deep">
       {children}
     </span>
   );

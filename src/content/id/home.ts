@@ -9,7 +9,7 @@ import { idScreens } from "./screens";
 import { whatIsRepskill } from "./site";
 
 const [capture, learn, practice] = heroPersonas;
-const [slow, mixed, leaving] = problemSection.pains;
+const [dimas, maya, yoga] = problemSection.reps;
 const [captureStep, learnStep, practiceStep, coachStep] = solutionSection.tour;
 
 export const idHomePage = {
@@ -47,28 +47,40 @@ export const idHomePage = {
           body: "Wawancarai sales terbaik Anda dengan suara atau unggah materi yang sudah ada. Manajer konten menyetujuinya sebelum dipakai siapa pun.",
           href: idHref(captureStep.href),
           linkLabel: "Lihat Kumpulkan Pengetahuan",
-          screen: idScreens.approval,
+          screens: [
+            { label: "Wawancara AI", ...idScreens.interview },
+            { label: "Persetujuan", ...idScreens.approval },
+          ],
         },
         {
           label: "Pelajari",
-          body: "Sales bertanya dan mendapat jawaban dari pengetahuan yang sudah Anda setujui, dengan sumber di samping setiap jawaban.",
+          body: "Sales bertanya ke AI dan mendapat jawaban dari pengetahuan yang sudah Anda setujui, lengkap dengan sumbernya. Jalur Belajar menunjukkan apa yang harus dikuasai berikutnya.",
           href: idHref(learnStep.href),
           linkLabel: "Lihat Pelajari Pengetahuan",
-          screen: idScreens.chat,
+          screens: [
+            { label: "Obrolan AI", ...idScreens.chat },
+            { label: "Jalur Belajar", ...idScreens.path },
+          ],
         },
         {
           label: "Latih",
-          body: "Sales berbicara langsung dengan pembeli AI, lalu melihat apa yang perlu diperbaiki lebih dulu dan tepat di bagian mana dalam panggilan hal itu terjadi.",
+          body: "Jelaskan pertemuannya dan AI menyusun skenarionya. Sales berbicara langsung dengan pembeli AI, lalu melihat apa yang perlu diperbaiki lebih dulu.",
           href: idHref(practiceStep.href),
           linkLabel: "Lihat Latihan",
-          screen: idScreens.aiCustomer,
+          screens: [
+            { label: "Scenario Studio", ...idScreens.scenarioCreate },
+            { label: "AI Role Play", ...idScreens.aiCustomer },
+          ],
         },
         {
           label: "Bimbing",
-          body: "Manajer melihat siapa yang sudah berlatih, bagaimana penilaian setiap panggilan, dan siapa yang membaik sejak latihan sebelumnya.",
+          body: "Unggah pertemuan nyata untuk melihat apa yang sudah bagus dan apa yang belum. Manajer melihat siapa yang sudah berlatih dan siapa yang membaik.",
           href: idHref(coachStep.href),
-          linkLabel: "Lihat Dasbor Tim",
-          screen: idScreens.teamRoleplays,
+          linkLabel: "Lihat Bimbingan",
+          screens: [
+            { label: "Studio Refleksi", ...idScreens.reflection },
+            { label: "Dasbor Tim", ...idScreens.teamRoleplays },
+          ],
         },
       ],
     },
@@ -76,29 +88,30 @@ export const idHomePage = {
       eyebrow: "Masalahnya",
       title: "Jarak antara sales terbaik dan yang lain membuat Anda kehilangan penjualan",
       highlight: "kehilangan penjualan",
-      lead: "Sales terbaik berhasil menutup penjualan, tetapi keahliannya sulit dibagikan. Anggota tim lain belajar pelan-pelan di depan pelanggan sungguhan.",
-      pains: [
+      lead: "Ajukan pertanyaan yang sama ke tiga sales Anda, dan jawabannya seperti dari tiga perusahaan berbeda.",
+      customer: { label: "Pelanggan Anda", quote: "Harganya kemahalan." },
+      reps: [
         {
-          ...slow,
-          title: "Belajarnya lama",
-          body: "Sales baru perlu berbulan-bulan untuk mahir, dan setiap minggu ada penjualan yang lepas.",
-        },
-        {
-          ...mixed,
-          title: "Pesannya berbeda-beda",
-          body: "Produknya sama, tetapi pelanggan mendengar cerita yang berbeda dari setiap sales.",
-        },
-        {
-          ...leaving,
+          ...dimas,
+          role: "Sales terbaik",
+          answer: "Dibandingkan dengan penawaran yang mana, Pak?",
           title: "Keahlian ikut pergi",
-          body: "Saat sales terbaik keluar, ilmunya ikut terbawa.",
+          body: "Saat dia keluar, jawaban ini ikut hilang.",
         },
-      ],
-      fixesLabel: "MENGAPA CARA BIASA GAGAL",
-      fixes: [
-        { label: "Pelatihan di kelas", verdict: "Mudah dilupakan dan sulit dipakai." },
-        { label: "Role play dengan rekan kerja", verdict: "Canggung, jarang, dan tidak pernah dinilai." },
-        { label: "AI umum", verdict: "Terdengar pintar, tetapi tidak mengenal bisnis Anda." },
+        {
+          ...maya,
+          role: "Bulan kedua",
+          answer: "Hmm, saya tanya atasan saya dulu ya, Pak.",
+          title: "Belajarnya lama",
+          body: "Berbulan-bulan, di depan pelanggan sungguhan.",
+        },
+        {
+          ...yoga,
+          role: "Tahun ketiga",
+          answer: "Oke, saya kasih diskon 20% deh, Pak.",
+          title: "Pesannya berbeda-beda",
+          body: "Produknya sama, ceritanya lain.",
+        },
       ],
       closing: {
         text: "Menjual adalah keterampilan, dan Anda menjadi lebih baik dengan latihan, bukan dengan lebih banyak membaca.",

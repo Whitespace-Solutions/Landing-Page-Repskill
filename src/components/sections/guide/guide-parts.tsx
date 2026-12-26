@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Mockup } from "@/components/mockups/mockup";
+import { AppScreen } from "@/components/mockups/product-tour";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { MessageForm } from "@/components/sections/shared/message-form";
 import { ArrowRight, ButtonLink } from "@/components/ui/button";
 import { RichText } from "@/components/ui/rich-text";
+import { contactEmail } from "@/config/site";
 import {
   articleHref,
   guideHref,
@@ -48,12 +49,12 @@ const sectionLabel = "text-caption font-bold tracking-[0.12em] uppercase";
 
 /* ---------- /guide/ ---------- */
 
-/** Isi halaman indeks: satu kartu per panduan + ajakan Feature Request. */
+/** Isi halaman indeks: satu kartu per panduan, lalu jalan keluar bila tidak ketemu. */
 export function GuideHome({ content }: { content: GuideContent }) {
-  const { page, guides, featureRequest } = content;
+  const { page, guides } = content;
   return (
-    <div className="flex flex-col gap-4">
-      <Stagger className="grid gap-4 xl:grid-cols-2">
+    <div className="flex flex-col gap-4 lg:gap-6">
+      <Stagger className="grid gap-4 md:grid-cols-2 lg:gap-6">
         {guides.map((guide) => (
           <StaggerItem key={guide.id} className="flex">
             <GuideCard content={content} guide={guide} />
@@ -63,12 +64,23 @@ export function GuideHome({ content }: { content: GuideContent }) {
       <Reveal className="flex flex-col items-start gap-4 rounded-card bg-brand-linen p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
         <div className="flex flex-col gap-1.5">
           <h2 className="text-h3">{page.notFound}</h2>
-          <p className="text-brand-charcoal">{featureRequest.lead}</p>
+          <p className="text-brand-charcoal">{page.notFoundLead}</p>
         </div>
-        <ButtonLink href={featureRequest.href} variant="outline" className="flex-none">
-          {featureRequest.label}
-        </ButtonLink>
+        <GuideHelpLinks content={content} />
       </Reveal>
+    </div>
+  );
+}
+
+/** Dua jalan keluar bila artikelnya tidak ada: bertanya ke orang, atau mengusulkan fitur. Dipakai juga di hasil pencarian kosong. */
+export function GuideHelpLinks({ content, onNavigate }: { content: GuideContent; onNavigate?: () => void }) {
+  const { page, featureRequest } = content;
+  return (
+    <div className="flex flex-none flex-wrap gap-3">
+      <ButtonLink href={`mailto:${contactEmail}`}>{page.emailUs}</ButtonLink>
+      <ButtonLink href={featureRequest.href} variant="outline" onClick={onNavigate}>
+        {featureRequest.label}
+      </ButtonLink>
     </div>
   );
 }
@@ -101,13 +113,6 @@ function GuideCard({ content, guide }: { content: GuideContent; guide: Guide }) 
           )),
         )}
       </ul>
-      <Link
-        href={guideHref(content, guide.id)}
-        className="group mt-auto inline-flex items-center gap-2 pt-2 font-semibold text-brand-grey"
-      >
-        {content.page.readGuide}
-        <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
-      </Link>
     </div>
   );
 }
@@ -229,26 +234,12 @@ function ArticleBlock({ block }: { block: GuideBlock }) {
           </p>
         </aside>
       );
-    case "shot":
+    case "screen":
       return (
         <Reveal as="div" className="my-2">
           <figure>
-            <div className="overflow-hidden rounded-panel border border-line bg-surface">
-              <div className="flex items-center gap-2 border-b border-line bg-white px-4 py-3">
-                <span className="size-2.5 rounded-full bg-line" />
-                <span className="size-2.5 rounded-full bg-line" />
-                <span className="size-2.5 rounded-full bg-line" />
-                <span className="ml-2 truncate text-caption font-semibold text-brand-charcoal">
-                  {block.label}
-                </span>
-              </div>
-              <div className="px-4 py-8 sm:px-10 sm:py-12">
-                <div className="mx-auto max-w-[460px]">
-                  <Mockup data={block.visual} />
-                </div>
-              </div>
-            </div>
-            <figcaption className="mt-3 text-caption text-brand-charcoal">{block.caption}</figcaption>
+            <AppScreen {...block.screen} />
+            <figcaption className="mt-3 text-sm text-brand-charcoal">{block.caption}</figcaption>
           </figure>
         </Reveal>
       );

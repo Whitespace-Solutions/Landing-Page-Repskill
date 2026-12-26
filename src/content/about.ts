@@ -19,7 +19,7 @@ export type AboutPage = {
     eyebrow: string;
     title: string;
     body: string;
-    archetypes: { icon: DuoIconName; name: string; line: string; traits: string[] }[];
+    archetypes: { icon: DuoIconName; name: string; line: string }[];
     principles: { name: string; desc: string }[];
   };
   approach: StepsData;
@@ -65,13 +65,11 @@ export const aboutPage: AboutPage = {
         icon: "mentor",
         name: "The Mentor",
         line: "Help every rep get better at the conversations that matter.",
-        traits: ["Knowledgeable", "Supportive", "Guiding"],
       },
       {
         icon: "builder",
         name: "The Builder",
         line: "Turn that guidance into a system that scales across the team.",
-        traits: ["Structured", "Scalable", "Performance-oriented"],
       },
     ],
     principles: [
