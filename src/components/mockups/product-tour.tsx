@@ -1,13 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { EASE_SMOOTH } from "@/components/motion/animated-bar";
+import type { AppScreenData, TourStep } from "@/content/types";
 import { cn } from "@/lib/cn";
 import { ExpandableMedia } from "./expandable-media";
-
-export type TourStep = { label: string; image: StaticImageData; alt: string };
 
 const STEP_MS = 4500;
 
@@ -38,19 +37,26 @@ export function useTour(count: number) {
   return { ref, index, select };
 }
 
+/** Di bawah lebar ini dipakai gambar ponsel persegi. */
+const PHONE_MEDIA = "(max-width: 639px)";
+
 /**
- * Satu layar aplikasi dalam bingkai (16:10; di ponsel dipotong persegi dari kiri atas supaya teksnya terbaca). Klik = layar penuh.
+ * Satu layar aplikasi dalam bingkai: 16:10, atau persegi di ponsel supaya teksnya terbaca (gambar `phone` bila ada,
+ * selain itu `image` dipotong dari kiri atas). Klik = layar penuh.
  */
-export function AppScreen({ image, alt }: Pick<TourStep, "image" | "alt">) {
+export function AppScreen({ image, phone, alt }: AppScreenData) {
   return (
     <ExpandableMedia
       label={alt}
       expanded={
-        <Image
-          src={image}
-          alt={alt}
-          className="h-auto max-h-full w-auto max-w-full rounded-card bg-white object-contain shadow-pop"
-        />
+        <picture className="contents">
+          {phone && <source media={PHONE_MEDIA} srcSet={phone.src} />}
+          <Image
+            src={image}
+            alt={alt}
+            className="h-auto max-h-full w-auto max-w-full rounded-card bg-white object-contain shadow-pop"
+          />
+        </picture>
       }
     >
       <div className="relative aspect-square overflow-hidden rounded-card border border-line bg-surface shadow-float sm:aspect-[16/10]">
@@ -63,7 +69,10 @@ export function AppScreen({ image, alt }: Pick<TourStep, "image" | "alt">) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5, ease: EASE_SMOOTH }}
           >
-            <Image src={image} alt={alt} className="size-full object-cover object-left-top" />
+            <picture>
+              {phone && <source media={PHONE_MEDIA} srcSet={phone.src} />}
+              <Image src={image} alt={alt} className="size-full object-cover object-left-top" />
+            </picture>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -78,7 +87,7 @@ export function ProductTour({ steps }: { steps: TourStep[] }) {
 
   return (
     <div ref={ref} className="flex flex-col gap-3">
-      <AppScreen image={step.image} alt={step.alt} />
+      <AppScreen {...step} />
       {steps.length > 1 && (
         <div className="flex flex-wrap gap-2 px-1 pb-1">
           {steps.map((s, i) => (

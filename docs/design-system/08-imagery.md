@@ -79,19 +79,22 @@ Foto orang di situasi kerja (tim sales, coaching), pencahayaan natural, tanpa fi
   versi bertumpuk dengan ukuran teks tetap (px). Untuk mengubah posisi, ubah angka `cqw`/`%` di `PersonaSceneMockup`.
   Foto dan isi per halaman: Capture = pria dengan laptop (`cta/learn-portrait`), kartu kutipan top performer; Learn =
   wanita dengan laptop (`cta/capture-portrait`), kartu AI Chat + sumber, pop-up Learning Path & Test passed; Practice =
-  wanita berhijab dengan tablet (`cta/practice-portrait`), kartu AI buyer + coach tip, pop-up Live roleplay & Scorecard.
+  wanita berhijab dengan tablet (`cta/practice-portrait`), kartu AI buyer + coach tip, pop-up Live role play & Scorecard.
   Kartu (`SceneQuote`) diisi data: `badge` (teks di lingkaran), `kicker`, `role`, `parts`, `quoted`, `footerLabel`, `tags`.
   Ikon pop-up: `mic` · `document` · `path` · `check` · `chart`. Jaga `role` cukup pendek agar satu baris.
 - **CTA halaman fitur (`VisualCta`):** potret heksagon besar (sumber sama: `Image Capture.png`, `Image Learn.png`,
   `Image Practice.png`) disimpan sebagai WebP 560–600px (30–40 KB, tidak diperbesar dari aslinya) di `src/assets/images/cta/`.
   Foto CTA tiap halaman fitur sama dengan foto hero halaman itu (keputusan user 2026-10-21): Capture = pria dengan laptop
   (`cta/learn-portrait`), Learn = wanita dengan laptop (`cta/capture-portrait`), Practice = wanita berhijab (`cta/practice-portrait`).
-- **Layar aplikasi (mockup `tour`, tur produk di Home):** screenshot aplikasi yang sesungguhnya, 1600×1000 WebP (40–100 KB) di
-  `src/assets/images/app/`, ditampilkan `ProductTour` / `AppScreen`. Ambil pada viewport 1200×750 skala 2, lalu
+- **Layar aplikasi (mockup `tour` dan "How it works" di Home):** screenshot aplikasi yang sesungguhnya, WebP 16:10 selebar
+  1360–1600px (35–100 KB) di `src/assets/images/app/`, didaftarkan di `src/content/screens.ts`, ditampilkan `ProductTour` /
+  `AppScreen`. Ambil pada viewport ±1040px skala 2 (makin sempit, makin besar teksnya di situs), lalu
   potong menu samping dan bilah atas aplikasi (tidak bisa diklik di gambar, jadi hanya mengganggu; keputusan tim 2026-12-23). Nama orang, perusahaan, dan judul di dalamnya harus fiktif: jangan pernah memuat email, data klien, atau
   judul uji (QA…). Hanya fitur yang sudah rilis. Ambil ulang bila tampilan aplikasi berubah.
   Langkah maju sendiri satu putaran saja dan berhenti saat pengunjung memilih; tidak jalan saat "reduce motion".
-  Di ponsel gambar dipotong persegi dari kiri atas supaya teksnya terbaca; klik membuka layar penuh.
+  Versi ponsel (`<nama>-phone.webp`, 860×860) diambil dari aplikasi di lebar 430px, bukan potongan versi desktop. Layar yang
+  belum punya versi ponsel dipotong persegi dari kiri atas. Klik membuka layar penuh.
+  Isi layar mengikuti satu cerita (keberatan harga: "your price is too high") supaya hubungan antar fitur terbaca.
 - **Screenshot satu kartu/panel aplikasi** (mis. panel review Content Manager): potong tepat di dalam border kartunya,
   tanpa latar abu aplikasi dan tanpa border kartu itu sendiri, supaya bingkai `screenshot` situs jadi satu-satunya border.
   Tutup scrollbar aplikasi dengan warna latar kartu.

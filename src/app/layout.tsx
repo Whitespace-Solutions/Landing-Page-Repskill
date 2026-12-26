@@ -17,7 +17,7 @@ const jakarta = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name}: AI Sales Roleplay and Coaching for Indonesian Teams`,
+    default: `${siteConfig.name}: AI Sales Role Play and Coaching for Indonesian Teams`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,

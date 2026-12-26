@@ -41,7 +41,7 @@ export const guides: Guide[] = [
             blocks: [
               {
                 type: "p",
-                text: "Your workspace is your company's private space. Everything in it, knowledge, role-plays, and call analyses, stays separate from every other company's, and the AI never sees another company's data.",
+                text: "Your workspace is your company's private space. Everything in it, knowledge, role plays, and call analyses, stays separate from every other company's, and the AI never sees another company's data.",
               },
               { type: "h2", text: "Steps" },
               {
@@ -55,7 +55,7 @@ export const guides: Guide[] = [
               {
                 type: "callout",
                 label: "Tip",
-                text: "Put your products, prices, and policies in the Knowledge Universe. Every answer and role-play draws on the knowledge you approve there.",
+                text: "Put your products, prices, and policies in the Knowledge Universe. Every answer and role play draws on the knowledge you approve there.",
               },
             ],
           },
@@ -115,7 +115,7 @@ export const guides: Guide[] = [
               {
                 type: "steps",
                 items: [
-                  "**Employee** — runs role-plays, asks chat, follows learning paths, and uploads their own calls.",
+                  "**Employee** — runs role plays, asks chat, follows learning paths, and uploads their own calls.",
                   "**Contributor** — everything an employee can do, plus adds content for approval.",
                   "**Content manager** — adds, reviews, and approves knowledge, and builds learning paths.",
                   "**Supervisor** — everything an employee can do, plus sees the ratings, transcripts, uploaded calls, and Ask AI chats of the people on their team.",
@@ -219,13 +219,43 @@ export const guides: Guide[] = [
           },
         ],
       },
+      {
+        title: "Your team",
+        articles: [
+          {
+            slug: "team-dashboard",
+            title: "Follow your team's progress",
+            blocks: [
+              {
+                type: "p",
+                text: "Supervisors and admins use the **Team Dashboard** to see who is learning, who is practicing, and who needs a nudge.",
+              },
+              {
+                type: "steps",
+                items: [
+                  "**Team** — people with an overdue path or who never practiced come first. **Remind** nudges your own reports, and people you assigned, about an overdue or stalled path.",
+                  "**Learning paths** — how each path is going.",
+                  "**Role plays** — finished practice calls, each compared with the previous attempt.",
+                  "**Monthly report** — each person's month, which you can export as a PDF.",
+                  "**Content** and **Contributor** — what is being opened, and who adds to the library.",
+                ],
+              },
+              {
+                type: "callout",
+                label: "Who sees what",
+                text: "A supervisor can open the feedback and transcript of the people on their own team. Practice recordings stay with the rep unless your company turns listening on.",
+              },
+            ],
+          },
+        ],
+      },
     ],
   },
   {
     id: "user",
     label: "User Guide",
     audience: "For sales teams",
-    description: "Get set up, rehearse with AI role-plays, and get coaching on your real calls.",
+    description: "Get set up, learn, rehearse with AI role plays, and get coaching on your real calls.",
     sections: [
       {
         title: "Getting started",
@@ -254,15 +284,16 @@ export const guides: Guide[] = [
             blocks: [
               {
                 type: "p",
-                text: "Everything you need sits in one workspace, four surfaces that share the same knowledge.",
+                text: "Everything you need sits in one workspace, and every part draws on the same approved knowledge.",
               },
               {
                 type: "steps",
                 items: [
-                  "**AI Chat** — ask anything and get a grounded, cited answer.",
-                  "**Scenario Studio** — practice a buyer role-play.",
-                  "**Reflection Studio** — upload a real call for coaching.",
+                  "**AI Chat** — ask a question and see which company article the answer came from.",
+                  "**Knowledge Universe** — search and read your company's articles, documents, and videos.",
                   "**Learning Path** — follow the paths assigned to you.",
+                  "**Scenario Studio** — practice a live sales call with the AI.",
+                  "**Reflection Studio** — upload a real call or meeting and see what to fix first.",
                 ],
               },
             ],
@@ -270,30 +301,80 @@ export const guides: Guide[] = [
         ],
       },
       {
-        title: "Role-play",
+        title: "Learn",
         articles: [
           {
-            slug: "start-roleplay",
-            title: "Start an AI role-play",
+            slug: "ask-ai-chat",
+            title: "Ask the AI Chat",
             blocks: [
               {
                 type: "p",
-                text: "A role-play lets you rehearse a hard conversation out loud, against an AI that plays the buyer and pushes back like the real one will.",
+                text: "Chat answers from your company's approved knowledge and shows where each answer came from.",
               },
               { type: "h2", text: "Steps" },
               {
                 type: "steps",
                 items: [
-                  "Open **Scenario Studio** and describe the situation, the meeting, the pressure, the deal stage.",
-                  "The AI generates a realistic script tuned to it.",
-                  "Switch to **voice** and practice live, in Bahasa Indonesia or English. The AI holds the persona.",
-                  "End the session to get your review.",
+                  "Open **Chat** and ask in your own words, by typing or by voice, in Bahasa Indonesia or English.",
+                  "Check the **sources** under the answer. The percentage is how closely each one matched your question.",
+                  "Tap a source to preview it without leaving the chat.",
+                  "Ask a follow-up. Chat remembers the recent messages in the conversation.",
+                ],
+              },
+              {
+                type: "callout",
+                label: "Note",
+                text: "An answer labeled **General knowledge** did not come from your company's library. Check it before you repeat it to a customer.",
+              },
+            ],
+          },
+          {
+            slug: "follow-learning-path",
+            title: "Follow a learning path",
+            blocks: [
+              {
+                type: "p",
+                text: "A learning path is a short course built from your company's knowledge: readings, videos, tests, and sometimes a graded role play.",
+              },
+              { type: "h2", text: "Steps" },
+              {
+                type: "steps",
+                items: [
+                  "Open **Learning Path**. Paths assigned to you show a due date, in red when it has passed.",
+                  "Open the path and continue from the first item you haven't finished.",
+                  "Mark readings and videos done to count them. A lock shows what to finish first.",
+                  "Pass the test or the graded role play to complete that item.",
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: "Role play",
+        articles: [
+          {
+            slug: "start-roleplay",
+            title: "Start an AI role play",
+            blocks: [
+              {
+                type: "p",
+                text: "A role play lets you rehearse a hard conversation out loud, against an AI that plays the buyer and pushes back like the real one will.",
+              },
+              { type: "h2", text: "Steps" },
+              {
+                type: "steps",
+                items: [
+                  "Open **Scenario Studio** and create a scenario, or open one your team already shares.",
+                  "Describe the situation: who you're meeting, what has happened, and what they want. The AI fills in the other steps, and you can change any of them.",
+                  "Choose **AI as customer** to practice selling. Press **Start call** and speak, in Bahasa Indonesia or English.",
+                  "End the call to see your review: what to fix first, what to keep doing, and the moment in the call where it happened.",
                 ],
               },
               {
                 type: "shot",
                 label: "Scenario Studio",
-                caption: "Live voice role-play",
+                caption: "Live voice role play",
                 visual: {
                   type: "chat",
                   title: "Scenario · Renewal pushback",
@@ -320,6 +401,11 @@ export const guides: Guide[] = [
                     { text: "Try: tie renewal to onboarding", tone: "next" },
                   ],
                 },
+              },
+              {
+                type: "callout",
+                label: "Switch seats",
+                text: "Choose **AI as sales rep** to play the customer yourself and hear how the AI answers your hardest questions. That call is not graded.",
               },
             ],
           },
@@ -359,15 +445,16 @@ export const guides: Guide[] = [
             blocks: [
               {
                 type: "p",
-                text: "The result is a verdict and coaching, never a raw number to game.",
+                text: "The result tells you what to fix first and shows the moment in the call behind it.",
               },
               {
                 type: "steps",
                 items: [
-                  "**Verdict** — Strong, Solid, Fair, or Needs work, with a trend versus your last call.",
-                  "**Buying signals & objections** — every signal the buyer gave and every objection you hit, tied to the moment.",
-                  "**Coaching** — the highest-leverage fixes, with the exact words your top closer would have used.",
-                  "**Find what fixes this** — the knowledge in your library that closes the gap.",
+                  "**Your rating** — Strong, Solid, Fair, or Needs work, with how many criteria passed. When you have an earlier sales call, it also says whether you're up, steady, or down.",
+                  "**Fix first** and **Keep doing** — the few points that matter most, usually with the moment in the call.",
+                  "**Scorecard** — every criterion, passed or not, and what to say next time.",
+                  "**Key moments** — objections and buying signals in time order, with what was said and a better way.",
+                  "**Find what fixes these gaps** — the knowledge in your library that closes the gap.",
                 ],
               },
               {

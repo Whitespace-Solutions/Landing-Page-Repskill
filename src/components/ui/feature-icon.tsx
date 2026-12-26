@@ -22,7 +22,7 @@ const paths: Record<FeatureIconName, React.ReactNode> = {
       <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4H8a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3.5A1.5 1.5 0 0 1 21 5.5v11a1.5 1.5 0 0 1-1.5 1.5H15a3 3 0 0 0-3 3 3 3 0 0 0-3-3H4.5A1.5 1.5 0 0 1 3 16.5Z" />
     </>
   ),
-  // Dua balon chat: roleplay percakapan sales dengan AI
+  // Dua balon chat: role play percakapan sales dengan AI
   practice: (
     <>
       <path d="M4 4h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H8l-3 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />

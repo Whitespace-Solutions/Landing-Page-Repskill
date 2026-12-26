@@ -248,29 +248,49 @@ function DesktopDropdown({
                 style={row ? { gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` } : undefined}
               >
                 {item.children!.map((child) => (
-                  <Link
-                    key={child.href}
-                    href={child.href}
-                    onClick={onNavigate}
-                    className="flex flex-col gap-1 rounded-xl px-4 py-3.5 transition-colors hover:bg-brand-linen"
-                  >
-                    {child.icon && (
-                      <span className="mb-2 flex size-10 items-center justify-center rounded-xl bg-brand-orange/10 text-brand-orange">
-                        <FeatureIcon name={child.icon} />
-                      </span>
+                  <div key={child.href} className="flex flex-col">
+                    <Link
+                      href={child.href}
+                      onClick={onNavigate}
+                      className="flex flex-1 flex-col gap-1 rounded-xl px-4 py-3.5 transition-colors hover:bg-brand-linen"
+                    >
+                      {child.icon && (
+                        <span className="mb-2 flex size-10 items-center justify-center rounded-xl bg-brand-orange/10 text-brand-orange">
+                          <FeatureIcon name={child.icon} />
+                        </span>
+                      )}
+                      {child.kicker && (
+                        <span className="text-[11px] font-bold tracking-[0.12em] text-brand-orange">
+                          {child.kicker}
+                        </span>
+                      )}
+                      <span className="text-[15px] font-semibold text-brand-grey">{child.label}</span>
+                      {child.description && (
+                        <span className="text-[13.5px] leading-snug text-brand-charcoal">
+                          {child.description}
+                        </span>
+                      )}
+                    </Link>
+                    {child.parts && (
+                      <ul className="mx-4 mt-1 border-t border-line pt-2 pb-1">
+                        {child.parts.map((part) => (
+                          <li key={part.href}>
+                            <Link
+                              href={part.href}
+                              onClick={onNavigate}
+                              className="group -mx-2 flex min-h-9 items-center justify-between rounded-lg px-2 text-sm font-medium text-brand-charcoal transition-colors hover:bg-brand-linen hover:text-brand-grey"
+                            >
+                              {part.label}
+                              <ArrowRight
+                                size={14}
+                                className="text-brand-orange opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                              />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
                     )}
-                    {child.kicker && (
-                      <span className="text-[11px] font-bold tracking-[0.12em] text-brand-orange">
-                        {child.kicker}
-                      </span>
-                    )}
-                    <span className="text-[15px] font-semibold text-brand-grey">{child.label}</span>
-                    {child.description && (
-                      <span className="text-[13.5px] leading-snug text-brand-charcoal">
-                        {child.description}
-                      </span>
-                    )}
-                  </Link>
+                  </div>
                 ))}
               </div>
               {item.overview && (
@@ -336,20 +356,31 @@ function MobileMenu({ pathname, onNavigate }: { pathname: string; onNavigate: ()
                       </Link>
                     )}
                     {item.children.map((child) => (
-                      <Link
-                        key={child.href}
-                        href={child.href}
-                        onClick={onNavigate}
-                        className={cn(
-                          "flex items-center gap-3 py-3 pl-3.5 text-brand-charcoal",
-                          isActive(pathname, child.href) && "text-brand-orange",
-                        )}
-                      >
-                        {child.icon && (
-                          <FeatureIcon name={child.icon} size={18} className="text-brand-orange" />
-                        )}
-                        {child.label}
-                      </Link>
+                      <div key={child.href} className="pb-1">
+                        <Link
+                          href={child.href}
+                          onClick={onNavigate}
+                          className={cn(
+                            "flex min-h-11 items-center gap-3 pl-3.5 font-semibold text-brand-grey",
+                            isActive(pathname, child.href) && "text-brand-orange",
+                          )}
+                        >
+                          {child.icon && (
+                            <FeatureIcon name={child.icon} size={18} className="text-brand-orange" />
+                          )}
+                          {child.label}
+                        </Link>
+                        {child.parts?.map((part) => (
+                          <Link
+                            key={part.href}
+                            href={part.href}
+                            onClick={onNavigate}
+                            className="flex min-h-11 items-center pl-[46px] text-[15px] text-brand-charcoal"
+                          >
+                            {part.label}
+                          </Link>
+                        ))}
+                      </div>
                     ))}
                   </div>
                 </motion.div>

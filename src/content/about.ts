@@ -106,7 +106,7 @@ export const aboutPage: {
         name: "Practice",
         message: "Simulate realistic sales situations with AI buyers before real calls.",
         tag: "Scenario Studio",
-        href: "/features/practice/#scenario-studio",
+        href: "/features/practice/#ai-role-play",
       },
       {
         name: "Reflect",
