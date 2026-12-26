@@ -109,8 +109,8 @@ tidak memakainya). Jalankan setelah situs live menampilkan versi baru. Kuncinya 
 
 ### Formulir (Book Demo, Talk to Us, Feature Request)
 
-Website ini statis, jadi ketiga formulir dikirim ke **Web3Forms**, yang meneruskannya ke email yang didaftarkan saat
-membuat access key (lihat dan ubah penerimanya di dashboard web3forms.com). Access key
+Website ini statis, jadi ketiga formulir dikirim ke **Web3Forms**, yang meneruskannya ke help@repskill.ai,
+pemilik access key-nya (penerimanya diatur di dashboard web3forms.com). Access key
 ada di `src/lib/submit-form.ts` (memang publik) dan bisa diganti lewat GitHub variable **`WEB3FORMS_KEY`**. Untuk
 memakai penerima lain (Formspree, HubSpot, API sendiri; POST JSON), isi variable **`FORM_ENDPOINT`**. Web3Forms
 menolak kiriman dari server/terminal; tes lewat browser.
