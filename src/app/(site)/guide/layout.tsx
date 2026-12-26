@@ -1,5 +1,5 @@
-import { GuideShell } from "@/components/sections/guide/guide-shell";
+import { EnglishGuideShell } from "@/components/sections/guide/english-guide-shell";
 
 export default function GuideLayout({ children }: LayoutProps<"/guide">) {
-  return <GuideShell>{children}</GuideShell>;
+  return <EnglishGuideShell>{children}</EnglishGuideShell>;
 }

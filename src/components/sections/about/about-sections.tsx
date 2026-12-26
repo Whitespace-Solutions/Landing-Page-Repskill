@@ -5,11 +5,25 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { HighlightText } from "@/components/ui/highlight-text";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
-import { aboutPage } from "@/content/about";
+import { HomeCta } from "@/components/sections/home/home-cta";
+import { StepsTimeline } from "@/components/sections/shared/steps-timeline";
+import type { AboutPage } from "@/content/about";
+
+/** Seluruh halaman About, satu desain untuk `/about/` dan `/id/about/`. */
+export function AboutPageView({ page }: { page: AboutPage }) {
+  return (
+    <>
+      <AboutHero hero={page.hero} />
+      <WhyRepskill why={page.why} />
+      <OurPhilosophy philosophy={page.philosophy} />
+      <StepsTimeline {...page.approach} tone="light" />
+      <HomeCta {...page.cta} />
+    </>
+  );
+}
 
 /** Hero About: satu pernyataan kuat selebar container, tanpa tombol atau visual. Rata tengah di bawah `lg`. */
-export function AboutHero() {
-  const { hero } = aboutPage;
+function AboutHero({ hero }: Pick<AboutPage, "hero">) {
   return (
     <section className="bg-white">
       <Container className="pt-14 pb-12 sm:pt-20 lg:pt-24 lg:pb-24">
@@ -35,8 +49,7 @@ export function AboutHero() {
 }
 
 /** Why Repskill Exists + Vision & Mission (anchor #vision, #mission). */
-export function WhyRepskill() {
-  const { why } = aboutPage;
+function WhyRepskill({ why }: Pick<AboutPage, "why">) {
   return (
     <Section tone="surface">
       <SectionHeader eyebrow={why.eyebrow} title={why.title} lead={why.body} layout="side" centerOnMobile />
@@ -55,8 +68,7 @@ export function WhyRepskill() {
 }
 
 /** Our Philosophy: Mentor × Builder + prinsip yang dirasakan tim klien. */
-export function OurPhilosophy() {
-  const { philosophy } = aboutPage;
+function OurPhilosophy({ philosophy }: Pick<AboutPage, "philosophy">) {
   return (
     <Section tone="dark" size="lg">
       <SectionHeader
@@ -74,13 +86,6 @@ export function OurPhilosophy() {
             <DuoIcon name={a.icon} size={44} tone="dark" animated className="mb-1" />
             <Eyebrow className="text-brand-amber">{a.name}</Eyebrow>
             <span className="text-h3 text-balance text-white">{a.line}</span>
-            <div className="mt-auto flex flex-wrap gap-2 pt-2">
-              {a.traits.map((t) => (
-                <span key={t} className="rounded-md bg-white/15 px-2.5 py-1 text-xs font-semibold text-white">
-                  {t}
-                </span>
-              ))}
-            </div>
           </StaggerItem>
         ))}
       </Stagger>

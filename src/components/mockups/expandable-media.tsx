@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLocale } from "@/components/locale";
+
+const words = {
+  en: { view: "View full screen", full: "Full screen", close: "Close full screen" },
+  id: { view: "Lihat layar penuh", full: "Layar penuh", close: "Tutup layar penuh" },
+};
 
 /**
  * Bungkus screenshot / rekaman layar produk agar bisa dibuka layar penuh (lightbox). Klik aset atau tombol ikon bulat
@@ -11,6 +17,7 @@ export function ExpandableMedia({
   label,
   children,
   expanded,
+  onOpen,
 }: {
   /** Nama aset untuk pembaca layar, mis. alt screenshot */
   label: string;
@@ -18,11 +25,14 @@ export function ExpandableMedia({
   children: React.ReactNode;
   /** Tampilan besar di dalam lightbox */
   expanded: React.ReactNode;
+  onOpen?: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
+  const text = words[useLocale()];
 
   const show = () => {
+    onOpen?.();
     setOpen(true);
     dialogRef.current?.showModal();
   };
@@ -50,8 +60,8 @@ export function ExpandableMedia({
             show();
           }}
           aria-haspopup="dialog"
-          aria-label={`View full screen: ${label}`}
-          title="Full screen"
+          aria-label={`${text.view}: ${label}`}
+          title={text.full}
           className="absolute right-3 bottom-3 flex size-9 items-center justify-center rounded-full bg-brand-grey/80 text-white shadow-pop backdrop-blur-sm transition-colors group-hover:bg-brand-grey focus-visible:bg-brand-grey"
         >
           <ExpandIcon />
@@ -73,7 +83,7 @@ export function ExpandableMedia({
         <button
           type="button"
           onClick={close}
-          aria-label="Close full screen"
+          aria-label={text.close}
           className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full bg-white text-brand-grey shadow-pop transition-colors hover:bg-brand-linen"
         >
           <svg

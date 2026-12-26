@@ -62,7 +62,8 @@ animasi khusus, misalnya visual hero.
   Scalable → Accessible → Actionable → Measurable → kembali ke Scalable (tanpa titik di akhir). Kata lama naik keluar (y 0 → -100%),
   kata baru naik masuk dari bawah (y 100% → 0), 0.5 detik, `EASE_OUT`, tanpa fade. Dipotong tepat di tinggi huruf
   (`overflow-hidden` + `clip-path: inset(0.1em 0 0.1em 0)`), jadi kata tidak terlihat di atas atau di bawah baris.
-  "Scalable" selalu tampil pertama (tagline brand). Saat "reduce motion" kata tetap "Scalable".
+  "Scalable" selalu tampil pertama (tagline brand). Saat "reduce motion" kata tetap "Scalable". Di `/id/`: "mudah" lalu
+  dibagikan → diakses → dipraktikkan → diukur; batas bawah potongannya lebih rendah supaya kaki huruf "g" dan "p" tetap terlihat.
 - **Header:** garis aktif oranye bergeser antar menu (`layoutId`), dropdown fade + scale 0.98 → 1, menu mobile slide.
 - **Timeline (`StepsTimeline` → `StepsTimelineList`, mis. Our Approach di About):** tanpa nomor langkah. Saat masuk layar,
   langkah muncul berurutan setiap 0,55 dtk: bullet "pop" (spring `320/20`) + riak sekali (skala 1 → 2,8, 0,9 dtk), garis
@@ -73,7 +74,11 @@ animasi khusus, misalnya visual hero.
 - **Footer:** `Wireframe` oranye (opacity 18%) di pojok kanan bawah berputar sangat pelan, 1 putaran per 150 detik
   (`motion-safe:animate-spin-slow`). Animasi berulang lain hanya marquee dan ikon `DuoIcon animated`; semuanya berhenti bila "reduce
   motion" aktif.
-- **Ikon beranimasi (`<DuoIcon animated />`, kartu The Problem di Home):** loop CSS halus hanya di bagian aksen oranye,
+- **Tur layar aplikasi (`useTour`: How it works di Home, halaman fitur):** maju sendiri setiap 6 dtk, satu putaran saja, dan
+  hanya di layar `lg`+ dengan mouse. Menunggu selama kursor atau fokus keyboard ada di tur; berhenti saat pengunjung memilih
+  layar, membuka layar penuh, atau menekan tombol jeda. Di ponsel dan tablet gambar tidak pernah berganti sendiri: orang menekan sambil membaca, jadi
+  gambar yang pindah membuat salah tekan (Baymard, NN/g). Mati saat "reduce motion".
+- **Ikon beranimasi (`<DuoIcon animated />`, The Problem di Home):** loop CSS halus hanya di bagian aksen oranye,
   terinspirasi ikon industri web Whitespace. `ramp`: dua butir pasir jatuh bergantian (1,6 dtk) + tumpukan pasir berdenyut
   (3,2 dtk). `pitch`: tiga bar naik-turun seperti equalizer (1,8 dtk, jeda -0,6 / -1,2 dtk, via `stroke-dashoffset` +
   `pathLength={1}`). `walkout`: panah masuk, diam, lalu keluar sambil memudar (2,4 dtk, `ease-brand`). Juga dipakai di

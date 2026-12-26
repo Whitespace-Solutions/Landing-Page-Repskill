@@ -30,7 +30,7 @@ Aturan mockup:
   oranye di kiri label. Kalau butuh banyak ikon,
   pakai `lucide-react` (gaya yang sama).
 - Ikon dua warna (`DuoIcon`, `src/components/ui/duo-icon.tsx`): garis utama `stroke-brand-grey` + satu aksen
-  `stroke-brand-orange`, stroke 1,75, ukuran 40px di pojok kiri atas kartu. Dipakai di kartu The Problem (Home):
+  `stroke-brand-orange`, stroke 1,75, ukuran 32–40px. Dipakai di The Problem (Home), di samping akibat tiap jawaban:
   `ramp` (jam pasir), `pitch` (balon chat dengan bar tidak rata), `walkout` (pintu + panah keluar), dengan `animated` (lihat 07-motion). Tetap garis, bukan isi.
   Varian `tone="dark"` untuk latar gelap: garis utama putih + aksen amber. Dipakai di kartu Our Philosophy (About):
   `mentor` (orang + balon chat) dan `builder` (balok bertumpuk), 44px di atas eyebrow, juga `animated`. Metrik kartu klien di
@@ -91,7 +91,7 @@ Foto orang di situasi kerja (tim sales, coaching), pencahayaan natural, tanpa fi
   `AppScreen`. Ambil pada viewport ±1040px skala 2 (makin sempit, makin besar teksnya di situs), lalu
   potong menu samping dan bilah atas aplikasi (tidak bisa diklik di gambar, jadi hanya mengganggu; keputusan tim 2026-12-23). Nama orang, perusahaan, dan judul di dalamnya harus fiktif: jangan pernah memuat email, data klien, atau
   judul uji (QA…). Hanya fitur yang sudah rilis. Ambil ulang bila tampilan aplikasi berubah.
-  Langkah maju sendiri satu putaran saja dan berhenti saat pengunjung memilih; tidak jalan saat "reduce motion".
+  Di Home tiap langkah punya dua layar (mis. Practice = Scenario Studio, lalu AI Role Play). Aturan maju sendiri: 07-motion.
   Versi ponsel (`<nama>-phone.webp`, 860×860) diambil dari aplikasi di lebar 430px, bukan potongan versi desktop. Layar yang
   belum punya versi ponsel dipotong persegi dari kiri atas. Klik membuka layar penuh.
   Isi layar mengikuti satu cerita (keberatan harga: "your price is too high") supaya hubungan antar fitur terbaca.

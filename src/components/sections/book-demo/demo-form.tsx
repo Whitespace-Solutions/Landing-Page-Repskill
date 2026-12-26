@@ -6,11 +6,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { EASE_OUT } from "@/components/motion/reveal";
 import { ArrowRight } from "@/components/ui/button";
 import { FormError, FormSuccess, SelectField, showErrors, TextField } from "@/components/ui/form-field";
-import { bookDemoPage } from "@/content/book-demo";
+import { bookDemoPage, type BookDemoPage } from "@/content/book-demo";
 import { cn } from "@/lib/cn";
 import { submitForm } from "@/lib/submit-form";
-
-const SOURCE = "repskill.ai/book-demo";
 
 // Tanpa link Cal.com langkah 3 kosong: lebih baik build gagal daripada situs publik menampilkan langkah yang rusak.
 if (!bookDemoPage.booking.calLink)
@@ -40,20 +38,22 @@ const EMPTY: Values = {
   heardFrom: "",
 };
 
-function validateContact(v: Values) {
+type Messages = BookDemoPage["form"]["errors"];
+
+function validateContact(v: Values, messages: Messages) {
   const errors: Errors = {};
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email.trim())) errors.email = "Please enter a valid work email.";
-  if (!v.firstName.trim()) errors.firstName = "Please enter your first name.";
-  if (!v.lastName.trim()) errors.lastName = "Please enter your last name.";
-  if (!v.company.trim()) errors.company = "Please enter your company.";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email.trim())) errors.email = messages.email;
+  if (!v.firstName.trim()) errors.firstName = messages.firstName;
+  if (!v.lastName.trim()) errors.lastName = messages.lastName;
+  if (!v.company.trim()) errors.company = messages.company;
   return errors;
 }
 
-function validateTeam(v: Values) {
+function validateTeam(v: Values, messages: Messages) {
   const errors: Errors = {};
-  if (!v.businessModel) errors.businessModel = "Please choose your business model.";
-  if (!v.industry) errors.industry = "Please choose your industry.";
-  if (!v.reps) errors.reps = "Please choose the size of your team.";
+  if (!v.businessModel) errors.businessModel = messages.businessModel;
+  if (!v.industry) errors.industry = messages.industry;
+  if (!v.reps) errors.reps = messages.reps;
   return errors;
 }
 
@@ -61,7 +61,6 @@ function validateTeam(v: Values) {
 const PLAN_NAMES: Record<string, string> = {
   monthly: "Monthly",
   annual: "Annual",
-  topup: "Credit top-up",
 };
 
 function interestedPlan(): string | undefined {
@@ -87,8 +86,8 @@ function leadPayload(v: Values) {
  * email sudah terisi dari langkah 1.
  * Lead sudah terkirim di akhir langkah 2, jadi tidak hilang walau pengunjung tidak memilih jadwal.
  */
-export function DemoForm() {
-  const { form, booking } = bookDemoPage;
+export function DemoForm({ page }: { page: BookDemoPage }) {
+  const { form, booking } = page;
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
@@ -132,20 +131,20 @@ export function DemoForm() {
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (step === 0) {
-      const found = validateContact(values);
+      const found = validateContact(values, form.errors);
       if (Object.keys(found).length) return showErrors(event.currentTarget, () => setErrors(found));
       go(1);
       return;
     }
 
-    const found = validateTeam(values);
+    const found = validateTeam(values, form.errors);
     if (Object.keys(found).length) return showErrors(event.currentTarget, () => setErrors(found));
 
     setState("sending");
     const lead = leadPayload(values);
     const plan = interestedPlan();
     const ok = await submitForm(
-      SOURCE,
+      page.source,
       {
         stage: "Demo request (the time is booked on Cal.com)",
         ...lead,
@@ -171,7 +170,7 @@ export function DemoForm() {
         <FormSuccess title={done.title} body={done.body} className="min-h-[420px]" />
       ) : (
         <div className="flex flex-col gap-8 lg:gap-6">
-          <StepIndicator steps={form.steps} current={step} />
+          <StepIndicator steps={form.steps} progress={form.progress} current={step} />
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={step}
@@ -210,7 +209,7 @@ export function DemoForm() {
                     <>
                       <StepTitle ref={onStepTitle}>{form.contact.title}</StepTitle>
                       <TextField
-                        label="Work Email"
+                        label={form.contact.email}
                         name="email"
                         type="email"
                         autoComplete="email"
@@ -220,7 +219,7 @@ export function DemoForm() {
                       />
                       <div className="grid gap-5 sm:grid-cols-2 lg:gap-4">
                         <TextField
-                          label="First Name"
+                          label={form.contact.firstName}
                           name="firstName"
                           autoComplete="given-name"
                           value={values.firstName}
@@ -228,7 +227,7 @@ export function DemoForm() {
                           onChange={(v) => set("firstName", v)}
                         />
                         <TextField
-                          label="Last Name"
+                          label={form.contact.lastName}
                           name="lastName"
                           autoComplete="family-name"
                           value={values.lastName}
@@ -237,7 +236,7 @@ export function DemoForm() {
                         />
                       </div>
                       <TextField
-                        label="Company"
+                        label={form.contact.company}
                         name="company"
                         autoComplete="organization"
                         value={values.company}
@@ -328,12 +327,13 @@ function StepTitle({ children, ref }: { children: React.ReactNode; ref: React.Re
   );
 }
 
-/** "Step 1 of 3" + tiga segmen: selesai = amber, sekarang = oranye, belum = line. */
-function StepIndicator({ steps, current }: { steps: string[]; current: number }) {
+/** `progress` ("Step 1 of 3") + tiga segmen: selesai = amber, sekarang = oranye, belum = line. */
+function StepIndicator({ steps, progress, current }: { steps: string[]; progress: string; current: number }) {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-caption font-semibold text-brand-charcoal">
-        Step {current + 1} of {steps.length} · <span className="text-brand-grey">{steps[current]}</span>
+        {progress.replace("{n}", String(current + 1)).replace("{total}", String(steps.length))} ·{" "}
+        <span className="text-brand-grey">{steps[current]}</span>
       </p>
       <ol className="grid gap-2" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
         {steps.map((label, i) => (

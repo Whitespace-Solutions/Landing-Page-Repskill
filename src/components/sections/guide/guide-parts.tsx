@@ -1,17 +1,16 @@
 import Link from "next/link";
-import { Mockup } from "@/components/mockups/mockup";
+import { AppScreen } from "@/components/mockups/product-tour";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
-import { ArrowRight, ButtonLink } from "@/components/ui/button";
+import { MessageForm } from "@/components/sections/shared/message-form";
+import { ArrowRight } from "@/components/ui/button";
 import { RichText } from "@/components/ui/rich-text";
+import { GuideHelpLinks } from "./guide-help-links";
 import {
   articleHref,
-  featureRequest,
-  featureRequestHref,
   guideHref,
-  guidePage,
-  guides,
   type Guide,
   type GuideBlock,
+  type GuideContent,
   type GuideEntry,
 } from "@/content/guide";
 import { cn } from "@/lib/cn";
@@ -50,36 +49,35 @@ const sectionLabel = "text-caption font-bold tracking-[0.12em] uppercase";
 
 /* ---------- /guide/ ---------- */
 
-/** Isi halaman indeks: satu kartu per panduan + ajakan Feature Request. */
-export function GuideHome() {
+/** Isi halaman indeks: satu kartu per panduan, lalu jalan keluar bila tidak ketemu. */
+export function GuideHome({ content }: { content: GuideContent }) {
+  const { page, guides } = content;
   return (
-    <div className="flex flex-col gap-4">
-      <Stagger className="grid gap-4 xl:grid-cols-2">
+    <div className="flex flex-col gap-4 lg:gap-6">
+      <Stagger className="grid gap-4 md:grid-cols-2 lg:gap-6">
         {guides.map((guide) => (
           <StaggerItem key={guide.id} className="flex">
-            <GuideCard guide={guide} />
+            <GuideCard content={content} guide={guide} />
           </StaggerItem>
         ))}
       </Stagger>
       <Reveal className="flex flex-col items-start gap-4 rounded-card bg-brand-linen p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
         <div className="flex flex-col gap-1.5">
-          <h2 className="text-h3">Can&apos;t find what you need?</h2>
-          <p className="text-brand-charcoal">{featureRequest.lead}</p>
+          <h2 className="text-h3">{page.notFound}</h2>
+          <p className="text-brand-charcoal">{page.notFoundLead}</p>
         </div>
-        <ButtonLink href={featureRequestHref} variant="outline" className="flex-none">
-          {featureRequest.label}
-        </ButtonLink>
+        <GuideHelpLinks content={content} />
       </Reveal>
     </div>
   );
 }
 
-function GuideCard({ guide }: { guide: Guide }) {
+function GuideCard({ content, guide }: { content: GuideContent; guide: Guide }) {
   return (
     <div className="flex w-full flex-col gap-4 rounded-card border border-line bg-white p-6 sm:p-7">
       <span className={cn(sectionLabel, "text-brand-orange-deep")}>{guide.audience}</span>
       <h2 className="text-h3">
-        <Link href={guideHref(guide.id)} className="transition-colors hover:text-brand-orange-deep">
+        <Link href={guideHref(content, guide.id)} className="transition-colors hover:text-brand-orange-deep">
           {guide.label}
         </Link>
       </h2>
@@ -89,7 +87,7 @@ function GuideCard({ guide }: { guide: Guide }) {
           section.articles.map((article) => (
             <li key={article.slug} className="border-b border-line">
               <Link
-                href={articleHref(guide.id, article.slug)}
+                href={articleHref(content, guide.id, article.slug)}
                 className="group flex items-center justify-between gap-3 py-3 text-base font-medium text-brand-grey transition-colors hover:text-brand-orange-deep"
               >
                 {article.title}
@@ -102,23 +100,16 @@ function GuideCard({ guide }: { guide: Guide }) {
           )),
         )}
       </ul>
-      <Link
-        href={guideHref(guide.id)}
-        className="group mt-auto inline-flex items-center gap-2 pt-2 font-semibold text-brand-grey"
-      >
-        {guidePage.readGuide}
-        <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
-      </Link>
     </div>
   );
 }
 
 /* ---------- /guide/[guide]/ ---------- */
 
-export function GuideOverview({ guide }: { guide: Guide }) {
+export function GuideOverview({ content, guide }: { content: GuideContent; guide: Guide }) {
   return (
     <div>
-      <GuideBreadcrumb items={[{ label: guidePage.home, href: "/guide/" }, { label: guide.label }]} />
+      <GuideBreadcrumb items={[{ label: content.page.home, href: content.home }, { label: guide.label }]} />
       <h1 className="mt-5 text-h1 text-balance">{guide.label}</h1>
       <p className="mt-4 max-w-[620px] text-lead text-pretty text-brand-charcoal">{guide.description}</p>
 
@@ -130,7 +121,7 @@ export function GuideOverview({ guide }: { guide: Guide }) {
               {section.articles.map((article) => (
                 <StaggerItem key={article.slug}>
                   <Link
-                    href={articleHref(guide.id, article.slug)}
+                    href={articleHref(content, guide.id, article.slug)}
                     className="group flex h-full items-center justify-between gap-4 rounded-xl border border-line bg-white px-5 py-4 font-semibold text-brand-grey transition duration-200 hover:-translate-y-0.5 hover:border-brand-amber hover:shadow-glow"
                   >
                     {article.title}
@@ -152,10 +143,12 @@ export function GuideOverview({ guide }: { guide: Guide }) {
 /* ---------- /guide/[guide]/[slug]/ ---------- */
 
 export function GuideArticleView({
+  content,
   entry,
   prev,
   next,
 }: {
+  content: GuideContent;
   entry: GuideEntry;
   prev?: GuideEntry;
   next?: GuideEntry;
@@ -165,8 +158,8 @@ export function GuideArticleView({
     <article className="max-w-[780px]">
       <GuideBreadcrumb
         items={[
-          { label: guidePage.home, href: "/guide/" },
-          { label: guide.label, href: guideHref(guide.id) },
+          { label: content.page.home, href: content.home },
+          { label: guide.label, href: guideHref(content, guide.id) },
           { label: article.title },
         ]}
       />
@@ -178,9 +171,12 @@ export function GuideArticleView({
         ))}
       </div>
 
-      <nav aria-label="Article" className="mt-14 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
-        {prev && <PagerLink entry={prev} direction="prev" />}
-        {next && <PagerLink entry={next} direction="next" />}
+      <nav
+        aria-label={content.page.article}
+        className="mt-14 grid gap-4 border-t border-line pt-8 sm:grid-cols-2"
+      >
+        {prev && <PagerLink entry={prev} direction="prev" label={content.page.prev} />}
+        {next && <PagerLink entry={next} direction="next" label={content.page.next} />}
       </nav>
     </article>
   );
@@ -225,33 +221,27 @@ function ArticleBlock({ block }: { block: GuideBlock }) {
           </p>
         </aside>
       );
-    case "shot":
+    case "screen":
       return (
         <Reveal as="div" className="my-2">
           <figure>
-            <div className="overflow-hidden rounded-panel border border-line bg-surface">
-              <div className="flex items-center gap-2 border-b border-line bg-white px-4 py-3">
-                <span className="size-2.5 rounded-full bg-line" />
-                <span className="size-2.5 rounded-full bg-line" />
-                <span className="size-2.5 rounded-full bg-line" />
-                <span className="ml-2 truncate text-caption font-semibold text-brand-charcoal">
-                  {block.label}
-                </span>
-              </div>
-              <div className="px-4 py-8 sm:px-10 sm:py-12">
-                <div className="mx-auto max-w-[460px]">
-                  <Mockup data={block.visual} />
-                </div>
-              </div>
-            </div>
-            <figcaption className="mt-3 text-caption text-brand-charcoal">{block.caption}</figcaption>
+            <AppScreen {...block.screen} />
+            <figcaption className="mt-3 text-sm text-brand-charcoal">{block.caption}</figcaption>
           </figure>
         </Reveal>
       );
   }
 }
 
-function PagerLink({ entry, direction }: { entry: GuideEntry; direction: "prev" | "next" }) {
+function PagerLink({
+  entry,
+  direction,
+  label,
+}: {
+  entry: GuideEntry;
+  direction: "prev" | "next";
+  label: string;
+}) {
   const isNext = direction === "next";
   return (
     <Link
@@ -263,11 +253,27 @@ function PagerLink({ entry, direction }: { entry: GuideEntry; direction: "prev" 
     >
       <span className={cn(sectionLabel, "inline-flex items-center gap-1.5 text-brand-charcoal")}>
         {!isNext && <ArrowRight size={14} className="rotate-180" />}
-        {isNext ? guidePage.next : guidePage.prev}
+        {label}
         {isNext && <ArrowRight size={14} />}
       </span>
       <span className="font-bold text-brand-grey">{entry.article.title}</span>
       <span className="text-sm text-brand-charcoal">{entry.guide.label}</span>
     </Link>
+  );
+}
+
+/* ---------- /guide/feature-request/ ---------- */
+
+export function FeatureRequestView({ content }: { content: GuideContent }) {
+  const { page, featureRequest } = content;
+  return (
+    <div className="max-w-[780px]">
+      <GuideBreadcrumb items={[{ label: page.home, href: content.home }, { label: featureRequest.label }]} />
+      <h1 className="mt-5 text-h1 text-balance">{featureRequest.title}</h1>
+      <p className="mt-4 max-w-[620px] text-lead text-pretty text-brand-charcoal">{featureRequest.lead}</p>
+      <div className="mt-8">
+        <MessageForm copy={featureRequest.form} />
+      </div>
+    </div>
   );
 }

@@ -36,7 +36,7 @@ export function FeatureSplit({
     <Section id={id} tone={tone} containerClassName={cn(continued && "pt-0 lg:pt-0")}>
       <div
         className={cn(
-          "grid items-center gap-12",
+          "grid grid-cols-1 items-center gap-12",
           isScreen
             ? cn(
                 "lg:gap-14",

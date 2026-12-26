@@ -2,16 +2,27 @@
 import type { StaticImageData } from "next/image";
 import learnPortrait from "@/assets/images/cta/learn-portrait.webp";
 import { showSuccessStories } from "@/config/visibility";
+import type { TwoWayTableData } from "@/components/sections/shared/two-way-table";
 import type { VisualCtaLayout } from "@/components/sections/shared/visual-cta";
+import type { PricingResult } from "@/lib/public-pricing";
 import { primaryCta, talkToUs } from "./navigation";
 import type { CtaData, FaqData, Link, PageHeroData } from "./types";
 
+/** Kata-kata section Plans dalam satu bahasa (versi Indonesia: `src/content/id/pricing.ts`). */
+export type PlansText = {
+  title: string;
+  copy: PricingCopy;
+  loadingLabel: string;
+  unavailable: PricingUnavailable;
+};
+
+/** Tabel perbandingan dalam satu bahasa */
+export type ComparisonText = { eyebrow: string; title: string; lead: string } & TwoWayTableData;
+
 /** Satu kolom paket yang siap dirender; angka dan fitur datang dari daftar harga yang dipublikasikan (lihat `src/lib/public-pricing.ts`). */
 export type PricingPlan = {
-  /** Label kecil di kanan nama, mis. "Subscription" */
-  eyebrow: string;
   name: string;
-  /** Label isi gelap di kanan nama, mis. "Recommended"; paket dengan badge memakai tombol primer */
+  /** Label di kanan nama, mis. "Recommended"; paket dengan badge memakai tombol primer */
   badge?: string;
   currency: string;
   price: string;
@@ -23,28 +34,23 @@ export type PricingPlan = {
   /** Boleh memakai `**tebal**` */
   features: string[];
   cta: Link;
-  note: string;
 };
 
-/** Kartu ketiga siap render: beli credits tambahan sekali bayar, pilih salah satu paket (radio). */
+/** Baris di bawah paket: harga credits tambahan. Hanya informasi, tanpa tombol: pembeliannya ada di dalam aplikasi, oleh admin. */
 export type TokenAddOn = {
-  eyebrow: string;
   title: string;
   body: string;
-  /** Harga per credit, hanya bila semua paket sama; tampil sekali di bawah judul */
+  /** Harga satuan; kosong bila tiap paket credits punya harga satuan yang berbeda */
   rate?: string;
   options: { credits: string; price: string }[];
-  /** `{credits}` diganti jumlah credits paket yang dipilih */
-  ctaLabel: string;
-  href: string;
-  note: string;
+  /** Kata di belakang jumlah, mis. "credits" */
+  unit: string;
 };
 
 /** Kata-kata kartu harga. Tidak ada angka di sini: harga, credits, diskon, dan PPN datang dari backend (Super Admin → Plans & prices). */
 export type PricingCopy = {
   monthly: { name: string; billing: string; credits: string; cta: string };
   annual: { name: string; billing: string; credits: string; cta: string };
-  eyebrow: string;
   recommended: string;
   currency: string;
   period: string;
@@ -55,7 +61,13 @@ export type PricingCopy = {
   /** `{pct}` = tarif PPN; tanpa tarif memakai `noteNoRate` */
   note: string;
   noteNoRate: string;
-  addOn: { eyebrow: string; title: string; body: string; rate: string; ctaLabel: string };
+  /** Di bawah tombol paket: apa yang terjadi setelah diklik */
+  ctaHint: string;
+  addOn: { title: string; body: string; rate: string; unit: string };
+  /** Pemisah ribuan untuk jumlah credits */
+  thousands: "," | ".";
+  /** Terjemahan daftar fitur dari Super Admin (yang ditulis dalam Bahasa Inggris); yang tidak terdaftar tampil apa adanya */
+  features?: Record<string, string>;
   href: string;
 };
 
@@ -66,29 +78,23 @@ export type PricingUnavailable = {
   cta: Link;
   /** Alasan sebenarnya ditampilkan di bawah tombol */
   notPublished: string;
-  /** `{reason}` = alasan dari server atau browser */
-  failed: string;
+  /** Satu kalimat per penyebab; `{detail}` = jawaban asli server atau browser */
+  failed: Record<Extract<PricingResult, { status: "unavailable" }>["cause"], string>;
 };
 
 export const pricingPage: {
   hero: PageHeroData;
-  plans: { title: string; copy: PricingCopy; loadingLabel: string; unavailable: PricingUnavailable };
-  comparison: {
-    eyebrow: string;
-    title: string;
-    lead: string;
-    columns: [string, string];
-    rows: { label: string; values: [boolean | string, boolean | string] }[];
-  };
+  plans: PlansText;
+  comparison: ComparisonText;
   faq: FaqData;
   cta: CtaData;
   ctaVisual: { image: StaticImageData; layout: VisualCtaLayout };
 } = {
   hero: {
     eyebrow: "Pricing",
-    title: "Build Sales Capability Around Your Organization",
-    highlight: "Your Organization",
-    lead: "One price for the whole company, with unlimited team members. Pay monthly, or pay yearly and save.",
+    title: "One Price for Your Whole Company",
+    highlight: "Whole Company",
+    lead: "Every plan includes unlimited team members. Pay monthly, or pay yearly and save.",
     layout: "side",
   },
   plans: {
@@ -99,13 +105,16 @@ export const pricingPage: {
       body: "Tell us about your team and we will send you the current prices.",
       cta: talkToUs,
       notPublished: "Prices are not published yet.",
-      failed: "Could not load prices: {reason}",
+      failed: {
+        unreachable: "Could not load prices: the server cannot be reached ({detail})",
+        refused: "Could not load prices: the server answered {detail}",
+        unexpected: "Could not load prices: the server sent something unexpected ({detail})",
+      },
     },
     copy: {
-      eyebrow: "Subscription",
       recommended: "Recommended",
       currency: "Rp",
-      period: "/mth",
+      period: "/month",
       monthly: {
         name: "Monthly",
         billing: "Billed monthly",
@@ -115,20 +124,21 @@ export const pricingPage: {
       annual: {
         name: "Annual",
         billing: "billed yearly",
-        credits: "**{credits}** credits per year, one-twelfth to use each month",
+        credits: "**{credits}** credits per year, released monthly",
         cta: "Choose Annual",
       },
       saveYear: "You save Rp {amount} a year ({pct}%)",
       savePct: "You save {pct}%",
       note: "Prices before PPN ({pct}%)",
       noteNoRate: "Prices before PPN",
+      ctaHint: "Starts with a short call. No card needed.",
       addOn: {
-        eyebrow: "Add-on",
         title: "Need more credits?",
-        body: "Credits land in your balance as soon as payment is recorded. Top-up credits do not expire monthly; they stay as long as your subscription is active.",
+        body: "Your admin adds them inside the app at any time. They stay as long as your subscription is active.",
         rate: "Rp {rate} per credit",
-        ctaLabel: "Buy {credits} credits",
+        unit: "credits",
       },
+      thousands: ",",
       href: "/book-demo/",
     },
   },
@@ -136,14 +146,21 @@ export const pricingPage: {
     eyebrow: "Feature Comparison",
     title: "Training vs. building capability",
     lead: "Training shares information. Repskill builds the skills that show up in real sales conversations.",
+    topic: "What is compared",
     columns: ["Traditional training", "Repskill"],
     rows: [
-      { label: "Built from your own top performers' expertise", values: [false, true] },
-      { label: "Company-specific knowledge, reviewed and approved", values: ["Partly", true] },
-      { label: "Realistic practice before real conversations", values: [false, true] },
-      { label: "Feedback after every practice session", values: [false, true] },
-      { label: "Reflection after real meetings", values: [false, true] },
-      { label: "Continuous, not a one-off event", values: [false, true] },
+      { label: "Material", values: ["The trainer's examples", "What your own top reps say and do"] },
+      { label: "Who checks it", values: ["The trainer", "Your content manager, before anyone uses it"] },
+      { label: "Practice", values: ["Role play with a coworker", "Voice calls with an AI buyer, any time"] },
+      {
+        label: "Feedback",
+        values: ["General, at the end of class", "After every call, with the exact moment"],
+      },
+      { label: "Real meetings", values: ["Not covered", "Upload one and see what to fix first"] },
+      {
+        label: "After the session",
+        values: ["It ends with the class", "Reps keep practicing, managers see progress"],
+      },
     ],
   },
   /** Dipakai sampai Super Admin menerbitkan tanya-jawabnya sendiri (`PricingFaq`). */
@@ -184,9 +201,9 @@ export const pricingPage: {
   },
   cta: {
     eyebrow: "Get Started",
-    title: "Build Sales Capability Around Your Organization",
-    highlight: "Your Organization",
-    body: "Tell us about your team and goals.",
+    title: "Not Sure Which Plan Fits?",
+    highlight: "Which Plan Fits?",
+    body: "Tell us about your team. We will say which plan is enough, even when that is Monthly.",
     primary: primaryCta,
     secondary: showSuccessStories ? { label: "Read Success Stories", href: "/success-stories/" } : undefined,
   },

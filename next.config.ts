@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  // Dua layout akar (Inggris dan `/id`), jadi 404 punya dokumennya sendiri: `src/app/global-not-found.tsx`
+  experimental: {
+    globalNotFound: true,
+  },
 };
 
 export default nextConfig;

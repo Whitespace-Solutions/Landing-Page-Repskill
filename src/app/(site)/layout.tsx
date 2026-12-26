@@ -1,13 +1,16 @@
+import { RootDocument, rootMetadata } from "@/components/layout/root-document";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 
-/** Layout untuk semua halaman marketing: header + konten + footer. */
+export const metadata = rootMetadata("en");
+
+/** Layout akar situs berbahasa Inggris: header + konten + footer. Halaman Bahasa Indonesia: `src/app/id/layout.tsx`. */
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
+    <RootDocument locale="en">
       <SiteHeader />
       <main>{children}</main>
       <SiteFooter />
-    </>
+    </RootDocument>
   );
 }

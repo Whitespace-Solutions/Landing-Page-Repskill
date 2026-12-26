@@ -21,6 +21,7 @@ import practiceAiCustomerPhone from "@/assets/images/app/practice-ai-customer-ph
 import practiceAiRep from "@/assets/images/app/practice-ai-rep.webp";
 import practiceAiRepPhone from "@/assets/images/app/practice-ai-rep-phone.webp";
 import practiceCreate from "@/assets/images/app/practice-create.webp";
+import practiceCreatePhone from "@/assets/images/app/practice-create-phone.webp";
 import practiceReady from "@/assets/images/app/practice-ready.webp";
 import practiceReview from "@/assets/images/app/practice-review.webp";
 import practiceReviewPhone from "@/assets/images/app/practice-review-phone.webp";
@@ -91,6 +92,7 @@ export const screens = {
   },
   scenarioCreate: {
     image: practiceCreate,
+    phone: practiceCreatePhone,
     alt: "Repskill Create a scenario: the meeting described in two sentences, ready for the AI to fill in the steps.",
   },
   scenarioReady: {

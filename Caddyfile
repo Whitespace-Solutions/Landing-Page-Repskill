@@ -24,6 +24,8 @@
 	# 302, not 308: browsers cache a 308 for good, and /features/ may become a real page later.
 	redir /features /features/capture-knowledge/ 302
 	redir /features/ /features/capture-knowledge/ 302
+	redir /id/features /id/features/capture-knowledge/ 302
+	redir /id/features/ /id/features/capture-knowledge/ 302
 
 	# This guide article is gone (the feature is not live); its indexed URL goes to the User Guide.
 	redir /guide/user/linkedin-persona* /guide/user/ 302
@@ -37,7 +39,7 @@
 	handle_errors {
 		@own {
 			expression {err.status_code} == 404
-			path_regexp (?i)^/(features|guide|pricing|enterprise|about|book-demo)(/|$)
+			path_regexp (?i)^/(features|guide|pricing|enterprise|about|book-demo|id)(/|$)
 		}
 		handle @own {
 			rewrite * /404.html

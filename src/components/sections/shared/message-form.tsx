@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { FormError, FormSuccess, showErrors, TextAreaField, TextField } from "@/components/ui/form-field";
+import {
+  FormError,
+  FormSuccess,
+  showErrors,
+  TextAreaField,
+  TextField,
+  useFormWords,
+} from "@/components/ui/form-field";
 import type { MessageFormData } from "@/content/types";
 import { submitForm } from "@/lib/submit-form";
 
@@ -27,6 +34,7 @@ function validate(v: Values, copy: MessageFormData) {
  * "Talk to Us" di Enterprise. Bila gagal terkirim, isian tetap ada di formulir.
  */
 export function MessageForm({ copy }: { copy: MessageFormData }) {
+  const { sending } = useFormWords();
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -118,7 +126,7 @@ export function MessageForm({ copy }: { copy: MessageFormData }) {
               disabled={state === "sending"}
               className="inline-flex items-center justify-center gap-2 self-start rounded-button bg-brand-orange px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-brand-orange-hover disabled:opacity-60 max-sm:self-stretch"
             >
-              {state === "sending" ? "Sending…" : copy.submit}
+              {state === "sending" ? sending : copy.submit}
             </button>
             {copy.consent && <p className="text-caption text-brand-charcoal">{copy.consent}</p>}
           </motion.form>

@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import { GuideHome } from "@/components/sections/guide/guide-parts";
-import { guidePage } from "@/content/guide";
+import { englishGuide } from "@/content/guide";
 
-export const metadata: Metadata = {
-  title: "Guide",
-  description: `${guidePage.lead} Admin Guide, User Guide, and feature requests.`,
-};
+export const metadata: Metadata = englishGuide.page.metadata;
 
 // Judul (h1) dan pencarian ada di hero pada layout.
 export default function GuidePage() {
-  return <GuideHome />;
+  return <GuideHome content={englishGuide} />;
 }

@@ -22,6 +22,8 @@ type ApiPlan = {
   savePct: number;
   credits: number;
   features: string[];
+  /** Baris yang sama dalam bahasa Indonesia dari Super Admin; `null` bila belum diisi */
+  featuresId?: (string | null)[];
   recommended: boolean;
 };
 
@@ -29,14 +31,15 @@ export type PublishedPricing = {
   ppnBps: number | null;
   plans: ApiPlan[];
   topups: { credits: number; priceIdr: number }[];
-  /** Tanya-jawab dari Super Admin; tidak ada = situs memakai teks bawaannya */
+  /** Tanya-jawab dari Super Admin untuk /pricing/ dan (`faqId`) /id/pricing/; tidak ada = halaman itu memakai teks bawaannya */
   faq?: FaqData["items"];
+  faqId?: FaqData["items"];
 };
 
 export type PricingResult =
   | { status: "ready"; pricing: PublishedPricing }
   | { status: "not-published" }
-  | { status: "unavailable"; reason: string };
+  | { status: "unavailable"; cause: "unreachable" | "refused" | "unexpected"; detail: string };
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v) && v >= 0;
@@ -53,7 +56,10 @@ function parsePlan(v: unknown): ApiPlan | null {
     Array.isArray(v.features) &&
     v.features.every((f) => typeof f === "string") &&
     typeof v.recommended === "boolean";
-  return ok ? (v as ApiPlan) : null;
+  if (!ok) return null;
+  const lines = v.featuresId;
+  const known = Array.isArray(lines) && lines.every((f) => f === null || typeof f === "string");
+  return { ...(v as ApiPlan), featuresId: known ? lines : undefined };
 }
 
 /** Isi yang tidak dikenal tidak menghalangi harga: tanya-jawabnya saja yang dilewati, dengan catatan di console. */
@@ -78,10 +84,10 @@ function parseFaq(v: unknown): PublishedPricing["faq"] {
 }
 
 function parse(body: unknown): PricingResult {
-  if (!isRecord(body)) return { status: "unavailable", reason: "the server answered something unexpected" };
+  if (!isRecord(body)) return { status: "unavailable", cause: "unexpected", detail: "no price list" };
   if (body.published === false) return { status: "not-published" };
   if (body.published !== true || !Array.isArray(body.plans) || !Array.isArray(body.topups)) {
-    return { status: "unavailable", reason: "the server answered something unexpected" };
+    return { status: "unavailable", cause: "unexpected", detail: "no price list" };
   }
   const plans = body.plans.map(parsePlan);
   const topups = body.topups.map((t) =>
@@ -92,7 +98,7 @@ function parse(body: unknown): PricingResult {
   const monthly = plans.find((p) => p?.id === "monthly");
   const annual = plans.find((p) => p?.id === "annual");
   if (!monthly || !annual || topups.includes(null) || plans.includes(null)) {
-    return { status: "unavailable", reason: "the price list has an unexpected shape" };
+    return { status: "unavailable", cause: "unexpected", detail: "price list shape" };
   }
   return {
     status: "ready",
@@ -101,6 +107,7 @@ function parse(body: unknown): PricingResult {
       plans: [monthly, annual],
       topups: topups as PublishedPricing["topups"],
       faq: parseFaq(body.faq),
+      faqId: parseFaq(body.faqId),
     },
   };
 }
@@ -113,7 +120,8 @@ export async function fetchPublicPricing(signal?: AbortSignal): Promise<PricingR
     if (err instanceof DOMException && err.name === "AbortError") throw err;
     return {
       status: "unavailable",
-      reason: `the server cannot be reached (${err instanceof Error ? err.message : "network error"})`,
+      cause: "unreachable",
+      detail: err instanceof Error ? err.message : "network error",
     };
   }
   let body: unknown = null;
@@ -124,7 +132,7 @@ export async function fetchPublicPricing(signal?: AbortSignal): Promise<PricingR
   }
   if (!res.ok) {
     const said = isRecord(body) && typeof body.error === "string" ? `: ${body.error}` : "";
-    return { status: "unavailable", reason: `the server answered ${res.status}${said}` };
+    return { status: "unavailable", cause: "refused", detail: `${res.status}${said}` };
   }
   return parse(body);
 }
@@ -132,10 +140,11 @@ export async function fetchPublicPricing(signal?: AbortSignal): Promise<PricingR
 /** `5000000` → `5.000.000` (rupiah, titik ribuan; tanpa Intl supaya sama di setiap browser). */
 export const formatIdr = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
-/** `1000` → `1,000`; kredit pecahan tampil apa adanya (`0.5`). */
-export const formatCredits = (n: number): string => {
+/** `1000` → `1,000`; kredit pecahan tampil apa adanya (`0.5`). `thousands` "." = penulisan Indonesia (`1.000`, `0,5`). */
+export const formatCredits = (n: number, thousands: PricingCopy["thousands"] = ","): string => {
   const [whole, frac] = String(n).split(".");
-  return whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (frac ? `.${frac}` : "");
+  const decimal = thousands === "," ? "." : ",";
+  return whole.replace(/\B(?=(\d{3})+(?!\d))/g, thousands) + (frac ? `${decimal}${frac}` : "");
 };
 
 const fill = (template: string, values: Record<string, string>): string =>
@@ -145,9 +154,10 @@ const fill = (template: string, values: Record<string, string>): string =>
 export function buildPlanColumns(
   pricing: PublishedPricing,
   copy: PricingCopy,
-): { plans: PricingPlan[]; addOn: TokenAddOn | null } {
+): { plans: PricingPlan[]; addOn: TokenAddOn | null; note: string } {
+  const count = (n: number) => formatCredits(n, copy.thousands);
   const note =
-    pricing.ppnBps === null ? copy.noteNoRate : fill(copy.note, { pct: formatCredits(pricing.ppnBps / 100) });
+    pricing.ppnBps === null ? copy.noteNoRate : fill(copy.note, { pct: count(pricing.ppnBps / 100) });
   const plans = pricing.plans.map((plan): PricingPlan => {
     const words = copy[plan.id];
     const total = plan.id === "annual" ? `${copy.currency} ${formatIdr(plan.periodTotalIdr)}` : undefined;
@@ -162,7 +172,6 @@ export function buildPlanColumns(
       savings = fill(copy.savePct, { pct: String(plan.savePct) });
     }
     return {
-      eyebrow: copy.eyebrow,
       name: words.name,
       badge: plan.recommended ? copy.recommended : undefined,
       currency: copy.currency,
@@ -170,29 +179,32 @@ export function buildPlanColumns(
       period: copy.period,
       billing: { text: words.billing, was, total },
       savings,
-      features: [fill(words.credits, { credits: formatCredits(plan.credits) }), ...plan.features],
+      features: [
+        fill(words.credits, { credits: count(plan.credits) }),
+        // `copy.features` hanya ada di halaman Indonesia: teks Super Admin dulu, lalu terjemahan situs, lalu bahasa Inggris
+        ...plan.features.map((line, i) =>
+          copy.features ? plan.featuresId?.[i]?.trim() || (copy.features[line] ?? line) : line,
+        ),
+      ],
       cta: { label: words.cta, href: `${copy.href}?plan=${plan.id}` },
-      note,
     };
   });
 
-  if (pricing.topups.length === 0) return { plans, addOn: null };
+  if (pricing.topups.length === 0) return { plans, addOn: null, note };
   const perCredit = pricing.topups.map((t) => t.priceIdr / t.credits);
   const sameRate = perCredit.every((r) => r === perCredit[0]);
   return {
     plans,
+    note,
     addOn: {
-      eyebrow: copy.addOn.eyebrow,
       title: copy.addOn.title,
       body: copy.addOn.body,
       rate: sameRate ? fill(copy.addOn.rate, { rate: formatIdr(perCredit[0]) }) : undefined,
       options: pricing.topups.map((t) => ({
-        credits: formatCredits(t.credits),
+        credits: count(t.credits),
         price: `${copy.currency} ${formatIdr(t.priceIdr)}`,
       })),
-      ctaLabel: copy.addOn.ctaLabel,
-      href: `${copy.href}?plan=topup`,
-      note,
+      unit: copy.addOn.unit,
     },
   };
 }

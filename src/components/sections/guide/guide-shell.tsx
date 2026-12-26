@@ -4,46 +4,49 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
-import { ArrowRight, ButtonLink } from "@/components/ui/button";
+import { ArrowRight } from "@/components/ui/button";
+import { GuideHelpLinks } from "./guide-help-links";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import {
-  articleHref,
-  articlePlainText,
-  featureRequest,
-  featureRequestHref,
-  guideEntries,
-  guidePage,
-  guides,
-} from "@/content/guide";
+import { articleHref, articlePlainText, type GuideContent, type GuideEntry } from "@/content/guide";
 import { cn } from "@/lib/cn";
 
 const trimSlash = (path: string) => path.replace(/\/+$/, "") || "/";
 
-// Teks yang dicari per artikel, disiapkan sekali.
-const searchIndex = guideEntries.map((entry) => ({
-  entry,
-  haystack: [entry.article.title, entry.section.title, articlePlainText(entry.article)]
-    .join(" ")
-    .toLowerCase(),
-}));
-
 /**
- * Kerangka Help Center: hero + pencarian, sidebar daftar artikel, dan area konten.
- * Saat pencarian terisi, area konten diganti hasil pencarian.
+ * Kerangka Help Center: hero + pencarian, area konten, dan sidebar daftar artikel (di artikel dan halaman Request a Feature).
+ * Saat pencarian terisi, area konten diganti hasil pencarian. Dipasang lewat `EnglishGuideShell` / `IdGuideShell`,
+ * supaya browser hanya memuat teks bahasa yang sedang dibuka.
  */
-export function GuideShell({ children }: { children: React.ReactNode }) {
+export function GuideShell({ content, children }: { content: GuideContent; children: React.ReactNode }) {
+  const { page, entries } = content;
   const pathname = trimSlash(usePathname());
-  const isIndex = pathname === "/guide";
-  const activeGuideId = pathname.split("/")[2];
+  const isIndex = pathname === trimSlash(content.home);
+  const [activeGuideId, articleSlug] = pathname.slice(content.home.length).split("/");
+  // Halaman daftar (indeks dan isi satu panduan) sudah berisi semua tautannya; menu samping hanya mengulanginya.
+  const showNav = Boolean(articleSlug) || pathname === trimSlash(content.featureRequest.href);
 
   const [query, setQuery] = useState("");
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  // Diingat per halaman, jadi menu tidak pernah terbuka sendiri di halaman berikutnya
+  const [navOpenOn, setNavOpenOn] = useState<string | null>(null);
+  const mobileNavOpen = navOpenOn === pathname;
+  const setMobileNavOpen = (open: boolean) => setNavOpenOn(open ? pathname : null);
 
   const q = query.trim().toLowerCase();
+  // Teks yang dicari per artikel, disiapkan sekali
+  const searchIndex = useMemo(
+    () =>
+      entries.map((entry) => ({
+        entry,
+        haystack: [entry.article.title, entry.section.title, articlePlainText(entry.article)]
+          .join(" ")
+          .toLowerCase(),
+      })),
+    [entries],
+  );
   const results = useMemo(
     () => (q ? searchIndex.filter((s) => s.haystack.includes(q)).map((s) => s.entry) : []),
-    [q],
+    [q, searchIndex],
   );
 
   const onNavigate = () => {
@@ -53,6 +56,7 @@ export function GuideShell({ children }: { children: React.ReactNode }) {
 
   const search = (
     <SearchBox
+      labels={page}
       value={query}
       onChange={setQuery}
       className={isIndex ? "mx-auto mt-8 max-w-2xl lg:mx-0" : "w-full lg:max-w-xl lg:flex-1"}
@@ -66,14 +70,14 @@ export function GuideShell({ children }: { children: React.ReactNode }) {
           <Container className="pt-14 pb-12 sm:pt-20 lg:pt-24 lg:pb-20">
             <Stagger className="flex flex-col gap-6" stagger={0.1}>
               <StaggerItem className="text-center lg:text-left">
-                <Eyebrow>{guidePage.eyebrow}</Eyebrow>
+                <Eyebrow>{page.eyebrow}</Eyebrow>
               </StaggerItem>
               <StaggerItem>
-                <h1 className="text-center text-display text-balance lg:text-left">{guidePage.title}</h1>
+                <h1 className="text-center text-display text-balance lg:text-left">{page.title}</h1>
               </StaggerItem>
               <StaggerItem>
                 <p className="mx-auto max-w-[620px] text-center text-lead text-pretty text-brand-charcoal lg:mx-0 lg:text-left">
-                  {guidePage.lead}
+                  {page.lead}
                 </p>
                 {search}
               </StaggerItem>
@@ -81,39 +85,50 @@ export function GuideShell({ children }: { children: React.ReactNode }) {
           </Container>
         ) : (
           <Container className="flex flex-wrap items-center gap-x-8 gap-y-4 py-6 lg:py-8">
-            <Eyebrow>{guidePage.eyebrow}</Eyebrow>
+            <Eyebrow>{page.eyebrow}</Eyebrow>
             {search}
           </Container>
         )}
       </section>
 
-      <Container className="grid gap-6 pt-8 pb-16 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14 lg:pt-12 lg:pb-28">
-        <aside className="lg:sticky lg:top-[96px] lg:self-start">
-          <button
-            type="button"
-            onClick={() => setMobileNavOpen((o) => !o)}
-            aria-expanded={mobileNavOpen}
-            aria-controls="guide-nav"
-            className="flex w-full items-center justify-between rounded-button border border-line bg-white px-4 py-3 font-semibold text-brand-grey lg:hidden"
-          >
-            {guidePage.browse}
-            <Chevron open={mobileNavOpen} />
-          </button>
-          <GuideNav
-            id="guide-nav"
-            pathname={pathname}
-            isIndex={isIndex}
-            activeGuideId={activeGuideId}
-            onNavigate={onNavigate}
-            className={cn(
-              "max-lg:mt-2 max-lg:rounded-card max-lg:border max-lg:border-line max-lg:p-3",
-              !mobileNavOpen && "max-lg:hidden",
-            )}
-          />
-        </aside>
+      <Container
+        className={cn(
+          "grid gap-6 pt-8 pb-16 lg:gap-14 lg:pt-12 lg:pb-28",
+          showNav && "lg:grid-cols-[260px_minmax(0,1fr)]",
+        )}
+      >
+        {showNav && (
+          <aside className="lg:sticky lg:top-[96px] lg:self-start">
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(!mobileNavOpen)}
+              aria-expanded={mobileNavOpen}
+              aria-controls="guide-nav"
+              className="flex w-full items-center justify-between rounded-button border border-line bg-white px-4 py-3 font-semibold text-brand-grey lg:hidden"
+            >
+              {page.browse}
+              <Chevron open={mobileNavOpen} />
+            </button>
+            <GuideNav
+              content={content}
+              id="guide-nav"
+              pathname={pathname}
+              activeGuideId={activeGuideId}
+              onNavigate={onNavigate}
+              className={cn(
+                "max-lg:mt-2 max-lg:rounded-card max-lg:border max-lg:border-line max-lg:p-3",
+                !mobileNavOpen && "max-lg:hidden",
+              )}
+            />
+          </aside>
+        )}
 
         <div className="min-w-0">
-          {q ? <SearchResults query={query} results={results} onNavigate={onNavigate} /> : children}
+          {q ? (
+            <SearchResults content={content} query={query} results={results} onNavigate={onNavigate} />
+          ) : (
+            children
+          )}
         </div>
       </Container>
     </>
@@ -121,10 +136,12 @@ export function GuideShell({ children }: { children: React.ReactNode }) {
 }
 
 function SearchBox({
+  labels,
   value,
   onChange,
   className,
 }: {
+  labels: GuideContent["page"];
   value: string;
   onChange: (value: string) => void;
   className?: string;
@@ -153,15 +170,15 @@ function SearchBox({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => e.key === "Escape" && onChange("")}
-        placeholder={guidePage.searchPlaceholder}
-        aria-label={guidePage.searchLabel}
+        placeholder={labels.searchPlaceholder}
+        aria-label={labels.searchLabel}
         className="h-13 w-full rounded-button border border-line bg-white pr-12 pl-11 text-base text-brand-grey transition-colors outline-none placeholder:text-brand-charcoal/70 focus:border-brand-grey focus:ring-2 focus:ring-brand-amber/40"
       />
       {value && (
         <button
           type="button"
           onClick={() => onChange("")}
-          aria-label="Clear search"
+          aria-label={labels.clearSearch}
           className="absolute top-1/2 right-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-lg text-brand-charcoal transition-colors hover:bg-surface hover:text-brand-grey"
         >
           <svg
@@ -183,27 +200,28 @@ function SearchBox({
 }
 
 function GuideNav({
+  content,
   id,
   pathname,
-  isIndex,
   activeGuideId,
   onNavigate,
   className,
 }: {
+  content: GuideContent;
   id: string;
   pathname: string;
-  isIndex: boolean;
   activeGuideId?: string;
   onNavigate: () => void;
   className?: string;
 }) {
-  // Grup yang dibuka/tutup manual oleh pengguna; selain itu grup aktif (atau semua di halaman indeks) terbuka.
+  const { page, guides, featureRequest } = content;
+  // Grup yang dibuka/tutup manual oleh pengguna; selain itu hanya grup aktif yang terbuka.
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
 
   return (
-    <nav id={id} aria-label="Guide" className={cn("flex flex-col gap-1", className)}>
+    <nav id={id} aria-label={page.home} className={cn("flex flex-col gap-1", className)}>
       {guides.map((guide) => {
-        const open = toggled[guide.id] ?? (isIndex || guide.id === activeGuideId);
+        const open = toggled[guide.id] ?? guide.id === activeGuideId;
         return (
           <div key={guide.id}>
             <button
@@ -226,7 +244,7 @@ function GuideNav({
                       {section.title}
                     </span>
                     {section.articles.map((article) => {
-                      const href = articleHref(guide.id, article.slug);
+                      const href = articleHref(content, guide.id, article.slug);
                       const active = pathname === trimSlash(href);
                       return (
                         <Link
@@ -254,12 +272,12 @@ function GuideNav({
       })}
       <div className="mt-2 border-t border-line pt-2">
         <Link
-          href={featureRequestHref}
+          href={featureRequest.href}
           onClick={onNavigate}
-          aria-current={pathname === trimSlash(featureRequestHref) ? "page" : undefined}
+          aria-current={pathname === trimSlash(featureRequest.href) ? "page" : undefined}
           className={cn(
             "flex items-center justify-between rounded-xl px-3 py-2.5 font-bold transition-colors hover:bg-surface",
-            pathname === trimSlash(featureRequestHref)
+            pathname === trimSlash(featureRequest.href)
               ? "text-brand-orange-deep"
               : "text-brand-charcoal hover:text-brand-grey",
           )}
@@ -273,21 +291,25 @@ function GuideNav({
 }
 
 function SearchResults({
+  content,
   query,
   results,
   onNavigate,
 }: {
+  content: GuideContent;
   query: string;
-  results: typeof guideEntries;
+  results: GuideEntry[];
   onNavigate: () => void;
 }) {
+  const { page } = content;
+  const found = results.length === 1 ? page.foundOne : page.foundMany;
   return (
     <div>
-      <h2 className="text-h2">{guidePage.results}</h2>
+      <h2 className="text-h2">{page.results}</h2>
       <p className="mt-3 text-brand-charcoal" aria-live="polite">
         {results.length
-          ? `${results.length} ${results.length === 1 ? "article matches" : "articles match"} “${query.trim()}”.`
-          : guidePage.empty}
+          ? found.replace("{n}", String(results.length)).replace("{q}", () => query.trim())
+          : page.empty}
       </p>
       {results.length > 0 ? (
         <ul className="mt-8 flex flex-col gap-3">
@@ -311,9 +333,7 @@ function SearchResults({
         </ul>
       ) : (
         <div className="mt-8">
-          <ButtonLink href={featureRequestHref} variant="outline" onClick={onNavigate}>
-            {featureRequest.label}
-          </ButtonLink>
+          <GuideHelpLinks content={content} onNavigate={onNavigate} />
         </div>
       )}
     </div>

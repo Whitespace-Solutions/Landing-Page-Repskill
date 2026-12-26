@@ -3,9 +3,10 @@
  * Mengikuti sitemap baru (Oktober 2026).
  */
 import type { FeatureIconName } from "@/components/ui/feature-icon";
-import { contactEmail } from "@/config/site";
+import { contactEmail, siteConfig } from "@/config/site";
 import { showSuccessStories } from "@/config/visibility";
 import { guideRoutes } from "./guide";
+import { idHref, idOnlyRoutes } from "./id/routes";
 
 export type NavLink = {
   label: string;
@@ -122,14 +123,56 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
   },
 ];
 
-/** Semua URL statis untuk sitemap.xml. Halaman tiap success story ditambahkan di `src/app/sitemap.ts`. */
-export const allRoutes: string[] = [
+/** Isi `SiteHeader` dalam satu bahasa. Versi Bahasa Indonesia: `src/content/id/navigation.ts`. */
+export type HeaderNav = {
+  home: NavLink;
+  mainNav: NavItem[];
+  primaryCta: NavLink;
+  loginLink: NavLink;
+  /** Teks untuk pembaca layar */
+  labels: { main: string; openMenu: string; closeMenu: string };
+};
+
+export const headerNav: HeaderNav = {
+  home: { label: "Repskill home", href: "/" },
+  mainNav,
+  primaryCta,
+  loginLink,
+  labels: { main: "Main", openMenu: "Open menu", closeMenu: "Close menu" },
+};
+
+/** Isi `SiteFooter` dalam satu bahasa */
+export type FooterNav = {
+  home: NavLink;
+  tagline: string;
+  groups: { title: string; links: NavLink[] }[];
+  rights: string;
+  legal: NavLink[];
+};
+
+export const siteFooterNav: FooterNav = {
+  home: headerNav.home,
+  tagline: siteConfig.tagline,
+  groups: footerNav,
+  rights: "All rights reserved.",
+  legal: legalLinks,
+};
+
+/** Halaman yang ada dalam dua bahasa, alamat Inggrisnya; terjemahannya ada di `idHref(alamat)` */
+export const translatedRoutes: string[] = [
   "/",
   ...features.map((f) => f.href),
-  ...(showSuccessStories ? ["/success-stories/"] : []),
   "/enterprise/",
   "/pricing/",
   "/about/",
   "/book-demo/",
   ...guideRoutes,
+];
+
+/** Semua URL statis untuk sitemap.xml. Halaman tiap success story ditambahkan di `src/app/sitemap.ts`. */
+export const allRoutes: string[] = [
+  ...translatedRoutes,
+  ...(showSuccessStories ? ["/success-stories/"] : []),
+  ...translatedRoutes.map(idHref),
+  ...idOnlyRoutes,
 ];

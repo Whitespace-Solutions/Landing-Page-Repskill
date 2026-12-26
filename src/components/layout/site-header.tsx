@@ -6,10 +6,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import logo from "@/assets/brand/repskill-logo.png";
+import { LanguageLink } from "@/components/layout/language-link";
+import { useLocale } from "@/components/locale";
 import { ArrowRight, ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { FeatureIcon } from "@/components/ui/feature-icon";
-import { loginLink, mainNav, primaryCta, type NavItem } from "@/content/navigation";
+import { idHeaderNav } from "@/content/id/navigation";
+import { headerNav, type NavItem } from "@/content/navigation";
 import { cn } from "@/lib/cn";
 
 const trimSlash = (path: string) => path.replace(/\/+$/, "") || "/";
@@ -20,7 +23,11 @@ const isActive = (pathname: string, href: string) => {
   return p === h || p.startsWith(`${h}/`);
 };
 
+/** Menu sesuai bahasa halaman (`LocaleProvider`) */
+const useNav = () => (useLocale() === "id" ? idHeaderNav : headerNav);
+
 export function SiteHeader() {
+  const { home, mainNav, primaryCta, loginLink, labels } = useNav();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -55,12 +62,15 @@ export function SiteHeader() {
         )}
       >
         {/* Logo kiri; di lg+ menu utama rata kanan, langsung bersebelahan dengan Log in + Book Demo */}
-        <Container className="relative flex h-[72px] items-center gap-3 sm:gap-6">
-          <Link href="/" onClick={closeAll} aria-label="Repskill home" className="flex-none">
+        <Container className="relative flex h-[72px] items-center gap-3 max-[359px]:gap-2 sm:gap-6">
+          <Link href={home.href} onClick={closeAll} aria-label={home.label} className="flex-none">
             <Image src={logo} alt="Repskill" priority className="h-auto w-[126px] max-[359px]:w-[104px]" />
           </Link>
 
-          <nav className="ml-auto hidden h-full items-center gap-0.5 lg:flex xl:gap-2" aria-label="Main">
+          <nav
+            className="ml-auto hidden h-full items-center gap-0.5 lg:flex xl:gap-2"
+            aria-label={labels.main}
+          >
             {mainNav.map((item) =>
               item.children ? (
                 <DesktopDropdown
@@ -80,6 +90,11 @@ export function SiteHeader() {
           </nav>
 
           <div className="ml-auto flex items-center gap-2 lg:ml-0">
+            <LanguageLink
+              short
+              onClick={closeAll}
+              className="hidden rounded-lg px-2.5 py-2.5 text-nav font-medium text-brand-charcoal transition-colors hover:text-brand-orange lg:inline-flex"
+            />
             {/* Log in: aksi sekunder (teks), oranye tetap khusus untuk Book Demo */}
             <Link
               href={loginLink.href}
@@ -92,7 +107,7 @@ export function SiteHeader() {
               <ButtonLink
                 href={primaryCta.href}
                 onClick={closeAll}
-                className="whitespace-nowrap max-lg:h-11 max-lg:px-3.5 max-lg:text-sm lg:py-2.5"
+                className="whitespace-nowrap max-lg:h-11 max-lg:px-2.5 max-lg:text-sm min-[360px]:max-lg:px-3.5 lg:py-2.5"
               >
                 {primaryCta.label}
               </ButtonLink>
@@ -100,7 +115,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setMobileOpen((o) => !o)}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-label={mobileOpen ? labels.closeMenu : labels.openMenu}
               aria-expanded={mobileOpen}
               className="flex size-11 items-center justify-center rounded-button border border-line bg-white text-brand-grey lg:hidden"
             >
@@ -312,6 +327,7 @@ function DesktopDropdown({
 }
 
 function MobileMenu({ pathname, onNavigate }: { pathname: string; onNavigate: () => void }) {
+  const { mainNav, primaryCta, loginLink } = useNav();
   const [expanded, setExpanded] = useState<string | null>(null);
 
   return (
@@ -404,6 +420,10 @@ function MobileMenu({ pathname, onNavigate }: { pathname: string; onNavigate: ()
       <ButtonLink href={loginLink.href} onClick={onNavigate} size="lg" variant="outline" className="mt-3">
         {loginLink.label}
       </ButtonLink>
+      <LanguageLink
+        onClick={onNavigate}
+        className="mt-3 flex min-h-11 items-center justify-center font-semibold text-brand-charcoal"
+      />
     </motion.div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { flushSync } from "react-dom";
+import { useLocale } from "@/components/locale";
 import { cn } from "@/lib/cn";
 
 const control =
@@ -19,6 +20,14 @@ export function showErrors(form: HTMLFormElement, show: () => void) {
 
 const focusOnMount = (el: HTMLElement | null) => el?.focus({ preventScroll: true });
 
+const words = {
+  en: { optional: "(optional)", select: "Select…", sending: "Sending…" },
+  id: { optional: "(opsional)", select: "Pilih…", sending: "Mengirim…" },
+} as const;
+
+/** Kata bawaan formulir sesuai bahasa halaman */
+export const useFormWords = () => words[useLocale()];
+
 type BaseProps = {
   label: string;
   name: string;
@@ -31,9 +40,10 @@ type BaseProps = {
 };
 
 function Label({ label, optional }: { label: string; optional?: boolean }) {
+  const { optional: mark } = useFormWords();
   return (
     <span className="text-sm font-semibold text-brand-grey">
-      {label} {optional && <span className="font-normal text-brand-charcoal">(optional)</span>}
+      {label} {optional && <span className="font-normal text-brand-charcoal">{mark}</span>}
     </span>
   );
 }
@@ -108,9 +118,10 @@ export function SelectField({
   onChange,
   error,
   optional,
-  placeholder = "Select…",
+  placeholder,
   options,
 }: BaseProps & { options: readonly string[] }) {
+  const { select } = useFormWords();
   return (
     <label className="flex flex-col gap-2">
       <Label label={label} optional={optional} />
@@ -128,7 +139,7 @@ export function SelectField({
           )}
         >
           <option value="" disabled>
-            {placeholder}
+            {placeholder ?? select}
           </option>
           {options.map((option) => (
             <option key={option} value={option} className="text-brand-grey">

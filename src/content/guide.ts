@@ -1,18 +1,19 @@
 /**
  * Konten Help Center (/guide/): Admin Guide dan User Guide, plus formulir Feature Request.
- * Sumber: halaman Guide di landing Whitespace Talent (versi EN), visual ditulis ulang sebagai mockup Repskill.
+ * Sumber: halaman Guide di landing Whitespace Talent (versi EN). Gambarnya layar aplikasi yang sesungguhnya (`screens.ts`).
  * Teks `**tebal**` dirender sebagai huruf tebal.
  */
 import { contactEmail } from "@/config/site";
-import type { MessageFormData, MockupData } from "./types";
+import { screens } from "./screens";
+import type { AppScreenData, MessageFormData } from "./types";
 
 export type GuideBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   | { type: "steps"; items: string[] }
   | { type: "callout"; label: string; text: string }
-  /** Ilustrasi layar produk: bingkai jendela aplikasi berisi mockup */
-  | { type: "shot"; label: string; caption: string; visual: MockupData };
+  /** Layar aplikasi yang sesungguhnya (`screens.ts`), bukan gambar tiruan */
+  | { type: "screen"; screen: AppScreenData; caption: string };
 
 export type GuideArticle = { slug: string; title: string; blocks: GuideBlock[] };
 export type GuideSection = { title: string; articles: GuideArticle[] };
@@ -25,7 +26,7 @@ export type Guide = {
   sections: GuideSection[];
 };
 
-export const guides: Guide[] = [
+const guides: Guide[] = [
   {
     id: "admin",
     label: "Admin Guide",
@@ -33,7 +34,7 @@ export const guides: Guide[] = [
     description: "Set up your workspace, manage people and roles, and keep your knowledge base trustworthy.",
     sections: [
       {
-        title: "Getting started",
+        title: "Setup & access",
         articles: [
           {
             slug: "create-workspace",
@@ -78,32 +79,11 @@ export const guides: Guide[] = [
                 ],
               },
               {
-                type: "shot",
-                label: "Workspace Admin → Members",
-                caption: "Invite people and assign roles",
-                visual: {
-                  type: "checklist",
-                  title: "Members",
-                  meta: "4 people",
-                  items: [
-                    { label: "Rina Pratama", meta: "Supervisor · Joined", status: "done" },
-                    { label: "Dimas Saputra", meta: "Employee · Joined", status: "done" },
-                    { label: "Sari Wulandari", meta: "Content manager · Invited", status: "now" },
-                    { label: "Budi Hartono", meta: "Contributor · Invited", status: "todo" },
-                  ],
-                },
-              },
-              {
                 type: "p",
                 text: "Each member's record shows when they joined and which invitation they used, if any.",
               },
             ],
           },
-        ],
-      },
-      {
-        title: "Roles & access",
-        articles: [
           {
             slug: "role-model",
             title: "Understand the role model",
@@ -141,7 +121,7 @@ export const guides: Guide[] = [
         ],
       },
       {
-        title: "Content & knowledge",
+        title: "Content & team",
         articles: [
           {
             slug: "extract-performers",
@@ -162,35 +142,9 @@ export const guides: Guide[] = [
                 ],
               },
               {
-                type: "shot",
-                label: "Extraction Studio",
-                caption: "AI interview + auto-tagged output",
-                visual: {
-                  type: "chat",
-                  title: "Interview · Top performer",
-                  meta: "Voice",
-                  messages: [
-                    {
-                      side: "left",
-                      label: "AI INTERVIEWER",
-                      text: "When a buyer says the price is too high, what do you ask first?",
-                    },
-                    {
-                      side: "right",
-                      label: "TOP PERFORMER",
-                      text: "I ask what they're comparing us to. Usually it's not price, it's scope.",
-                    },
-                    {
-                      side: "left",
-                      label: "AI INTERVIEWER",
-                      text: "How do you bring the conversation back to scope?",
-                    },
-                  ],
-                  chips: [
-                    { text: "Tagged: Pricing objection", tone: "good" },
-                    { text: "Ready for review", tone: "next" },
-                  ],
-                },
+                type: "screen",
+                screen: screens.interview,
+                caption: "The AI interview, asking a top rep how they answer “too expensive”",
               },
             ],
           },
@@ -211,17 +165,17 @@ export const guides: Guide[] = [
                 ],
               },
               {
+                type: "screen",
+                screen: screens.approval,
+                caption: "Content Approval: everything waiting for a decision",
+              },
+              {
                 type: "callout",
                 label: "Note",
                 text: "Approved content immediately becomes answerable in chat and usable as a coaching reference.",
               },
             ],
           },
-        ],
-      },
-      {
-        title: "Your team",
-        articles: [
           {
             slug: "team-dashboard",
             title: "Follow your team's progress",
@@ -239,6 +193,11 @@ export const guides: Guide[] = [
                   "**Monthly report** — each person's month, which you can export as a PDF.",
                   "**Content** and **Contributor** — what is being opened, and who adds to the library.",
                 ],
+              },
+              {
+                type: "screen",
+                screen: screens.team,
+                caption: "Team Dashboard: who is active and who needs attention",
               },
               {
                 type: "callout",
@@ -301,7 +260,7 @@ export const guides: Guide[] = [
         ],
       },
       {
-        title: "Learn",
+        title: "Learn & practice",
         articles: [
           {
             slug: "ask-ai-chat",
@@ -320,6 +279,11 @@ export const guides: Guide[] = [
                   "Tap a source to preview it without leaving the chat.",
                   "Ask a follow-up. Chat remembers the recent messages in the conversation.",
                 ],
+              },
+              {
+                type: "screen",
+                screen: screens.chat,
+                caption: "An answer in AI Chat, with its sources underneath",
               },
               {
                 type: "callout",
@@ -346,13 +310,13 @@ export const guides: Guide[] = [
                   "Pass the test or the graded role play to complete that item.",
                 ],
               },
+              {
+                type: "screen",
+                screen: screens.path,
+                caption: "A learning path: what is done and what comes next",
+              },
             ],
           },
-        ],
-      },
-      {
-        title: "Role play",
-        articles: [
           {
             slug: "start-roleplay",
             title: "Start an AI role play",
@@ -371,37 +335,7 @@ export const guides: Guide[] = [
                   "End the call to see your review: what to fix first, what to keep doing, and the moment in the call where it happened.",
                 ],
               },
-              {
-                type: "shot",
-                label: "Scenario Studio",
-                caption: "Live voice role play",
-                visual: {
-                  type: "chat",
-                  title: "Scenario · Renewal pushback",
-                  meta: "Voice · Live",
-                  messages: [
-                    {
-                      side: "left",
-                      label: "AI BUYER",
-                      text: "Our budget was cut this year. I'm not sure we can renew at the same level.",
-                    },
-                    {
-                      side: "right",
-                      label: "YOU",
-                      text: "Understood. Which results from this year matter most to keep?",
-                    },
-                    {
-                      side: "left",
-                      label: "AI BUYER",
-                      text: "Onboarding speed for new hires. That's what my director looks at.",
-                    },
-                  ],
-                  chips: [
-                    { text: "Found the real priority", tone: "good" },
-                    { text: "Try: tie renewal to onboarding", tone: "next" },
-                  ],
-                },
-              },
+              { type: "screen", screen: screens.aiCustomer, caption: "A live voice call with an AI buyer" },
               {
                 type: "callout",
                 label: "Switch seats",
@@ -458,23 +392,9 @@ export const guides: Guide[] = [
                 ],
               },
               {
-                type: "shot",
-                label: "Reflection result",
-                caption: "Verdict, signals, and coaching",
-                visual: {
-                  type: "bars",
-                  title: "Reflection · Discovery call",
-                  meta: "Verdict: Solid · trending up",
-                  items: [
-                    { label: "Discovery questions", value: 78, tone: "strength", tag: "STRENGTH" },
-                    { label: "Handling the budget objection", value: 62, tone: "strength", tag: "STRENGTH" },
-                    { label: "Agreeing on next steps", value: 38, tone: "gap", tag: "GAP" },
-                  ],
-                  note: {
-                    label: "COACHING",
-                    text: "Confirm a date for the next meeting before you hang up.",
-                  },
-                },
+                type: "screen",
+                screen: screens.reflection,
+                caption: "A reflection result: the summary, what to fix first, and what to keep doing",
               },
             ],
           },
@@ -485,22 +405,34 @@ export const guides: Guide[] = [
 ];
 
 /** Teks halaman Help Center (hero, pencarian, navigasi artikel). */
-export const guidePage = {
+const guidePage = {
+  metadata: {
+    title: "Guide",
+    description:
+      "Step-by-step guides for admins and sales teams using Repskill. Admin Guide, User Guide, and feature requests.",
+  },
   eyebrow: "Help Center",
   title: "How Can We Help You?",
   lead: "Step-by-step guides for admins and sales teams using Repskill.",
   searchPlaceholder: "Search the guide…",
   searchLabel: "Search the guide",
+  clearSearch: "Clear search",
   browse: "Browse the guide",
   home: "Guide",
+  article: "Article",
   prev: "Previous",
   next: "Next",
-  readGuide: "Open guide",
+  notFound: "Can't find what you need?",
+  notFoundLead: "Write to us with your question, or tell us what the product is missing.",
+  emailUs: "Email Us",
   results: "Search Results",
+  /** `{n}` = jumlah artikel, `{q}` = kata yang dicari */
+  foundOne: "{n} article matches “{q}”.",
+  foundMany: "{n} articles match “{q}”.",
   empty: "No articles match your search. Try a different term, or tell us what's missing.",
 };
 
-export const featureRequest = {
+const featureRequest = {
   slug: "feature-request",
   label: "Request a Feature",
   title: "Request a Feature",
@@ -527,40 +459,60 @@ export const featureRequest = {
       body: "We read every request. If it shapes the roadmap, we'll follow up.",
     },
     error: `Your request was not sent. Please try again, or email ${contactEmail}.`,
-  } satisfies MessageFormData,
+  } as MessageFormData,
 };
 
 /* ---------- helpers ---------- */
 
 export type GuideEntry = { guide: Guide; section: GuideSection; article: GuideArticle; href: string };
 
-export const guideHref = (guideId: string) => `/guide/${guideId}/`;
-export const articleHref = (guideId: string, slug: string) => `/guide/${guideId}/${slug}/`;
-export const featureRequestHref = `/guide/${featureRequest.slug}/`;
+/** Help Center dalam satu bahasa */
+export type GuideContent = {
+  /** Alamat halaman indeks; alamat panduan dan artikelnya ada di bawahnya */
+  home: string;
+  page: typeof guidePage;
+  guides: Guide[];
+  featureRequest: typeof featureRequest & { href: string };
+  /** Semua artikel berurutan (Admin lalu User), untuk pencarian dan tombol Previous/Next */
+  entries: GuideEntry[];
+};
 
-/** Semua artikel berurutan (Admin lalu User), untuk pencarian dan tombol Previous/Next. */
-export const guideEntries: GuideEntry[] = guides.flatMap((guide) =>
-  guide.sections.flatMap((section) =>
-    section.articles.map((article) => ({
-      guide,
-      section,
-      article,
-      href: articleHref(guide.id, article.slug),
-    })),
-  ),
-);
+export const guideHref = (content: Pick<GuideContent, "home">, guideId: string) =>
+  `${content.home}${guideId}/`;
+export const articleHref = (content: Pick<GuideContent, "home">, guideId: string, slug: string) =>
+  `${content.home}${guideId}/${slug}/`;
 
-export const getGuide = (id: string) => guides.find((g) => g.id === id);
+/** Rangkai alamat dan daftar artikel dari teks satu bahasa. Versi Bahasa Indonesia: `src/content/id/guide.ts`. */
+export function buildGuide(text: {
+  home: string;
+  page: typeof guidePage;
+  guides: Guide[];
+  featureRequest: typeof featureRequest;
+}): GuideContent {
+  return {
+    ...text,
+    featureRequest: { ...text.featureRequest, href: `${text.home}${text.featureRequest.slug}/` },
+    entries: text.guides.flatMap((guide) =>
+      guide.sections.flatMap((section) =>
+        section.articles.map((article) => ({
+          guide,
+          section,
+          article,
+          href: articleHref(text, guide.id, article.slug),
+        })),
+      ),
+    ),
+  };
+}
 
-export const getGuideEntry = (guideId: string, slug: string) =>
-  guideEntries.find((e) => e.guide.id === guideId && e.article.slug === slug);
+export const englishGuide = buildGuide({ home: "/guide/", page: guidePage, guides, featureRequest });
 
 /** Teks polos sebuah artikel (tanpa `**`), untuk pencarian dan meta description. */
 export const articlePlainText = (article: GuideArticle) =>
   article.blocks
     .flatMap((b) => {
       if (b.type === "steps") return b.items;
-      if (b.type === "shot") return [b.label, b.caption];
+      if (b.type === "screen") return [b.caption];
       return [b.text];
     })
     .join(" ")
@@ -579,8 +531,8 @@ export const articleDescription = (article: GuideArticle) => {
 };
 
 export const guideRoutes: string[] = [
-  "/guide/",
-  ...guides.map((g) => guideHref(g.id)),
-  ...guideEntries.map((e) => e.href),
-  featureRequestHref,
+  englishGuide.home,
+  ...englishGuide.guides.map((g) => guideHref(englishGuide, g.id)),
+  ...englishGuide.entries.map((e) => e.href),
+  englishGuide.featureRequest.href,
 ];

@@ -5,8 +5,8 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { differentiators } from "@/content/home";
 
 /** Pembeda di Home: dua kolom (dibangun untuk Indonesia · tata kelola enterprise), tiap poin dengan centang amber. */
-export function Differentiators() {
-  const { columns, ...header } = differentiators;
+export function Differentiators(props: Partial<typeof differentiators>) {
+  const { columns, ...header } = { ...differentiators, ...props };
 
   return (
     <Section id="why-repskill" tone="surface">

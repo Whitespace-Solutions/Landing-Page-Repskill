@@ -1,73 +1,33 @@
-"use client";
-
-import { useState } from "react";
-import { ButtonLink } from "@/components/ui/button";
 import type { TokenAddOn } from "@/content/pricing";
-import { cn } from "@/lib/cn";
-import { PlanTag } from "./plan-parts";
 
-/**
- * Kolom ketiga panel Pricing: paket token tambahan sebagai radio. Warna minimal: paket terpilih bergaris Shadow Grey
- * dengan latar `surface`, label tombol ikut jumlah token yang dipilih.
- */
-export function TokenAddOnCard({ addOn }: { addOn: TokenAddOn }) {
-  const [selected, setSelected] = useState(0);
-  const credits = addOn.options[selected].credits;
-
+/** Baris di bawah paket: berapa harga credits tambahan. Tanpa tombol, karena belinya di dalam aplikasi (admin). */
+export function TokenAddOnBar({ addOn }: { addOn: TokenAddOn }) {
   return (
-    <article className="flex min-w-0 flex-col p-6 sm:p-8 lg:p-7 xl:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <section className="grid gap-6 rounded-panel border border-line bg-white p-6 sm:p-8 lg:px-10 xl:grid-cols-2 xl:items-center xl:gap-10">
+      <div className="min-w-0">
         <h3 className="text-h3 text-brand-grey">{addOn.title}</h3>
-        <PlanTag>{addOn.eyebrow}</PlanTag>
+        <p className="mt-2 text-pretty text-brand-charcoal">
+          {addOn.rate && <strong className="text-brand-grey">{addOn.rate}. </strong>}
+          {addOn.body}
+        </p>
       </div>
-      {addOn.rate && <p className="mt-5 text-sm font-semibold text-brand-grey">{addOn.rate}</p>}
-      <p className={cn("text-sm text-pretty text-brand-charcoal", addOn.rate ? "mt-1" : "mt-5")}>{addOn.body}</p>
-
-      <fieldset className="mt-6 flex min-w-0 flex-col gap-2 border-t border-line pt-6">
-        <legend className="sr-only">{addOn.title}</legend>
-        {addOn.options.map((option, i) => {
-          const active = i === selected;
-          return (
-            <label
+      {/* Jumlah paketnya diatur di Super Admin (sampai 6): kolomnya patah ke baris baru bila tidak muat. Garis kiri kolom
+          pertama jatuh di luar kotak ini, jadi yang terlihat hanya garis di antara kolom. */}
+      <div className="min-w-0 sm:overflow-hidden">
+        <dl className="divide-y divide-line border-y border-line sm:-ml-[1.3125rem] sm:grid sm:grid-cols-[repeat(auto-fit,minmax(10.5rem,1fr))] sm:gap-y-5 sm:divide-y-0 sm:border-y-0">
+          {addOn.options.map((option) => (
+            <div
               key={option.credits}
-              className={cn(
-                "flex cursor-pointer items-center gap-3 rounded-button border px-3.5 py-2.5 text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-orange",
-                active ? "border-brand-grey bg-surface" : "border-line hover:border-brand-grey/40",
-              )}
+              className="flex flex-wrap items-baseline justify-between gap-x-3 py-3.5 sm:flex-col sm:gap-1 sm:border-l sm:border-line sm:py-1 sm:pl-5"
             >
-              <input
-                type="radio"
-                name="token-addon"
-                value={option.credits}
-                checked={active}
-                onChange={() => setSelected(i)}
-                className="sr-only"
-              />
-              <span
-                className={cn(
-                  "flex size-4 flex-none items-center justify-center rounded-full border-2",
-                  active ? "border-brand-grey" : "border-line",
-                )}
-                aria-hidden
-              >
-                {active && <span className="size-1.5 rounded-full bg-brand-grey" />}
-              </span>
-              {/* Jumlah kiri, harga kanan; di kolom sempit harga turun ke bawah, tidak keluar panel */}
-              <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3 text-brand-grey">
-                <span className="font-semibold whitespace-nowrap">{option.credits} credits</span>
-                <span className="whitespace-nowrap">{option.price}</span>
-              </span>
-            </label>
-          );
-        })}
-      </fieldset>
-
-      <div className="mt-auto flex flex-col items-center gap-2.5 pt-8">
-        <ButtonLink href={addOn.href} variant="outline" className="w-full">
-          {addOn.ctaLabel.replace("{credits}", credits)}
-        </ButtonLink>
-        <span className="text-caption text-brand-charcoal">{addOn.note}</span>
+              <dt className="font-semibold whitespace-nowrap text-brand-charcoal">
+                {option.credits} {addOn.unit}
+              </dt>
+              <dd className="text-lg font-bold whitespace-nowrap text-brand-grey">{option.price}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-    </article>
+    </section>
   );
 }
