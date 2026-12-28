@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import logo from "@/assets/brand/repskill-logo.png";
 import { LanguageLink } from "@/components/layout/language-link";
+import { LoginLink } from "@/components/layout/login-link";
 import { useLocale } from "@/components/locale";
 import { ArrowRight, ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -14,6 +15,7 @@ import { FeatureIcon } from "@/components/ui/feature-icon";
 import { idHeaderNav } from "@/content/id/navigation";
 import { headerNav, type NavItem } from "@/content/navigation";
 import { cn } from "@/lib/cn";
+import { setLoginLanguage } from "@/lib/login-language";
 
 const trimSlash = (path: string) => path.replace(/\/+$/, "") || "/";
 
@@ -96,13 +98,13 @@ export function SiteHeader() {
               className="hidden rounded-lg px-2.5 py-2.5 text-nav font-medium text-brand-charcoal transition-colors hover:text-brand-orange lg:inline-flex"
             />
             {/* Log in: aksi sekunder (teks), oranye tetap khusus untuk Book Demo */}
-            <Link
+            <LoginLink
               href={loginLink.href}
               onClick={closeAll}
               className="hidden rounded-lg px-2.5 py-2.5 text-nav font-medium whitespace-nowrap text-brand-charcoal transition-colors hover:text-brand-orange lg:inline-flex xl:px-3"
             >
               {loginLink.label}
-            </Link>
+            </LoginLink>
             {!isActive(pathname, primaryCta.href) && (
               <ButtonLink
                 href={primaryCta.href}
@@ -194,6 +196,8 @@ function DesktopDropdown({
   const count = item.children?.length ?? 0;
   const row = item.layout === "row";
   const twoColumns = !row && count > 3;
+  // Menu yang baru dibuka oleh kursor tidak boleh ditutup oleh klik pertama. Layar sentuh dan keyboard tidak memakai ini.
+  const openedByHover = useRef(false);
 
   // Di document: menu yang terbuka lewat hover belum punya fokus, tapi Esc tetap harus menutupnya
   useEffect(() => {
@@ -208,6 +212,9 @@ function DesktopDropdown({
   return (
     <div
       className="flex h-full items-center"
+      onPointerEnter={(e) => {
+        openedByHover.current = e.pointerType === "mouse" && !open;
+      }}
       onMouseEnter={() => onOpenChange(true)}
       onMouseLeave={() => onOpenChange(false)}
       onBlur={(e) => {
@@ -217,7 +224,12 @@ function DesktopDropdown({
     >
       <button
         type="button"
-        onClick={() => onOpenChange(!open)}
+        onClick={(e) => {
+          // `detail` 0 = Enter atau spasi
+          const keepOpen = open && openedByHover.current && e.detail > 0;
+          openedByHover.current = false;
+          onOpenChange(keepOpen || !open);
+        }}
         aria-expanded={open}
         className={cn(
           "relative flex items-center gap-1.5 rounded-lg px-2.5 py-2.5 text-nav font-medium whitespace-nowrap transition-colors hover:text-brand-orange xl:px-3",
@@ -328,6 +340,7 @@ function DesktopDropdown({
 
 function MobileMenu({ pathname, onNavigate }: { pathname: string; onNavigate: () => void }) {
   const { mainNav, primaryCta, loginLink } = useNav();
+  const locale = useLocale();
   const [expanded, setExpanded] = useState<string | null>(null);
 
   return (
@@ -417,7 +430,16 @@ function MobileMenu({ pathname, onNavigate }: { pathname: string; onNavigate: ()
       <ButtonLink href={primaryCta.href} onClick={onNavigate} size="lg" className="mt-7">
         {primaryCta.label}
       </ButtonLink>
-      <ButtonLink href={loginLink.href} onClick={onNavigate} size="lg" variant="outline" className="mt-3">
+      <ButtonLink
+        href={loginLink.href}
+        onClick={() => {
+          setLoginLanguage(locale);
+          onNavigate();
+        }}
+        size="lg"
+        variant="outline"
+        className="mt-3"
+      >
         {loginLink.label}
       </ButtonLink>
       <LanguageLink
