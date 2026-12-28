@@ -28,7 +28,8 @@ const watchAuto = (onChange: () => void) => {
  * Langkah tur yang maju sendiri saat terlihat di layar (`AUTO_MEDIA`).
  * - `once`: awalnya, satu putaran saja, dan menunggu selama kursor atau fokus keyboard ada di `hold`.
  * - `paused`: sesudah satu putaran, atau begitu pengunjung memilih langkah atau menekan tombol jeda.
- * - `playing`: pengunjung menekan tombol putar. Terus berputar walau kursor atau fokus masih di sana, sampai dijeda lagi.
+ * - `playing`: pengunjung menekan tombol putar. Terus berputar walau kursor atau fokus tombol masih di sana, sampai dijeda
+ *   lagi atau fokus pindah ke isi tur (yang sedang difokus akan hilang bila gambarnya berganti).
  */
 export function useTour(count: number) {
   const ref = useRef<HTMLDivElement>(null);
@@ -71,7 +72,10 @@ export function useTour(count: number) {
     // Gerakan, bukan `enter`: halaman yang di-scroll di bawah kursor yang diam tidak menghentikan tur.
     onPointerMove: (e: React.PointerEvent) => e.pointerType === "mouse" && setHeld(true),
     onPointerLeave: () => setHeld(false),
-    onFocus: () => setHeld(true),
+    onFocus: (e: React.FocusEvent) => {
+      setHeld(true);
+      if (mode === "playing" && !(e.target as Element).closest("[data-tour-toggle]")) pause();
+    },
     onBlur: () => setHeld(false),
   };
   return { ref, index, next, select, hold, auto, paused, pause, toggle };
@@ -175,25 +179,11 @@ export function TourButtons({
   const action = paused ? text.play : text.pause;
   return (
     <div className={cn("flex flex-wrap items-center gap-2", className)}>
-      {labels.map((label, i) => (
-        <button
-          key={label}
-          type="button"
-          onClick={() => onSelect(i)}
-          aria-pressed={i === index}
-          className={cn(
-            "min-h-11 rounded-button px-4 text-sm font-semibold transition-colors",
-            i === index
-              ? "bg-brand-grey text-white"
-              : "text-brand-charcoal hover:bg-brand-grey/5 hover:text-brand-grey",
-          )}
-        >
-          {label}
-        </button>
-      ))}
+      {/* Paling kiri: tempatnya tetap walau tombol di sebelahnya berganti */}
       {auto && (
         <button
           type="button"
+          data-tour-toggle
           onClick={onToggle}
           aria-label={action}
           title={action}
@@ -214,6 +204,22 @@ export function TourButtons({
           </svg>
         </button>
       )}
+      {labels.map((label, i) => (
+        <button
+          key={label}
+          type="button"
+          onClick={() => onSelect(i)}
+          aria-pressed={i === index}
+          className={cn(
+            "min-h-11 rounded-button px-4 text-sm font-semibold transition-colors",
+            i === index
+              ? "bg-brand-grey text-white"
+              : "text-brand-charcoal hover:bg-brand-grey/5 hover:text-brand-grey",
+          )}
+        >
+          {label}
+        </button>
+      ))}
     </div>
   );
 }

@@ -79,7 +79,13 @@ const CHOICES = {
 } as const;
 const choiceFields = Object.keys(CHOICES) as (keyof typeof CHOICES)[];
 
-type Draft = { step: number; values: Values; choices: Record<string, number> };
+/** Jadwal yang terpesan di Cal.com, waktu ISO */
+type Booked = { start: string; end: string };
+
+/** `finished`: jadwal sudah terpesan atau dilewati. Isiannya tidak ikut disimpan, hanya hasilnya. */
+type Draft =
+  | { step: number; values: Values; choices: Record<string, number> }
+  | { finished: true; booked: Booked | null };
 
 /** Data lead sebagai teks datar untuk email. */
 function leadPayload(v: Values) {
@@ -95,7 +101,7 @@ function leadPayload(v: Values) {
 }
 
 /** "Rabu, 30 Desember 2026, 14.00–14.30 WIB". Tanpa `timeZone`: zona waktu browser, sama dengan kalendernya. */
-function bookedTime(start: string, end: string, locale: Locale, timeZone?: string) {
+function bookedTime({ start, end }: Booked, locale: Locale, timeZone?: string) {
   const language = locale === "id" ? "id-ID" : "en-US";
   const from = new Date(start);
   const date = new Intl.DateTimeFormat(language, { dateStyle: "full", timeZone });
@@ -121,9 +127,9 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "error">("idle");
-  const [done, setDone] = useState<{ title: string; body: string } | null>(null);
-  /** Tanggal dan jam yang sudah terpesan di Cal.com */
-  const [booked, setBooked] = useState<string | null>(null);
+  /** Formulir ditutup dengan ucapan terima kasih: jadwal dilewati, atau halaman dimuat ulang sesudah jadwal terpesan */
+  const [done, setDone] = useState(false);
+  const [booked, setBooked] = useState<Booked | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
 
@@ -150,16 +156,23 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
 
   const { team } = form;
   const draft: Draft | null =
-    done || booked || values === EMPTY
-      ? null
-      : {
-          step,
-          values,
-          choices: Object.fromEntries(
-            choiceFields.map((field) => [field, team[CHOICES[field]].options.indexOf(values[field])]),
-          ),
-        };
+    done || booked
+      ? { finished: true, booked }
+      : values === EMPTY
+        ? null
+        : {
+            step,
+            values,
+            choices: Object.fromEntries(
+              choiceFields.map((field) => [field, team[CHOICES[field]].options.indexOf(values[field])]),
+            ),
+          };
   useReloadDraft("book-demo-draft", draft, (saved) => {
+    if ("finished" in saved) {
+      setBooked(saved.booked);
+      setDone(true);
+      return;
+    }
     const chosen = choiceFields.map((field) => [
       field,
       team[CHOICES[field]].options[saved.choices[field]] ?? "",
@@ -168,23 +181,36 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
     setStep(saved.step);
   });
 
-  const timeZone = booking.intro?.timeZone;
+  const bookedText =
+    booked && booking.booked.text.replace("{time}", bookedTime(booked, locale, booking.intro?.timeZone));
+
   useEffect(() => {
     if (step !== 2) return;
-    const action = "bookingSuccessfulV2";
-    const callback = ({ detail }: EmbedEvent<typeof action>) => {
+    const onBooked = ({ detail }: EmbedEvent<"bookingSuccessfulV2" | "rescheduleBookingSuccessfulV2">) => {
       const { status, startTime, endTime } = detail.data;
       // PENDING = masih menunggu konfirmasi kami: belum terpesan, jadi hanya layar Cal.com yang menjelaskannya
       if (status !== "ACCEPTED" || !startTime || !endTime) return;
+      // Waktu yang tidak terbaca akan menjatuhkan halaman saat ditulis di judul
+      if (Number.isNaN(Date.parse(startTime) + Date.parse(endTime))) return;
       moved.current = true;
-      setBooked(bookedTime(startTime, endTime, locale, timeZone));
+      setBooked({ start: startTime, end: endTime });
+    };
+    const onCancelled = () => {
+      moved.current = true;
+      setBooked(null);
     };
     const api = getCalApi();
-    api.then((cal) => cal("on", { action, callback }));
+    const listen = (what: "on" | "off") =>
+      api.then((cal) => {
+        cal(what, { action: "bookingSuccessfulV2", callback: onBooked });
+        cal(what, { action: "rescheduleBookingSuccessfulV2", callback: onBooked });
+        cal(what, { action: "bookingCancelled", callback: onCancelled });
+      });
+    listen("on");
     return () => {
-      api.then((cal) => cal("off", { action, callback }));
+      listen("off");
     };
-  }, [step, locale, timeZone]);
+  }, [step]);
 
   const set = <K extends Field>(field: K, value: Values[K]) => {
     setValues((v) => ({ ...v, [field]: value }));
@@ -227,7 +253,7 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
 
   function onSkip() {
     moved.current = true;
-    setDone(form.requested);
+    setDone(true);
   }
 
   return (
@@ -236,7 +262,11 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
       className="scroll-mt-28 rounded-panel border border-line bg-white p-6 shadow-float sm:p-10 lg:p-8"
     >
       {done ? (
-        <FormSuccess title={done.title} body={done.body} className="min-h-[420px]" />
+        <FormSuccess
+          title={booked ? booking.booked.title : form.requested.title}
+          body={bookedText ?? form.requested.body}
+          className="min-h-[420px]"
+        />
       ) : (
         <div className="flex flex-col gap-8 lg:gap-6">
           <StepIndicator
@@ -257,13 +287,11 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
                 <div data-booking className="flex flex-col gap-6">
                   <div className="flex flex-col gap-2">
                     {/* `key`: judul baru = fokus pindah ke sana, sama seperti saat pindah langkah */}
-                    <StepTitle key={booked} ref={onStepTitle}>
+                    <StepTitle key={bookedText} ref={onStepTitle}>
                       {booked ? booking.booked.title : form.steps[2]}
                     </StepTitle>
                     {(booked || booking.intro) && (
-                      <p className="text-brand-charcoal">
-                        {booked ? booking.booked.text.replace("{time}", booked) : booking.intro?.text}
-                      </p>
+                      <p className="text-brand-charcoal">{bookedText ?? booking.intro?.text}</p>
                     )}
                   </div>
                   {/* Tinggi dipesan sejak awal: Cal.com kosong sampai skripnya dimuat, dan posisi panel dihitung sebelum itu */}

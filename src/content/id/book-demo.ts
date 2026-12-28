@@ -90,7 +90,7 @@ export const idBookDemoPage: BookDemoPage = {
       text: "{time}. Undangannya sudah dikirim ke email Anda.",
     },
     intro: {
-      text: "Demo 30 menit lewat Google Meet. Pilih tanggal, lalu jamnya. Semua jam dalam WIB.",
+      text: "Demo 30 menit lewat Google Meet. Pilih tanggal, lalu jamnya.",
       timeZone: "Asia/Jakarta",
     },
   },

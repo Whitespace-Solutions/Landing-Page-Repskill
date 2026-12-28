@@ -160,8 +160,8 @@ const guides: Guide[] = [
                 type: "steps",
                 items: [
                   "Open **Manage Content → Content Approval** to see pending drafts.",
-                  "Read the draft, fix its title if needed, then check the folder and who will see it. If the content needs changes, send it back with a note.",
-                  "**Approve & publish** to make it live, or **Send back** with a note.",
+                  "Read the draft, fix its title if needed, then check the folder and who will see it.",
+                  "**Approve & publish** to make it live, or **Send back** with a note if the content needs changes.",
                 ],
               },
               {

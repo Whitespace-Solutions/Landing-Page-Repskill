@@ -141,8 +141,8 @@ const guides: Guide[] = [
                 type: "steps",
                 items: [
                   "Buka **Kelola Konten → Persetujuan Konten** untuk melihat draf yang menunggu.",
-                  "Baca drafnya, perbaiki judulnya bila perlu, lalu periksa folder dan siapa yang bisa melihatnya. Kalau isinya perlu diubah, kembalikan dengan catatan.",
-                  "**Setujui & publikasikan** untuk menayangkannya, atau **Kembalikan** dengan catatan.",
+                  "Baca drafnya, perbaiki judulnya bila perlu, lalu periksa folder dan siapa yang bisa melihatnya.",
+                  "**Setujui & publikasikan** untuk menayangkannya, atau **Kembalikan** dengan catatan kalau isinya perlu diubah.",
                 ],
               },
               {
