@@ -187,7 +187,7 @@ export const idCapturePage: FeaturePage = {
       points: [
         "Setujui, atau kembalikan dengan alasan tertulis",
         "Pertanyaan obrolan yang belum terjawab menjadi permintaan konten",
-        "AI menandai konten yang bertentangan dan yang sudah usang",
+        "AI menandai konten yang saling bertentangan",
         "Gabungkan konten ganda tanpa kehilangan aslinya",
       ],
       visual: tour(["Persetujuan", "approval"], ["Pertanyaan belum terjawab", "unanswered"]),
