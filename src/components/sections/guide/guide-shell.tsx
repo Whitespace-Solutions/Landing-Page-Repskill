@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
@@ -19,6 +19,14 @@ const withSameWords = (text: string, sameWords: string[][]) =>
     text,
     ...sameWords.filter((group) => group.some((word) => new RegExp(`\\b${word}\\b`).test(text))).flat(),
   ].join(" ");
+
+/**
+ * Kata pencarian dititipkan di riwayat browser (`history.state`) milik halaman itu, jadi tombol Kembali membukanya lagi.
+ * Tidak lewat alamat (`?q=`): tautan ganti bahasa membawa isi alamat, dan kata Indonesia tidak ketemu di Guide Inggris.
+ */
+const rememberSearch = (guideSearch: string) =>
+  window.history.replaceState({ ...window.history.state, guideSearch }, "");
+const rememberedSearch = (): string => window.history.state?.guideSearch ?? "";
 
 /**
  * Kerangka Help Center: hero + pencarian, area konten, dan sidebar daftar artikel (di artikel dan halaman Request a Feature).
@@ -66,7 +74,15 @@ export function GuideShell({ content, children }: { content: GuideContent; child
     return found.map((s) => s.entry);
   }, [words, searchIndex]);
 
+  useEffect(() => {
+    const restore = () => setQuery(rememberedSearch());
+    restore();
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
+
   const onNavigate = () => {
+    rememberSearch(query);
     setQuery("");
     setMobileNavOpen(false);
   };
@@ -75,7 +91,10 @@ export function GuideShell({ content, children }: { content: GuideContent; child
     <SearchBox
       labels={page}
       value={query}
-      onChange={setQuery}
+      onChange={(value) => {
+        setQuery(value);
+        if (!value) rememberSearch("");
+      }}
       className={isIndex ? "mx-auto mt-8 max-w-2xl lg:mx-0" : "w-full lg:max-w-xl lg:flex-1"}
     />
   );
