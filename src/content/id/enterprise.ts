@@ -23,7 +23,7 @@ export const idEnterprisePage: EnterprisePage = {
   options: {
     eyebrow: "Dua cara bekerja sama",
     title: "Mulai dari yang standar atau yang khusus",
-    lead: "Banyak perusahaan cukup dengan langganan. Kalau Anda termasuk, kami akan mengatakannya.",
+    lead: "Banyak perusahaan cukup dengan langganan biasa. Kalau Anda salah satunya, kami akan bilang apa adanya.",
     topic: "Topik",
     columns: ["Langganan", "Solusi khusus"],
     rows: [
@@ -41,14 +41,14 @@ export const idEnterprisePage: EnterprisePage = {
       {
         label: "Persiapan",
         values: [
-          "Kami membuka workspace Anda; Anda menambah konten dengan panduan kami",
+          "Kami menyiapkan workspace Anda, lalu Anda mengisinya dengan panduan kami",
           "Kami merencanakan dan menjalankan penerapannya bersama Anda",
         ],
       },
       {
         label: "Harga",
         values: [
-          "Harga bulanan atau tahunan yang diumumkan",
+          "Harga bulanan atau tahunan, sesuai halaman Harga",
           "Biaya implementasi, lalu lisensi dan pemeliharaan",
         ],
       },
@@ -66,8 +66,8 @@ export const idEnterprisePage: EnterprisePage = {
     title: "Pekerjaan khusus dengan lingkup yang jelas sejak awal",
     items: [
       {
-        title: "Sambungan ke sistem Anda",
-        body: "Hubungkan Repskill dengan CRM, HR, atau alat laporan yang sudah Anda pakai. Kami memeriksa setiap sistem dulu, lalu memberi penawaran.",
+        title: "Integrasi dengan sistem Anda",
+        body: "Hubungkan Repskill dengan CRM, HR, atau aplikasi laporan yang sudah Anda pakai. Kami memeriksa setiap sistem dulu, lalu memberi penawaran.",
       },
       {
         title: "Alur kerja Anda sendiri",
@@ -95,7 +95,7 @@ export const idEnterprisePage: EnterprisePage = {
       },
       {
         title: "Pembuatan dan uji coba",
-        body: "Kami membuatnya, lalu menjalankannya dengan satu tim dan memperbaiki temuan mereka.",
+        body: "Kami membuatnya, mencobanya dengan satu tim, lalu memperbaiki yang mereka temukan.",
       },
       {
         title: "Penerapan dan pemeliharaan",
@@ -188,7 +188,7 @@ export const idEnterprisePage: EnterprisePage = {
         messageShort: "Ceritakan sedikit lebih lengkap.",
       },
       submit: "Kirim Pesan",
-      consent: "Dengan mengirim, Anda setuju dihubungi Repskill tentang permintaan ini.",
+      consent: "Dengan mengirim formulir ini, Anda setuju dihubungi Repskill tentang permintaan ini.",
       success: {
         title: "Terima kasih. Pesan Anda sudah terkirim.",
         body: "Tim kami akan membalas ke email kantor Anda.",

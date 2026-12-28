@@ -26,7 +26,7 @@ export const idHomePage = {
         lastWord: "mudah",
         rotatingWords: ["dibagikan", "diakses", "dipraktikkan", "diukur"],
       },
-      lead: "Tim Anda menjalani latihan percakapan sales nyata dengan pembeli AI, dalam Bahasa Indonesia atau Inggris, dan melihat yang perlu diperbaiki setelah setiap panggilan.",
+      lead: "Tim Anda berlatih percakapan sales dengan pembeli AI, dalam Bahasa Indonesia atau Inggris, lalu melihat apa yang perlu diperbaiki setelah setiap panggilan.",
       primary: idPrimaryCta,
       exploreLabel: "Kenali Repskill",
       personas: [
@@ -46,7 +46,7 @@ export const idHomePage = {
           label: "Kumpulkan",
           body: "Wawancarai sales terbaik Anda dengan suara atau unggah materi yang sudah ada. Manajer konten menyetujuinya sebelum dipakai siapa pun.",
           href: idHref(captureStep.href),
-          linkLabel: "Lihat Kumpulkan Pengetahuan",
+          linkLabel: "Lihat fitur Kumpulkan Pengetahuan",
           screens: [
             { label: "Wawancara AI", ...idScreens.interview },
             { label: "Persetujuan", ...idScreens.approval },
@@ -56,7 +56,7 @@ export const idHomePage = {
           label: "Pelajari",
           body: "Sales bertanya ke AI dan mendapat jawaban dari pengetahuan yang sudah Anda setujui, lengkap dengan sumbernya. Jalur Belajar menunjukkan apa yang harus dikuasai berikutnya.",
           href: idHref(learnStep.href),
-          linkLabel: "Lihat Pelajari Pengetahuan",
+          linkLabel: "Lihat fitur Pelajari Pengetahuan",
           screens: [
             { label: "Obrolan AI", ...idScreens.chat },
             { label: "Jalur Belajar", ...idScreens.path },
@@ -74,7 +74,7 @@ export const idHomePage = {
         },
         {
           label: "Bimbing",
-          body: "Unggah pertemuan nyata untuk melihat apa yang sudah bagus dan apa yang belum. Manajer melihat siapa yang sudah berlatih dan siapa yang membaik.",
+          body: "Unggah rekaman pertemuan nyata untuk melihat apa yang sudah bagus dan apa yang belum. Manajer melihat siapa yang sudah berlatih dan siapa yang makin berkembang.",
           href: idHref(coachStep.href),
           linkLabel: "Lihat Bimbingan",
           screens: [
@@ -86,7 +86,7 @@ export const idHomePage = {
     },
     problem: {
       eyebrow: "Masalahnya",
-      title: "Jarak antara sales terbaik dan yang lain membuat Anda kehilangan penjualan",
+      title: "Selisih kemampuan sales terbaik dan yang lain membuat Anda kehilangan penjualan",
       highlight: "kehilangan penjualan",
       lead: "Ajukan pertanyaan yang sama ke tiga sales Anda, dan jawabannya seperti dari tiga perusahaan berbeda.",
       customer: { label: "Pelanggan Anda", quote: "Harganya kemahalan." },
@@ -114,7 +114,7 @@ export const idHomePage = {
         },
       ],
       closing: {
-        text: "Menjual adalah keterampilan, dan Anda menjadi lebih baik dengan latihan, bukan dengan lebih banyak membaca.",
+        text: "Menjual adalah keterampilan. Yang membuatnya makin baik adalah latihan, bukan lebih banyak membaca.",
         highlight: "latihan",
       },
     },
@@ -154,7 +154,7 @@ export const idHomePage = {
             },
             {
               title: "Latihan bersifat pribadi",
-              body: "Secara bawaan, hanya sales itu sendiri yang bisa memutar rekaman latihannya, kecuali ia membagikan salinannya. Jika perusahaan Anda mengizinkan orang lain mendengarkan, sales diberi tahu sebelum panggilan dimulai.",
+              body: "Hanya sales itu sendiri yang bisa memutar rekaman latihannya, kecuali ia membagikan salinannya. Jika perusahaan Anda mengizinkan orang lain mendengarkan, sales diberi tahu sebelum panggilan dimulai.",
             },
           ],
         },
@@ -172,7 +172,7 @@ export const idHomePage = {
     },
     enterprise: {
       title: "Perlu Repskill yang disesuaikan dengan perusahaan Anda?",
-      body: "Kami mengerjakan kebutuhan khusus organisasi sales besar: sambungan ke sistem Anda, alur kerja Anda sendiri, dan penerapan yang kami jalankan bersama Anda.",
+      body: "Kami mengerjakan kebutuhan khusus organisasi sales besar: integrasi dengan sistem Anda, alur kerja Anda sendiri, dan penerapan yang kami jalankan bersama Anda.",
       cta: { label: "Lihat Enterprise", href: idHref("/enterprise/") },
     },
     faq: {
@@ -202,12 +202,12 @@ export const idHomePage = {
         {
           question: "Apakah manajer bisa mendengarkan panggilan latihan?",
           answer:
-            "Secara bawaan tidak. Manajer melihat penilaian dan transkrip, sedangkan rekamannya tetap di tangan sales kecuali ia membagikannya. Jika perusahaan Anda mengizinkannya, sales diberi tahu sebelum panggilan dimulai.",
+            "Tidak, kecuali perusahaan Anda mengizinkannya. Manajer melihat penilaian dan transkrip, sedangkan rekamannya tetap di tangan sales kecuali ia membagikannya. Kalau perusahaan mengizinkan, sales diberi tahu sebelum panggilan dimulai.",
         },
         {
           question: "Apakah Repskill bisa disesuaikan untuk perusahaan kami?",
           answer:
-            "Bisa. Organisasi yang lebih besar dapat meminta sambungan ke sistem mereka, alur kerja mereka sendiri, dan penerapan yang kami jalankan bersama. Lihat halaman Enterprise.",
+            "Bisa. Organisasi yang lebih besar dapat meminta integrasi dengan sistem mereka, alur kerja mereka sendiri, dan penerapan yang kami jalankan bersama. Lihat halaman Enterprise.",
         },
       ],
     },
@@ -215,7 +215,7 @@ export const idHomePage = {
       eyebrow: "Mulai",
       title: "Buat keahlian sales mudah dibagikan",
       highlight: "dibagikan",
-      body: "Lihat bagaimana Repskill membantu mengubah keahlian organisasi Anda menjadi kemampuan yang bisa dibangun seluruh tim sales.",
+      body: "Lihat bagaimana Repskill membantu mengubah keahlian organisasi Anda menjadi kemampuan yang dikuasai seluruh tim sales.",
       primary: idPrimaryCta,
       secondary: { label: "Lihat Harga", href: idHref("/pricing/") },
     },

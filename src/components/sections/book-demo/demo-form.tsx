@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Cal from "@calcom/embed-react";
+import Cal, { getCalApi } from "@calcom/embed-react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE_OUT } from "@/components/motion/reveal";
 import { ArrowRight } from "@/components/ui/button";
@@ -68,6 +68,52 @@ function interestedPlan(): string | undefined {
   return Object.hasOwn(PLAN_NAMES, plan) ? PLAN_NAMES[plan] : undefined;
 }
 
+/** Pilihan yang teksnya berbeda di tiap bahasa: di draf disimpan nomor urutnya, bukan teksnya. */
+const CHOICES = {
+  businessModel: "businessModel",
+  industry: "industry",
+  reps: "reps",
+  heardFrom: "source",
+} as const;
+const choiceFields = Object.keys(CHOICES) as (keyof typeof CHOICES)[];
+
+/** Isian disimpan di tab ini saja, supaya tidak hilang saat bahasa diganti (halaman dimuat ulang) atau halaman disegarkan. */
+const DRAFT_KEY = "book-demo-draft";
+type Draft = { step: number; values: Values; choices: Record<string, number> };
+
+function saveDraft(step: number, values: Values, team: BookDemoPage["form"]["team"]) {
+  const choices = Object.fromEntries(
+    choiceFields.map((field) => [field, team[CHOICES[field]].options.indexOf(values[field])]),
+  );
+  try {
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ step, values, choices } satisfies Draft));
+  } catch {
+    // Penyimpanan browser diblokir: formulir tetap jalan, hanya isiannya tidak ikut saat bahasa diganti
+  }
+}
+
+function readDraft(team: BookDemoPage["form"]["team"]): Pick<Draft, "step" | "values"> | null {
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null") as Draft | null;
+    if (!draft) return null;
+    const chosen = choiceFields.map((field) => [
+      field,
+      team[CHOICES[field]].options[draft.choices[field]] ?? "",
+    ]);
+    return { step: draft.step, values: { ...EMPTY, ...draft.values, ...Object.fromEntries(chosen) } };
+  } catch {
+    return null;
+  }
+}
+
+function clearDraft() {
+  try {
+    sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    // Penyimpanan browser diblokir: tidak ada draf yang perlu dihapus
+  }
+}
+
 /** Data lead sebagai teks datar untuk email. */
 function leadPayload(v: Values) {
   return {
@@ -116,6 +162,25 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
   useEffect(() => {
     if (done) showPanel();
   }, [done, showPanel]);
+
+  useEffect(() => {
+    const draft = readDraft(form.team);
+    if (!draft) return;
+    // Hanya bisa dibaca setelah halaman terpasang: HTML dari build tidak tahu isi penyimpanan browser
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setValues(draft.values);
+    setStep(draft.step);
+  }, [form.team]);
+
+  useEffect(() => {
+    if (done) clearDraft();
+    else if (values !== EMPTY) saveDraft(step, values, form.team);
+  }, [done, step, values, form.team]);
+
+  useEffect(() => {
+    if (step !== 2 || !booking.intro) return;
+    getCalApi().then((cal) => cal("ui", { hideEventTypeDetails: true }));
+  }, [step, booking.intro]);
 
   const set = <K extends Field>(field: K, value: Values[K]) => {
     setValues((v) => ({ ...v, [field]: value }));
@@ -181,7 +246,10 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
             >
               {step === 2 ? (
                 <div data-booking className="flex flex-col gap-6">
-                  <StepTitle ref={onStepTitle}>{form.steps[2]}</StepTitle>
+                  <div className="flex flex-col gap-2">
+                    <StepTitle ref={onStepTitle}>{form.steps[2]}</StepTitle>
+                    {booking.intro && <p className="text-brand-charcoal">{booking.intro.text}</p>}
+                  </div>
                   {/* Tinggi dipesan sejak awal: Cal.com kosong sampai skripnya dimuat, dan posisi panel dihitung sebelum itu */}
                   <div className="min-h-[560px]">
                     <Cal
@@ -191,6 +259,7 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
                         email: leadPayload(values).email,
                         layout: "month_view",
                         theme: "light",
+                        ...(booking.intro && { "cal.tz": booking.intro.timeZone }),
                       }}
                       className="w-full"
                     />

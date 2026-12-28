@@ -6,6 +6,7 @@ import captureGaps from "@/assets/images/app/id/capture-gaps.webp";
 import captureInterview from "@/assets/images/app/id/capture-interview.webp";
 import captureInterviewPhone from "@/assets/images/app/id/capture-interview-phone.webp";
 import captureUpload from "@/assets/images/app/id/capture-upload.webp";
+import captureUploadPhone from "@/assets/images/app/id/capture-upload-phone.webp";
 import learnChat from "@/assets/images/app/id/learn-chat.webp";
 import learnChatPhone from "@/assets/images/app/id/learn-chat-phone.webp";
 import learnKnowledge from "@/assets/images/app/id/learn-knowledge.webp";
@@ -52,7 +53,7 @@ const alts: Record<keyof typeof screens, string> = {
   aiRep:
     "Panggilan suara langsung di Repskill: Anda berperan sebagai pelanggan, dan AI berperan sebagai sales andal yang menjawab keberatan harga.",
   scenarioStart:
-    "Scenario Studio di Repskill: berperan sebagai penjual menghadapi pelanggan AI, atau sebagai pelanggan yang menantang AI.",
+    "Scenario Studio di Repskill: berperan sebagai penjual menghadapi pembeli AI, atau sebagai pelanggan yang menantang AI.",
   scenarioCreate:
     "Membuat skenario di Repskill: pertemuannya dijelaskan dalam beberapa kalimat singkat, dan AI siap mengisi langkah-langkahnya.",
   scenarioReady:
@@ -72,7 +73,7 @@ const alts: Record<keyof typeof screens, string> = {
 const images: Record<keyof typeof screens, Pick<AppScreenData, "image" | "phone">> = {
   interview: { image: captureInterview, phone: captureInterviewPhone },
   interviewTypes: { image: captureExtraction },
-  upload: { image: captureUpload },
+  upload: { image: captureUpload, phone: captureUploadPhone },
   approval: { image: captureApproval, phone: captureApprovalPhone },
   unanswered: { image: captureGaps },
   knowledge: { image: learnKnowledge, phone: learnKnowledgePhone },

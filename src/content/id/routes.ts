@@ -8,6 +8,9 @@ export type IdPage = { href: string; label: string; question: string; english: s
 
 export const idHome = { href: "/id/", label: "Beranda" };
 
+/** Halaman 404 di bawah `/id/` (`src/app/id/tidak-ditemukan/`) */
+const idNotFound = "/id/tidak-ditemukan/";
+
 /**
  * Halaman yang hanya ada dalam Bahasa Indonesia: satu daftar untuk footer, kartu "Baca juga", breadcrumb, dan sitemap.
  * `english` = halaman Inggris yang paling dekat, dipakai tautan ganti bahasa.
@@ -40,6 +43,7 @@ export function otherLanguageHref(pathname: string): string {
   const path = pathname.replace(/\/*$/, "/");
   if (!path.startsWith("/id/"))
     return /^\/(success-stories|_not-found)\//.test(path) ? idHome.href : idHref(path);
+  if (path === idNotFound) return "/";
   const idOnly = Object.values(idPages).find((page) => page.href === path);
   return idOnly?.english ?? path.slice("/id".length);
 }

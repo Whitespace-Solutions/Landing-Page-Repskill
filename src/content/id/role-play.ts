@@ -1,11 +1,10 @@
 /** Konten `/id/ai-role-play-sales/`. */
-import practiceReview from "@/assets/images/app/id/practice-review.webp";
-import practiceScenario from "@/assets/images/app/id/practice-scenario.webp";
 import learnPortrait from "@/assets/images/cta/learn-portrait.webp";
 import practicePortrait from "@/assets/images/cta/practice-portrait.webp";
 import type { CtaData, FaqData, FeatureBlockData, PageHeroData } from "../types";
 import { idPrimaryCta } from "./navigation";
 import { idHref, idPages } from "./routes";
+import { idScreens } from "./screens";
 import { whatIsRepskill } from "./site";
 import type { NumberedStepsData, Topics } from "./types";
 
@@ -27,7 +26,7 @@ export const idRolePlayPage = {
       image: practicePortrait,
       quote: {
         badge: "AI",
-        kicker: "PELANGGAN AI",
+        kicker: "PEMBELI AI",
         role: "Perpanjangan kontrak · pernah kecewa",
         parts: [
           { text: "Tahun lalu kiriman tim Anda terlambat. " },
@@ -58,7 +57,7 @@ export const idRolePlayPage = {
       },
       {
         title: "Bicara langsung",
-        body: "Sales berbicara dengan suara. Pelanggan AI menyanggah seperti pembeli sungguhan dan tetap pada perannya.",
+        body: "Sales berbicara dengan suara. Pembeli AI menyanggah seperti pembeli sungguhan dan tetap pada perannya.",
       },
       {
         title: "Lihat hasilnya",
@@ -80,8 +79,8 @@ export const idRolePlayPage = {
       steps: [
         {
           label: "Mulai latihan",
-          image: practiceScenario,
-          alt: "Scenario Studio di Repskill: pilihan untuk menjual kepada pelanggan AI, atau berperan sebagai pelanggan dan menguji AI sebagai sales.",
+          ...idScreens.scenarioStart,
+          alt: "Scenario Studio di Repskill: pilihan untuk menjual kepada pembeli AI, atau berperan sebagai pelanggan dan menguji AI sebagai sales.",
         },
       ],
     },
@@ -101,7 +100,7 @@ export const idRolePlayPage = {
       steps: [
         {
           label: "Hasil latihan",
-          image: practiceReview,
+          ...idScreens.practiceReview,
           alt: "Hasil latihan di Repskill: 4 dari 8 kriteria terpenuhi, yang perlu diperbaiki lebih dulu, dan waktu kejadiannya dalam percakapan.",
         },
       ],
@@ -112,7 +111,7 @@ export const idRolePlayPage = {
     title: "Seperti apa percakapannya?",
     body: "Potongan ini adalah contoh yang kami tulis untuk halaman ini, bukan rekaman pelanggan. Orang dan situasinya fiktif.",
     points: [
-      "Pelanggan AI membuka dengan keberatan soal anggaran",
+      "Pembeli AI membuka dengan keberatan soal anggaran",
       "Sales bertanya dulu sebelum membahas harga",
       "Percakapan berakhir dengan waktu yang disepakati",
     ],
@@ -124,7 +123,7 @@ export const idRolePlayPage = {
       messages: [
         {
           side: "left",
-          label: "PELANGGAN AI",
+          label: "PEMBELI AI",
           text: "Anggaran kami dipotong tahun ini, Bu. Saya belum yakin bisa lanjut dengan paket yang sama.",
         },
         {
@@ -134,7 +133,7 @@ export const idRolePlayPage = {
         },
         {
           side: "left",
-          label: "PELANGGAN AI",
+          label: "PEMBELI AI",
           text: "Pelatihan untuk karyawan baru. Itu yang selalu ditanyakan direktur saya.",
         },
         {
@@ -155,15 +154,15 @@ export const idRolePlayPage = {
     items: [
       {
         title: "AI mengenal materi Anda",
-        body: "Pelanggan AI memakai materi perusahaan yang sudah disetujui, tetapi tidak mengetahui aturan penilaiannya.",
+        body: "Pembeli AI memakai materi perusahaan yang sudah disetujui, tetapi tidak mengetahui aturan penilaiannya.",
       },
       {
         title: "Sapaannya wajar",
-        body: "Pelanggan AI berbicara dalam Bahasa Indonesia yang wajar dan dapat menyapa sales Anda dengan Pak atau Bu.",
+        body: "Pembeli AI berbicara dalam Bahasa Indonesia yang wajar dan dapat menyapa sales Anda dengan Pak atau Bu.",
       },
       {
         title: "Rekamannya pribadi",
-        body: "Secara bawaan hanya sales itu sendiri yang bisa memutar rekamannya. Perusahaan dapat mengizinkan atasan mendengarkan, dan sales diberi tahu sebelum panggilan dimulai.",
+        body: "Awalnya hanya sales itu sendiri yang bisa memutar rekamannya. Perusahaan dapat mengizinkan atasan mendengarkan, dan sales diberi tahu sebelum panggilan dimulai.",
       },
       {
         title: "Skenario bisa dipakai bersama",
@@ -179,7 +178,7 @@ export const idRolePlayPage = {
       {
         question: "Apakah latihannya dengan suara atau teks?",
         answer:
-          "Dengan suara. Sales berbicara langsung dengan pelanggan AI, seperti menelepon, bukan menjawab kuis tertulis.",
+          "Dengan suara. Sales berbicara langsung dengan pembeli AI, seperti menelepon, bukan menjawab kuis tertulis.",
       },
       {
         question: "Siapa yang bisa melihat hasil latihan?",

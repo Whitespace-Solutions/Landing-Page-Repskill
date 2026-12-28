@@ -16,9 +16,8 @@ export default async function IdPricingPage() {
   // Sama dengan `/pricing/`: harga masuk ke HTML saat build, lalu browser menggantinya dengan yang terbaru
   const built = await fetchPublicPricing(AbortSignal.timeout(10_000));
   if (built.status === "ready") {
-    const known: Record<string, string> = page.plans.copy.features;
     const missing = built.pricing.plans.flatMap((plan) =>
-      plan.features.filter((line, i) => !plan.featuresId?.[i]?.trim() && !known[line]),
+      plan.features.filter((_, i) => !plan.featuresId?.[i]?.trim()),
     );
     if (missing.length > 0) console.warn("Harga (id): fitur tanpa terjemahan, tampil apa adanya:", missing);
   } else {

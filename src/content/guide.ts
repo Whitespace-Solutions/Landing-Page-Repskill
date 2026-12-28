@@ -432,6 +432,13 @@ const guidePage = {
   empty: "No articles match your search. Try a different term, or tell us what's missing.",
 };
 
+const sameWords = [
+  ["password", "reset password", "forgot password"],
+  ["sign in", "log in", "login"],
+  ["role play", "role plays", "roleplay"],
+  ["upload", "uploads", "file", "document"],
+];
+
 const featureRequest = {
   slug: "feature-request",
   label: "Request a Feature",
@@ -472,6 +479,8 @@ export type GuideContent = {
   home: string;
   page: typeof guidePage;
   guides: Guide[];
+  /** Kata yang berarti sama: artikel yang memuat salah satunya ikut ketemu lewat kata lainnya */
+  sameWords: string[][];
   featureRequest: typeof featureRequest & { href: string };
   /** Semua artikel berurutan (Admin lalu User), untuk pencarian dan tombol Previous/Next */
   entries: GuideEntry[];
@@ -487,6 +496,7 @@ export function buildGuide(text: {
   home: string;
   page: typeof guidePage;
   guides: Guide[];
+  sameWords: string[][];
   featureRequest: typeof featureRequest;
 }): GuideContent {
   return {
@@ -505,7 +515,13 @@ export function buildGuide(text: {
   };
 }
 
-export const englishGuide = buildGuide({ home: "/guide/", page: guidePage, guides, featureRequest });
+export const englishGuide = buildGuide({
+  home: "/guide/",
+  page: guidePage,
+  guides,
+  sameWords,
+  featureRequest,
+});
 
 /** Teks polos sebuah artikel (tanpa `**`), untuk pencarian dan meta description. */
 export const articlePlainText = (article: GuideArticle) =>

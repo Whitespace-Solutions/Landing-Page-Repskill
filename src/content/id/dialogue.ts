@@ -187,8 +187,8 @@ export const idDialoguePage = {
   } satisfies FaqData,
   cta: {
     eyebrow: "Latihan dengan AI",
-    title: "Latih percakapan ini dengan pelanggan AI",
-    highlight: "pelanggan AI",
+    title: "Latih percakapan ini dengan pembeli AI",
+    highlight: "pembeli AI",
     body: "Di Repskill, AI berperan sebagai pembeli yang menyanggah dengan suara, lalu setiap panggilan yang dipimpin sales Anda dinilai.",
     primary: { label: "Lihat Cara Kerjanya", href: idPages.rolePlay.href },
     secondary: idPrimaryCta,

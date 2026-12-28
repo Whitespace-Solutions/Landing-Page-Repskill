@@ -181,10 +181,8 @@ export function buildPlanColumns(
       savings,
       features: [
         fill(words.credits, { credits: count(plan.credits) }),
-        // `copy.features` hanya ada di halaman Indonesia: teks Super Admin dulu, lalu terjemahan situs, lalu bahasa Inggris
-        ...plan.features.map((line, i) =>
-          copy.features ? plan.featuresId?.[i]?.trim() || (copy.features[line] ?? line) : line,
-        ),
+        // Situs ini tidak menyimpan terjemahan sendiri: teks kedua membuat kartu berganti tulisan setelah harga dimuat
+        ...plan.features.map((line, i) => (copy.indonesian && plan.featuresId?.[i]?.trim()) || line),
       ],
       cta: { label: words.cta, href: `${copy.href}?plan=${plan.id}` },
     };

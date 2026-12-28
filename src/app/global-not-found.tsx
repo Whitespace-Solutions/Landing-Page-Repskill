@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { RootDocument, rootMetadata } from "@/components/layout/root-document";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { ButtonLink } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { NotFound } from "@/components/sections/shared/not-found";
 import { siteConfig } from "@/config/site";
 
 // Halaman ini tidak memakai layout mana pun (layout akarnya lebih dari satu), jadi judulnya ditulis lengkap di sini
@@ -15,16 +13,11 @@ export default function GlobalNotFound() {
     <RootDocument locale="en">
       <SiteHeader />
       <main>
-        <Container className="flex min-h-[60vh] flex-col items-start justify-center gap-6 py-24">
-          <Eyebrow>404</Eyebrow>
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">This page doesn&apos;t exist</h1>
-          <p className="max-w-xl text-lg text-brand-charcoal">
-            Check the address for a typo, or start again from the home page.
-          </p>
-          <ButtonLink href="/" size="lg" withArrow>
-            Back to home
-          </ButtonLink>
-        </Container>
+        <NotFound
+          title="This page doesn't exist"
+          lead="Check the address for a typo, or start again from the home page."
+          home={{ label: "Back to home", href: "/" }}
+        />
       </main>
       <SiteFooter />
     </RootDocument>

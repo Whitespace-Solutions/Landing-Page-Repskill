@@ -2,6 +2,16 @@ import { contactEmail } from "@/config/site";
 
 /** Konten halaman Book Demo. Formulir 3 langkah (data diri → tim → pilih jadwal) adalah fokus visual utama halaman. */
 
+type BookingText = {
+  calLink: string;
+  skip: string;
+  /**
+   * Pengantar sendiri di atas kalender: judul dan penjelasan Cal.com (Bahasa Inggris) disembunyikan, dan jamnya dikunci ke
+   * `timeZone`. Cal.com belum punya tampilan Bahasa Indonesia.
+   */
+  intro?: { text: string; timeZone: string };
+};
+
 export const bookDemoPage = {
   metadata: {
     title: "Book a Demo",
@@ -59,6 +69,7 @@ export const bookDemoPage = {
         label: "How did you hear about us?",
         options: [
           "Google search",
+          "ChatGPT, Gemini, or another AI tool",
           "LinkedIn",
           "Instagram",
           "Friend or colleague",
@@ -96,7 +107,7 @@ export const bookDemoPage = {
   booking: {
     calLink: "repskill-demo/30min",
     skip: "Skip for now, contact me by email",
-  },
+  } as BookingText,
 };
 
 /** Isi halaman Book Demo dalam satu bahasa. Versi Bahasa Indonesia: `src/content/id/book-demo.ts`. */

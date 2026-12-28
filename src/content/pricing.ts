@@ -66,8 +66,8 @@ export type PricingCopy = {
   addOn: { title: string; body: string; rate: string; unit: string };
   /** Pemisah ribuan untuk jumlah credits */
   thousands: "," | ".";
-  /** Terjemahan daftar fitur dari Super Admin (yang ditulis dalam Bahasa Inggris); yang tidak terdaftar tampil apa adanya */
-  features?: Record<string, string>;
+  /** Baris fitur memakai teks Indonesia dari Super Admin; yang belum diisi di sana tampil dalam Bahasa Inggris */
+  indonesian?: true;
   href: string;
 };
 

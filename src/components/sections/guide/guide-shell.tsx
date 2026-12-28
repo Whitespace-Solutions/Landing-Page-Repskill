@@ -13,6 +13,13 @@ import { cn } from "@/lib/cn";
 
 const trimSlash = (path: string) => path.replace(/\/+$/, "") || "/";
 
+/** Menambahkan padanan setiap kata yang muncul di teks, sebagai kata utuh ("masuk" bukan "termasuk"). */
+const withSameWords = (text: string, sameWords: string[][]) =>
+  [
+    text,
+    ...sameWords.filter((group) => group.some((word) => new RegExp(`\\b${word}\\b`).test(text))).flat(),
+  ].join(" ");
+
 /**
  * Kerangka Help Center: hero + pencarian, area konten, dan sidebar daftar artikel (di artikel dan halaman Request a Feature).
  * Saat pencarian terisi, area konten diganti hasil pencarian. Dipasang lewat `EnglishGuideShell` / `IdGuideShell`,
@@ -32,22 +39,28 @@ export function GuideShell({ content, children }: { content: GuideContent; child
   const mobileNavOpen = navOpenOn === pathname;
   const setMobileNavOpen = (open: boolean) => setNavOpenOn(open ? pathname : null);
 
-  const q = query.trim().toLowerCase();
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean).join(" ");
   // Teks yang dicari per artikel, disiapkan sekali
   const searchIndex = useMemo(
     () =>
       entries.map((entry) => ({
         entry,
-        haystack: [entry.article.title, entry.section.title, articlePlainText(entry.article)]
-          .join(" ")
-          .toLowerCase(),
+        haystack: withSameWords(
+          [entry.article.title, entry.section.title, articlePlainText(entry.article)].join(" ").toLowerCase(),
+          content.sameWords,
+        ),
       })),
-    [entries],
+    [entries, content.sameWords],
   );
-  const results = useMemo(
-    () => (q ? searchIndex.filter((s) => s.haystack.includes(q)).map((s) => s.entry) : []),
-    [q, searchIndex],
-  );
+  // Kalimat utuh dulu; kalau tidak ada, artikel yang memuat semua katanya
+  const results = useMemo(() => {
+    if (!words) return [];
+    const phrase = searchIndex.filter((s) => s.haystack.includes(words));
+    const found = phrase.length
+      ? phrase
+      : searchIndex.filter((s) => words.split(" ").every((word) => s.haystack.includes(word)));
+    return found.map((s) => s.entry);
+  }, [words, searchIndex]);
 
   const onNavigate = () => {
     setQuery("");
@@ -124,7 +137,7 @@ export function GuideShell({ content, children }: { content: GuideContent; child
         )}
 
         <div className="min-w-0">
-          {q ? (
+          {words ? (
             <SearchResults content={content} query={query} results={results} onNavigate={onNavigate} />
           ) : (
             children
