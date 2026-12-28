@@ -5,9 +5,11 @@ import { contactEmail } from "@/config/site";
 type BookingText = {
   calLink: string;
   skip: string;
+  /** Setelah jadwal terpesan. `step` = nama langkah 3 yang baru, `{time}` = tanggal dan jamnya */
+  booked: { step: string; title: string; text: string };
   /**
-   * Pengantar sendiri di atas kalender: judul dan penjelasan Cal.com (Bahasa Inggris) disembunyikan, dan jamnya dikunci ke
-   * `timeZone`. Cal.com belum punya tampilan Bahasa Indonesia.
+   * Pengantar sendiri di atas kalender, yang dibuka di zona `timeZone` (pengunjung bisa menggantinya di Cal.com). Judul dan penjelasan Cal.com (Bahasa Inggris, diatur
+   * di Cal.com) tetap tampil: tanpa itu tanggal dan jam yang dipilih ikut hilang di layar terakhir.
    */
   intro?: { text: string; timeZone: string };
 };
@@ -107,6 +109,11 @@ export const bookDemoPage = {
   booking: {
     calLink: "repskill-demo/30min",
     skip: "Skip for now, contact me by email",
+    booked: {
+      step: "Done",
+      title: "Your demo is booked",
+      text: "{time}. The invitation has been sent to your email.",
+    },
   } as BookingText,
 };
 

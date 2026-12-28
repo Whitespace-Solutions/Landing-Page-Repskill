@@ -97,7 +97,7 @@ Foto orang di situasi kerja (tim sales, coaching), pencahayaan natural, tanpa fi
   Isi layar mengikuti satu cerita (keberatan harga: "your price is too high") supaya hubungan antar fitur terbaca.
 - **Screenshot satu kartu/panel aplikasi** (mis. panel review Content Manager): potong tepat di dalam border kartunya,
   tanpa latar abu aplikasi dan tanpa border kartu itu sendiri, supaya bingkai `screenshot` situs jadi satu-satunya border.
-  Tutup scrollbar aplikasi dengan warna latar kartu.
+  Tutup scrollbar aplikasi dengan warna latar kartu. Bingkainya 16:10 (`AppScreen`), persegi di ponsel.
 - **Layar penuh:** semua mockup `screenshot` dan `tour` bisa dibuka layar penuh (`ExpandableMedia`).
 - Static export tidak mengoptimasi gambar: perkecil dulu ke ±2× ukuran tampil (foto hero: lebar 340px, <150 KB).
 - `alt` deskriptif untuk foto yang membawa informasi; `alt=""` bila dekoratif (seperti di ilustrasi hero yang seluruhnya

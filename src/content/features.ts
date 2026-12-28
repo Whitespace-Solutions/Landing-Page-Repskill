@@ -238,7 +238,7 @@ export const capturePage: FeaturePage = {
       points: [
         "Approve, or send back with a written reason",
         "Unanswered chat questions become content requests",
-        "AI flags conflicting and outdated content",
+        "AI flags articles that contradict each other",
         "Merge duplicates and keep the originals",
       ],
       visual: {

@@ -4,8 +4,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { HexOutline } from "@/components/ui/wireframe";
 import type { MockupData, Status } from "@/content/types";
 import { cn } from "@/lib/cn";
-import { ExpandableMedia } from "./expandable-media";
-import { ProductTour } from "./product-tour";
+import { AppScreen, ProductTour } from "./product-tour";
 
 /**
  * Ilustrasi mockup UI produk, dirender dari data konten (`MockupData`).
@@ -36,7 +35,7 @@ export function Mockup({ data }: { data: MockupData }) {
     case "tour":
       return <ProductTour steps={data.steps} />;
     case "screenshot":
-      return <ScreenshotMockup {...data} />;
+      return <AppScreen image={data.image} phone={data.phone} alt={data.alt} />;
     case "token-usage":
       return <TokenUsageMockup {...data} />;
   }
@@ -91,32 +90,6 @@ function TokenUsageMockup({ title, meta, items, action }: Extract<MockupData, { 
         </span>
       )}
     </div>
-  );
-}
-
-/** Screenshot produk dalam bingkai yang sama dengan `ProductTour`; bisa dibuka layar penuh. */
-function ScreenshotMockup({ image, alt }: Extract<MockupData, { type: "screenshot" }>) {
-  return (
-    <ExpandableMedia
-      label={alt}
-      expanded={
-        <Image
-          src={image}
-          alt={alt}
-          sizes="100vw"
-          className="h-auto max-h-full w-auto max-w-full rounded-card bg-white object-contain shadow-pop"
-        />
-      }
-    >
-      <div className="overflow-hidden rounded-card border border-line bg-white shadow-float">
-        <Image
-          src={image}
-          alt={alt}
-          className="block h-auto w-full"
-          sizes="(min-width: 1024px) 700px, 100vw"
-        />
-      </div>
-    </ExpandableMedia>
   );
 }
 

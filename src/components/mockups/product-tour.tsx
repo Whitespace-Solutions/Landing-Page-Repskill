@@ -11,7 +11,10 @@ import { ExpandableMedia } from "./expandable-media";
 
 const STEP_MS = 6000;
 
-const words = { en: { pause: "Stop the slideshow" }, id: { pause: "Hentikan pergantian gambar" } };
+const words = {
+  en: { pause: "Pause the slideshow", play: "Play the slideshow" },
+  id: { pause: "Jeda pergantian gambar", play: "Putar gambar bergantian" },
+};
 
 /** Tur hanya maju sendiri di layar lebar dengan mouse. Di ponsel dan tablet gambar yang berganti sendiri mengganggu (Baymard, NN/g). */
 const AUTO_MEDIA = "(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)";
@@ -22,8 +25,11 @@ const watchAuto = (onChange: () => void) => {
 };
 
 /**
- * Langkah tur yang maju sendiri saat terlihat di layar (`AUTO_MEDIA`), satu putaran saja. Berhenti begitu pengunjung memilih
- * langkah atau menekan tombol jeda, dan menunggu selama kursor atau fokus keyboard ada di `hold`.
+ * Langkah tur yang maju sendiri saat terlihat di layar (`AUTO_MEDIA`).
+ * - `once`: awalnya, satu putaran saja, dan menunggu selama kursor atau fokus keyboard ada di `hold`.
+ * - `paused`: sesudah satu putaran, atau begitu pengunjung memilih langkah atau menekan tombol jeda.
+ * - `playing`: pengunjung menekan tombol putar. Terus berputar walau kursor atau fokus tombol masih di sana, sampai dijeda
+ *   lagi atau fokus pindah ke isi tur (yang sedang difokus akan hilang bila gambarnya berganti).
  */
 export function useTour(count: number) {
   const ref = useRef<HTMLDivElement>(null);
@@ -34,33 +40,45 @@ export function useTour(count: number) {
     () => false,
   );
   const [index, setIndex] = useState(0);
-  const [touring, setTouring] = useState(true);
+  const [mode, setMode] = useState<"once" | "paused" | "playing">("once");
   const [held, setHeld] = useState(false);
-  const auto = touring && mayAuto && count > 1;
-  const running = auto && inView && !held;
+  const auto = mayAuto && count > 1;
+  const running = auto && inView && (mode === "playing" || (mode === "once" && !held));
+  const next = (index + 1) % count;
 
   useEffect(() => {
     if (!running) return;
     const id = setTimeout(() => {
-      if (index === count - 1) setTouring(false);
-      setIndex((index + 1) % count);
+      if (mode === "once" && next === 0) setMode("paused");
+      setIndex(next);
     }, STEP_MS);
     return () => clearTimeout(id);
-  }, [running, count, index]);
+  }, [running, mode, next]);
 
   const select = (i: number) => {
-    setTouring(false);
+    setMode("paused");
     setIndex(i);
+  };
+  const pause = () => setMode("paused");
+  const paused = mode === "paused";
+  /** Putar langsung pindah ke gambar berikutnya, supaya terlihat bahwa tombolnya bekerja. */
+  const toggle = () => {
+    if (!paused) return pause();
+    setMode("playing");
+    setIndex(next);
   };
   /** Dipasang di seluruh tur (teks dan gambar): tur menunggu selama orang sedang membaca atau fokus keyboard ada di dalamnya. */
   const hold = {
     // Gerakan, bukan `enter`: halaman yang di-scroll di bawah kursor yang diam tidak menghentikan tur.
     onPointerMove: (e: React.PointerEvent) => e.pointerType === "mouse" && setHeld(true),
     onPointerLeave: () => setHeld(false),
-    onFocus: () => setHeld(true),
+    onFocus: (e: React.FocusEvent) => {
+      setHeld(true);
+      if (mode === "playing" && !(e.target as Element).closest("[data-tour-toggle]")) pause();
+    },
     onBlur: () => setHeld(false),
   };
-  return { ref, index, select, hold, auto, pause: () => setTouring(false) };
+  return { ref, index, next, select, hold, auto, paused, pause, toggle };
 }
 
 /** Di bawah lebar ini dipakai gambar ponsel persegi. */
@@ -140,17 +158,52 @@ type TourButtonsProps = {
   /** Tombol yang aktif, dihitung dari `labels` */
   index: number;
   onSelect: (i: number) => void;
-  /** Tur masih maju sendiri: tombol jeda tampil */
+  /** Tur boleh maju sendiri di perangkat ini: tombol jeda/putar tampil */
   auto: boolean;
-  onPause: () => void;
+  paused: boolean;
+  onToggle: () => void;
   className?: string;
 };
 
-/** Tombol pemilih gambar di bawah layar aplikasi, dengan tombol jeda selama tur maju sendiri (WCAG 2.2.2). */
-export function TourButtons({ labels, index, onSelect, auto, onPause, className }: TourButtonsProps) {
+/** Tombol pemilih gambar di bawah layar aplikasi, dengan satu tombol jeda/putar bila tur boleh maju sendiri (WCAG 2.2.2). */
+export function TourButtons({
+  labels,
+  index,
+  onSelect,
+  auto,
+  paused,
+  onToggle,
+  className,
+}: TourButtonsProps) {
   const text = words[useLocale()];
+  const action = paused ? text.play : text.pause;
   return (
     <div className={cn("flex flex-wrap items-center gap-2", className)}>
+      {/* Paling kiri: tempatnya tetap walau tombol di sebelahnya berganti */}
+      {auto && (
+        <button
+          type="button"
+          data-tour-toggle
+          onClick={onToggle}
+          aria-label={action}
+          title={action}
+          className="flex size-11 items-center justify-center rounded-button text-brand-charcoal transition-colors hover:bg-brand-grey/5 hover:text-brand-grey"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden
+          >
+            <path d={paused ? "M8 5l11 7-11 7z" : "M8 5v14M16 5v14"} />
+          </svg>
+        </button>
+      )}
       {labels.map((label, i) => (
         <button
           key={label}
@@ -167,46 +220,25 @@ export function TourButtons({ labels, index, onSelect, auto, onPause, className 
           {label}
         </button>
       ))}
-      {auto && (
-        <button
-          type="button"
-          onClick={onPause}
-          aria-label={text.pause}
-          title={text.pause}
-          className="flex size-11 items-center justify-center rounded-button text-brand-charcoal transition-colors hover:bg-brand-grey/5 hover:text-brand-grey"
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            aria-hidden
-          >
-            <path d="M8 5v14M16 5v14" />
-          </svg>
-        </button>
-      )}
     </div>
   );
 }
 
 /** Layar aplikasi + tombol langkah di bawahnya (dipakai di tiap blok halaman fitur). */
 export function ProductTour({ steps }: { steps: TourStep[] }) {
-  const { ref, index, select, hold, auto, pause } = useTour(steps.length);
+  const { ref, index, next, select, hold, auto, paused, pause, toggle } = useTour(steps.length);
 
   return (
     <div ref={ref} {...hold} className="flex flex-col gap-3">
-      <AppScreen {...steps[index]} next={auto ? steps[index + 1] : undefined} onOpen={pause} />
+      <AppScreen {...steps[index]} next={auto ? steps[next] : undefined} onOpen={pause} />
       {steps.length > 1 && (
         <TourButtons
           labels={steps.map((s) => s.label)}
           index={index}
           onSelect={select}
           auto={auto}
-          onPause={pause}
+          paused={paused}
+          onToggle={toggle}
           className="px-1 pb-1"
         />
       )}

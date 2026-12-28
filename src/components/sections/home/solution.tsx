@@ -23,7 +23,7 @@ export function Solution(props: Partial<typeof solutionSection>) {
   const { tour, sampleNote, ...header } = { ...solutionSection, ...props };
   // Satu urutan rata: langkah 1 layar 1, langkah 1 layar 2, langkah 2 layar 1, …
   const frames = tour.flatMap((item, step) => item.screens.map((screen, shot) => ({ step, shot, screen })));
-  const { ref, index: frame, select, hold, auto, pause } = useTour(frames.length);
+  const { ref, index: frame, next, select, hold, auto, paused, pause, toggle } = useTour(frames.length);
   const { step: index, shot, screen } = frames[frame];
   const firstFrame = (step: number) => frames.findIndex((f) => f.step === step);
 
@@ -78,14 +78,15 @@ export function Solution(props: Partial<typeof solutionSection>) {
           </div>
 
           <div className="flex min-w-0 flex-col gap-3 max-lg:order-2 max-lg:col-span-4">
-            <AppScreen {...screen} next={auto ? frames[frame + 1]?.screen : undefined} onOpen={pause} />
+            <AppScreen {...screen} next={auto ? frames[next].screen : undefined} onOpen={pause} />
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
               <TourButtons
                 labels={tour[index].screens.map((s) => s.label)}
                 index={shot}
                 onSelect={(i) => select(firstFrame(index) + i)}
                 auto={auto}
-                onPause={pause}
+                paused={paused}
+                onToggle={toggle}
               />
               <p className="text-caption text-brand-charcoal max-xl:basis-full">{sampleNote}</p>
             </div>

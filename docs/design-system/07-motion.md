@@ -76,8 +76,10 @@ animasi khusus, misalnya visual hero.
   motion" aktif.
 - **Tur layar aplikasi (`useTour`: How it works di Home, halaman fitur):** maju sendiri setiap 6 dtk, satu putaran saja, dan
   hanya di layar `lg`+ dengan mouse. Menunggu selama kursor atau fokus keyboard ada di tur; berhenti saat pengunjung memilih
-  layar, membuka layar penuh, atau menekan tombol jeda. Di ponsel dan tablet gambar tidak pernah berganti sendiri: orang menekan sambil membaca, jadi
-  gambar yang pindah membuat salah tekan (Baymard, NN/g). Mati saat "reduce motion".
+  layar, membuka layar penuh, atau menekan tombol jeda. Satu tombol yang sama bergantian jeda dan putar: putar langsung pindah
+  ke gambar berikutnya, lalu terus berputar (juga saat kursor masih di tur) sampai dijeda lagi atau fokus keyboard pindah ke
+  isi tur. Di ponsel dan tablet gambar tidak pernah berganti sendiri: orang menekan sambil membaca, jadi gambar yang pindah
+  membuat salah tekan (Baymard, NN/g). Mati saat "reduce motion".
 - **Ikon beranimasi (`<DuoIcon animated />`, The Problem di Home):** loop CSS halus hanya di bagian aksen oranye,
   terinspirasi ikon industri web Whitespace. `ramp`: dua butir pasir jatuh bergantian (1,6 dtk) + tumpukan pasir berdenyut
   (3,2 dtk). `pitch`: tiga bar naik-turun seperti equalizer (1,8 dtk, jeda -0,6 / -1,2 dtk, via `stroke-dashoffset` +
