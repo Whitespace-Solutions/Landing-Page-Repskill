@@ -44,9 +44,9 @@ export const bookDemoPage = {
     },
     team: {
       title: "About your team",
-      businessModel: {
-        label: "Business model",
-        options: ["B2B", "B2C", "Both B2B and B2C"],
+      customerType: {
+        label: "Who are your customers, mostly?",
+        options: ["Corporate (large companies)", "Business (small and medium companies)", "Individual"],
       },
       industry: {
         label: "Industry",
@@ -85,7 +85,7 @@ export const bookDemoPage = {
       firstName: "Please enter your first name.",
       lastName: "Please enter your last name.",
       company: "Please enter your company.",
-      businessModel: "Please choose your business model.",
+      customerType: "Please choose who your customers are.",
       industry: "Please choose your industry.",
       reps: "Please choose the size of your team.",
     },

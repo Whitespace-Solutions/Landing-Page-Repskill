@@ -126,7 +126,7 @@ function StepTag({ href, dark, children }: { href?: string; dark: boolean; child
   const className = cn(
     "self-start rounded-lg border px-3 py-2 text-[13.5px] font-semibold transition-colors",
     dark ? "border-white/15 bg-white/10 text-white" : "border-line bg-white text-brand-charcoal",
-    href && (dark ? "hover:bg-white/20" : "hover:border-brand-orange hover:text-brand-orange"),
+    href && (dark ? "hover:bg-white/20" : "hover:border-brand-orange hover:text-brand-orange-deep"),
   );
   return href ? (
     <Link href={href} className={className}>

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE_OUT } from "@/components/motion/reveal";
-import { ArrowRight } from "@/components/ui/button";
+import { ArrowRight, primaryButton } from "@/components/ui/button";
 import { FormError, FormSuccess, SelectField, showErrors, TextField } from "@/components/ui/form-field";
 import { bookDemoPage, type BookDemoPage } from "@/content/book-demo";
 import { cn } from "@/lib/cn";
@@ -20,7 +20,7 @@ type Values = {
   firstName: string;
   lastName: string;
   company: string;
-  businessModel: string;
+  customerType: string;
   industry: string;
   reps: string;
   heardFrom: string;
@@ -33,7 +33,7 @@ const EMPTY: Values = {
   firstName: "",
   lastName: "",
   company: "",
-  businessModel: "",
+  customerType: "",
   industry: "",
   reps: "",
   heardFrom: "",
@@ -52,7 +52,7 @@ function validateContact(v: Values, messages: Messages) {
 
 function validateTeam(v: Values, messages: Messages) {
   const errors: Errors = {};
-  if (!v.businessModel) errors.businessModel = messages.businessModel;
+  if (!v.customerType) errors.customerType = messages.customerType;
   if (!v.industry) errors.industry = messages.industry;
   if (!v.reps) errors.reps = messages.reps;
   return errors;
@@ -71,7 +71,7 @@ function interestedPlan(): string | undefined {
 
 /** Pilihan yang teksnya berbeda di tiap bahasa: di draf disimpan nomor urutnya, bukan teksnya. */
 const CHOICES = {
-  businessModel: "businessModel",
+  customerType: "customerType",
   industry: "industry",
   reps: "reps",
   heardFrom: "source",
@@ -86,7 +86,7 @@ function leadPayload(v: Values) {
     name: `${v.firstName.trim()} ${v.lastName.trim()}`,
     email: v.email.trim(),
     company: v.company.trim(),
-    businessModel: v.businessModel,
+    customerType: v.customerType,
     industry: v.industry,
     customerFacingReps: v.reps,
     heardFrom: v.heardFrom,
@@ -286,7 +286,10 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
                       />
                       <button
                         type="submit"
-                        className="mt-2 inline-flex items-center justify-center gap-2 self-start rounded-button bg-brand-orange px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-brand-orange-hover lg:py-3.5"
+                        className={cn(
+                          "mt-2 inline-flex items-center justify-center gap-2 self-start rounded-button px-6 py-4 text-base font-semibold transition-colors lg:py-3.5",
+                          primaryButton,
+                        )}
                       >
                         {form.contact.next}
                         <ArrowRight />
@@ -296,12 +299,12 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
                     <>
                       <StepTitle ref={onStepTitle}>{form.team.title}</StepTitle>
                       <SelectField
-                        label={form.team.businessModel.label}
-                        name="businessModel"
-                        options={form.team.businessModel.options}
-                        value={values.businessModel}
-                        error={errors.businessModel}
-                        onChange={(v) => set("businessModel", v)}
+                        label={form.team.customerType.label}
+                        name="customerType"
+                        options={form.team.customerType.options}
+                        value={values.customerType}
+                        error={errors.customerType}
+                        onChange={(v) => set("customerType", v)}
                       />
                       <SelectField
                         label={form.team.industry.label}
@@ -341,7 +344,10 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
                         <button
                           type="submit"
                           disabled={state === "sending"}
-                          className="inline-flex items-center justify-center gap-2 rounded-button bg-brand-orange px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-brand-orange-hover disabled:opacity-60 lg:py-3.5"
+                          className={cn(
+                            "inline-flex items-center justify-center gap-2 rounded-button px-6 py-4 text-base font-semibold transition-colors lg:py-3.5",
+                            primaryButton,
+                          )}
                         >
                           {state === "sending" ? form.sending : form.team.submit}
                           {state !== "sending" && <ArrowRight />}

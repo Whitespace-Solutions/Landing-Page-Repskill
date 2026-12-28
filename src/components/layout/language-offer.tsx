@@ -13,7 +13,7 @@ export function LanguageOffer() {
         lang="id"
         className="hidden items-center justify-center gap-1 border-b border-line bg-brand-linen px-2 in-data-offer-id:flex"
       >
-        <LanguageLink className="inline-flex min-h-11 items-center gap-2 px-3 text-sm font-semibold text-brand-grey transition-colors hover:text-brand-orange">
+        <LanguageLink className="inline-flex min-h-11 items-center gap-2 px-3 text-sm font-semibold text-brand-grey transition-colors hover:text-brand-orange-deep">
           Baca dalam Bahasa Indonesia
           <ArrowRight size={16} />
         </LanguageLink>
@@ -21,7 +21,7 @@ export function LanguageOffer() {
           type="button"
           onClick={closeLanguageOffer}
           aria-label="Tutup"
-          className="flex size-11 items-center justify-center rounded-lg text-brand-charcoal transition-colors hover:text-brand-orange"
+          className="flex size-11 items-center justify-center rounded-lg text-brand-charcoal transition-colors hover:text-brand-orange-deep"
         >
           <svg
             width="16"

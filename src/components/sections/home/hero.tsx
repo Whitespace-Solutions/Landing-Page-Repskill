@@ -29,18 +29,20 @@ export function Hero(props: Partial<typeof heroSection>) {
             <Eyebrow>{eyebrow}</Eyebrow>
           </div>
           <h1
-            // Mobile: text-display-mobile (30–35px, ikut lebar layar) supaya pas dua baris "Make Sales" / "Expertise Scalable", termasuk kata
-            // terpanjang yang bergantian; mulai sm ukuran display
+            // Mobile: text-display-mobile (30–35px, ikut lebar layar); mulai sm ukuran display
             className="rise-in text-display-mobile text-balance sm:text-display"
             // Nama tetap untuk pembaca layar: "Make Sales Expertise Scalable" (kata pertama), tanpa ikut berganti
             aria-label={`${headline.lead} ${headline.lastWord} ${headline.rotatingWords[0]}`}
           >
-            {headline.lead} {/* Di bawah sm selalu dua baris, juga di layar HP yang lebar (mis. landscape) */}
-            <br className="sm:hidden" />
+            {headline.lead}{" "}
             <span className="whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap">
               {headline.lastWord}{" "}
-              {/* Lebar dikunci ke kata terpanjang; kata rata kiri di kotaknya supaya tidak ada celah setelah "Expertise" */}
-              <RotatingWords words={headline.rotatingWords} className="text-left text-brand-orange" />
+              {/* Di bawah lg judul rata tengah, jadi kata yang bergantian punya baris sendiri dan tetap di tengah berapa pun
+                  panjangnya. Mulai lg satu baris dengan "Expertise", rata kiri supaya tidak ada celah di antaranya. */}
+              <RotatingWords
+                words={headline.rotatingWords}
+                className="text-brand-orange max-lg:grid lg:text-left"
+              />
             </span>
           </h1>
           <p className="rise-in max-w-[620px] text-lead text-pretty text-brand-charcoal">{lead}</p>

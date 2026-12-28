@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import logoReverse from "@/assets/brand/repskill-logo-reverse.png";
+import { CurrentYear } from "@/components/layout/current-year";
 import { LanguageLink } from "@/components/layout/language-link";
+import { LoginLink } from "@/components/layout/login-link";
 import { Container } from "@/components/ui/container";
 import { Wireframe } from "@/components/ui/wireframe";
 import { siteConfig } from "@/config/site";
 import { showLegalLinks } from "@/config/visibility";
-import { siteFooterNav, type FooterNav } from "@/content/navigation";
+import { loginLink, siteFooterNav, type FooterNav } from "@/content/navigation";
 
 export function SiteFooter({ nav = siteFooterNav }: { nav?: FooterNav }) {
   return (
@@ -38,15 +40,18 @@ export function SiteFooter({ nav = siteFooterNav }: { nav?: FooterNav }) {
             {nav.groups.map((group) => (
               <div key={group.title} className="flex flex-col gap-3">
                 <span className="text-xs font-bold tracking-[0.14em] text-brand-amber">{group.title}</span>
-                {group.links.map((link) => (
-                  <Link
-                    key={link.href + link.label}
-                    href={link.href}
-                    className="text-[15px] text-line/80 transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                {group.links.map((link) => {
+                  const Anchor = link.href === loginLink.href ? LoginLink : Link;
+                  return (
+                    <Anchor
+                      key={link.href + link.label}
+                      href={link.href}
+                      className="text-[15px] text-line/80 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </Anchor>
+                  );
+                })}
               </div>
             ))}
           </nav>
@@ -54,7 +59,7 @@ export function SiteFooter({ nav = siteFooterNav }: { nav?: FooterNav }) {
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/10 pt-6 text-sm text-line/70">
           <span>
-            © {new Date().getFullYear()} {siteConfig.name}
+            © <CurrentYear built={new Date().getFullYear()} /> {siteConfig.name}
             {`. ${nav.rights}`}
           </span>
           {showLegalLinks && (

@@ -87,7 +87,7 @@ export function FeatureSplit({
             <Reveal>
               <Link
                 href={link.href}
-                className="group mt-2 inline-flex items-center gap-2 font-semibold text-brand-orange hover:text-brand-grey"
+                className="group mt-2 inline-flex items-center gap-2 font-semibold text-brand-orange-deep hover:text-brand-grey"
               >
                 {link.label}
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />

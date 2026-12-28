@@ -417,7 +417,7 @@ function GovernanceMockup({ title, items }: Extract<MockupData, { type: "governa
                 className={cn(
                   "flex size-7 flex-none items-center justify-center rounded-full border-[1.5px] text-xs font-bold",
                   item.status === "done" && "border-brand-grey bg-white text-brand-charcoal",
-                  item.status === "now" && "border-brand-orange bg-brand-orange text-white",
+                  item.status === "now" && "border-brand-orange bg-brand-orange text-brand-grey",
                   item.status === "todo" && "border-brand-amber bg-brand-amber text-brand-grey",
                 )}
               >
@@ -484,7 +484,7 @@ function ApprovalQueueMockup({
               <span
                 className={cn(
                   "rounded-full px-3 py-1 text-xs font-semibold",
-                  i === 0 ? "bg-brand-orange text-white" : "bg-surface text-brand-grey",
+                  i === 0 ? "bg-brand-orange text-brand-grey" : "bg-surface text-brand-grey",
                 )}
               >
                 {actions[0]}
@@ -532,7 +532,7 @@ function TeamMockup({ title, meta, items, note }: Extract<MockupData, { type: "t
             <span
               className={cn(
                 "flex size-9 flex-none items-center justify-center rounded-full text-xs font-bold",
-                item.tone === "alert" ? "bg-brand-orange text-white" : "bg-brand-grey text-white",
+                item.tone === "alert" ? "bg-brand-orange text-brand-grey" : "bg-brand-grey text-white",
               )}
             >
               {initials(item.name)}
@@ -830,7 +830,7 @@ function SceneQuote({
         </span>
         <div className="flex min-w-0 flex-col">
           <span
-            className="font-bold tracking-[0.14em] text-brand-orange"
+            className="font-bold tracking-[0.14em] text-brand-orange-deep"
             style={{ fontSize: `${size(10, 1.65)}` }}
           >
             {kicker}
@@ -888,7 +888,9 @@ function QuoteMockup({ role, parts, tags }: Extract<MockupData, { type: "quote" 
           TP
         </span>
         <div className="flex flex-col">
-          <span className="text-[11px] font-bold tracking-[0.14em] text-brand-orange">TOP PERFORMER</span>
+          <span className="text-[11px] font-bold tracking-[0.14em] text-brand-orange-deep">
+            TOP PERFORMER
+          </span>
           <span className="text-sm font-semibold text-brand-grey">{role}</span>
         </div>
       </div>
