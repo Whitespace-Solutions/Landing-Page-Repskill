@@ -103,6 +103,8 @@ export type MockupData =
       /** Screenshot produk (WebP di `src/assets/images/app/`) */
       type: "screenshot";
       image: StaticImageData;
+      /** Versi persegi untuk layar kecil, lihat `AppScreenData` */
+      phone?: StaticImageData;
       /** Deskripsi isi screenshot untuk pembaca layar */
       alt: string;
     };
