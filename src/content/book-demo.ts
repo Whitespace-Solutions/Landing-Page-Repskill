@@ -8,7 +8,7 @@ type BookingText = {
   /** Setelah jadwal terpesan. `step` = nama langkah 3 yang baru, `{time}` = tanggal dan jamnya */
   booked: { step: string; title: string; text: string };
   /**
-   * Pengantar sendiri di atas kalender, dan jamnya dikunci ke `timeZone`. Judul dan penjelasan Cal.com (Bahasa Inggris, diatur
+   * Pengantar sendiri di atas kalender, yang dibuka di zona `timeZone` (pengunjung bisa menggantinya di Cal.com). Judul dan penjelasan Cal.com (Bahasa Inggris, diatur
    * di Cal.com) tetap tampil: tanpa itu tanggal dan jam yang dipilih ikut hilang di layar terakhir.
    */
   intro?: { text: string; timeZone: string };
