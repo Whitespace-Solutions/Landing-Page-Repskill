@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Cal, { getCalApi } from "@calcom/embed-react";
+import Cal from "@calcom/embed-react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE_OUT } from "@/components/motion/reveal";
 import { ArrowRight, primaryButton } from "@/components/ui/button";
@@ -148,11 +148,6 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
     setValues({ ...saved.values, ...Object.fromEntries(chosen) });
     setStep(saved.step);
   });
-
-  useEffect(() => {
-    if (step !== 2 || !booking.intro) return;
-    getCalApi().then((cal) => cal("ui", { hideEventTypeDetails: true }));
-  }, [step, booking.intro]);
 
   const set = <K extends Field>(field: K, value: Values[K]) => {
     setValues((v) => ({ ...v, [field]: value }));

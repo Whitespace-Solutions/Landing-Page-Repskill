@@ -6,8 +6,8 @@ type BookingText = {
   calLink: string;
   skip: string;
   /**
-   * Pengantar sendiri di atas kalender: judul dan penjelasan Cal.com (Bahasa Inggris) disembunyikan, dan jamnya dikunci ke
-   * `timeZone`. Cal.com belum punya tampilan Bahasa Indonesia.
+   * Pengantar sendiri di atas kalender, dan jamnya dikunci ke `timeZone`. Judul dan penjelasan Cal.com (Bahasa Inggris, diatur
+   * di Cal.com) tetap tampil: tanpa itu tanggal dan jam yang dipilih ikut hilang di layar terakhir.
    */
   intro?: { text: string; timeZone: string };
 };
