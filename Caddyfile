@@ -41,31 +41,33 @@
 
 	file_server
 
-	# Unknown addresses inside this site's own sections (a mistyped or removed page) get its 404 page.
-	# repskill.ai is the marketing site; the product lives on app.repskill.ai. Anything else this site
-	# does not have (old emailed links such as /reset-password?token=..., /join/..., /login, /api/...)
-	# goes to the same path on the app. 308 keeps method, path and query.
+	# repskill.ai is the marketing site; the product lives on app.repskill.ai. Old links to the product on this
+	# domain (/login/reset/..., /join/..., /api/...) go to the same path there. 308 keeps method, path and query.
+	# The list is the first part of every address the app has; add one here when the app gets a new one.
+	# Everything else is a mistyped or removed page and gets this site's 404 page. A list of the app's own
+	# addresses, not of guessed words such as /harga: nobody can list every wrong address.
 	handle_errors {
-		@own {
-			expression {err.status_code} == 404
-			path_regexp (?i)^/(features|guide|pricing|enterprise|about|book-demo)(/|$)
-		}
-		@own_id {
+		@id {
 			expression {err.status_code} == 404
 			path_regexp (?i)^/id(/|$)
 		}
-		handle @own_id {
+		handle @id {
 			rewrite * /id/tidak-ditemukan/index.html
 			file_server
 		}
-		handle @own {
-			rewrite * /404.html
-			file_server
+
+		@app {
+			expression {err.status_code} == 404
+			path_regexp (?i)^/(admin|api|approval|chat|choose-tenant|content|content-status|dashboard|extraction|favicon\.ico|help|join|knowledge|learning|llms\.txt|login|manager-scenarios|postbox|print|privacy|reflection|register|reset-password|roleplay|rubrics|scenario-studio|settings|super-admin|t|team|terms|upload|welcome)(/|$)
+		}
+		handle @app {
+			redir https://app.repskill.ai{uri} 308
 		}
 
 		@notfound expression {err.status_code} == 404
 		handle @notfound {
-			redir https://app.repskill.ai{uri} 308
+			rewrite * /404.html
+			file_server
 		}
 	}
 }
