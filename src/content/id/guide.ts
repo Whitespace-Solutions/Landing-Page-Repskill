@@ -118,8 +118,8 @@ const guides: Guide[] = [
                 items: [
                   "Buka **Studio Ekstraksi** dan mulai wawancara dengan sales terbaik Anda.",
                   "Biarkan AI bertanya, lewat suara atau teks. AI menggali hal-hal yang sering tidak disadari para ahli.",
-                  "Atau masukkan satu folder berisi SOP, naskah, dan presentasi; platform membaca dan memberinya tag.",
-                  "Tinjau draf yang sudah diberi tag, lalu kirim untuk disetujui.",
+                  "Punya SOP, naskah, atau presentasi? Buka **Tambah Konten** dan seret satu folder ke sana. AI menyusun drafnya dan menyarankan foldernya.",
+                  "Tinjau drafnya, lalu kirim untuk disetujui.",
                 ],
               },
               {
@@ -141,7 +141,7 @@ const guides: Guide[] = [
                 type: "steps",
                 items: [
                   "Buka **Kelola Konten → Persetujuan Konten** untuk melihat draf yang menunggu.",
-                  "Tinjau drafnya, ubah bila perlu, lalu periksa tag dan kategorinya.",
+                  "Baca drafnya, perbaiki judulnya bila perlu, lalu periksa folder dan siapa yang bisa melihatnya. Kalau isinya perlu diubah, kembalikan dengan catatan.",
                   "**Setujui & publikasikan** untuk menayangkannya, atau **Kembalikan** dengan catatan.",
                 ],
               },

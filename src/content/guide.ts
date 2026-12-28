@@ -137,8 +137,8 @@ const guides: Guide[] = [
                 items: [
                   "Open **Extraction Studio** and start an interview with a top closer.",
                   "Let the AI interviewer ask, by voice or text. It probes for the context experts don't realise they hold.",
-                  "Or drag in a folder of SOPs, scripts, and decks; the platform parses and tags it.",
-                  "Review the auto-tagged drafts, then send them for approval.",
+                  "Have SOPs, scripts, or decks? Open **Add Content** and drag a folder there. The AI writes the drafts and suggests a folder for each.",
+                  "Review the drafts, then send them for approval.",
                 ],
               },
               {
@@ -160,7 +160,7 @@ const guides: Guide[] = [
                 type: "steps",
                 items: [
                   "Open **Manage Content → Content Approval** to see pending drafts.",
-                  "Review a draft, edit if needed, and check its tags and category.",
+                  "Read the draft, fix its title if needed, then check the folder and who will see it. If the content needs changes, send it back with a note.",
                   "**Approve & publish** to make it live, or **Send back** with a note.",
                 ],
               },
