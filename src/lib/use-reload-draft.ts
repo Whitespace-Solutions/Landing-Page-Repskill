@@ -2,6 +2,9 @@
 
 import { useEffect, useRef } from "react";
 
+/** Lebih lama dari ini berarti pengunjung sempat pergi, bukan memuat ulang halaman. */
+const RELOAD_MS = 60_000;
+
 /**
  * Isian formulir tetap ada saat halaman dimuat ulang, terutama saat bahasa diganti: tiap bahasa punya layout akar sendiri,
  * jadi pindah bahasa selalu memuat ulang halaman. Isian ditulis ke tab ini hanya saat halaman ditinggalkan, lalu dihapus
@@ -14,30 +17,28 @@ export function useReloadDraft<T>(key: string, draft: T | null, restore: (draft:
   });
 
   useEffect(() => {
-    // Penyimpanan browser yang diblokir melempar error: formulir tetap jalan, hanya isiannya tidak ikut
-    const take = () => {
+    // Penyimpanan browser yang diblokir atau isian yang rusak melempar error: formulir tetap jalan, mulai dari kosong
+    const take = (apply?: (draft: T) => void) => {
       try {
-        const saved = sessionStorage.getItem(key);
+        const saved = JSON.parse(sessionStorage.getItem(key) ?? "null") as { at: number; draft: T } | null;
         sessionStorage.removeItem(key);
-        return saved ? (JSON.parse(saved) as T) : null;
-      } catch {
-        return null;
-      }
+        if (saved && Date.now() - saved.at < RELOAD_MS) apply?.(saved.draft);
+      } catch {}
     };
+    const discard = () => take();
     const save = () => {
       if (latest.current.draft === null) return;
       try {
-        sessionStorage.setItem(key, JSON.stringify(latest.current.draft));
+        sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), draft: latest.current.draft }));
       } catch {}
     };
-    const saved = take();
-    if (saved) latest.current.restore(saved);
+    take(latest.current.restore);
     window.addEventListener("pagehide", save);
     // Kembali lewat tombol Back: halaman lama tampil lagi lengkap dengan isiannya, jadi simpanannya tidak dipakai
-    window.addEventListener("pageshow", take);
+    window.addEventListener("pageshow", discard);
     return () => {
       window.removeEventListener("pagehide", save);
-      window.removeEventListener("pageshow", take);
+      window.removeEventListener("pageshow", discard);
     };
   }, [key]);
 }
