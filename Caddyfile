@@ -21,6 +21,11 @@
 	@html not path /_next/static/*
 	header @html Cache-Control "public, max-age=0, must-revalidate"
 
+	# Railway's own address serves these same files. Search engines listed it next to repskill.ai, so every
+	# request on it moves to repskill.ai. The custom domain keeps its own Host header and is not matched.
+	@railway_host host *.up.railway.app
+	redir @railway_host https://repskill.ai{uri} 301
+
 	# 302, not 308: browsers cache a 308 for good, and /features/ may become a real page later.
 	redir /features /features/capture-knowledge/ 302
 	redir /features/ /features/capture-knowledge/ 302

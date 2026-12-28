@@ -37,6 +37,6 @@ Several Claude sessions may work on this repo at the same time. These rules keep
 - **Getting work into `main`:** `git fetch origin && git rebase origin/main`, then
   `npm run lint && npm run typecheck && npm run build` must pass. Then either push the branch and open a Pull Request on
   GitHub (CI runs on PRs), or merge into `main` locally — only when the user asks.
-- **Deploy = push to `main`** (GitHub Actions publishes to GitHub Pages automatically). Push to `main` only when the user
-  explicitly asks to deploy. Never push worktree branches straight to `main`.
+- **Deploy = Railway** (README, "Auto deploy ke Railway"); the site's one public address is `https://repskill.ai`. Push to
+  `main` only when the user explicitly asks to deploy. Never push worktree branches straight to `main`.
 - When the task is done: after the merge, leave with `ExitWorktree` → `remove`. If the work is not merged yet, use `keep`.
