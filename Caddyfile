@@ -23,7 +23,11 @@
 
 	# Railway's own address serves these same files. Search engines listed it next to repskill.ai, so every
 	# request on it moves to repskill.ai. The custom domain keeps its own Host header and is not matched.
-	@railway_host host *.up.railway.app
+	# The one exception is Google's ownership file: Search Console needs it on this host to remove its old listing.
+	@railway_host {
+		host *.up.railway.app
+		not path /googled7c47d7aef430a79.html
+	}
 	redir @railway_host https://repskill.ai{uri} 301
 
 	# 302, not 308: browsers cache a 308 for good, and /features/ may become a real page later.
