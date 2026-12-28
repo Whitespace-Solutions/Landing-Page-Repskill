@@ -133,7 +133,7 @@ export function SelectField({
           aria-invalid={!!error}
           className={cn(
             control,
-            "h-12 w-full appearance-none bg-white pr-11 pl-4",
+            "h-12 w-full appearance-none bg-white pr-11 pl-4 text-ellipsis",
             !value && "text-brand-charcoal/60",
             controlState(error),
           )}

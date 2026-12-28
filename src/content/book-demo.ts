@@ -46,7 +46,7 @@ export const bookDemoPage = {
       title: "About your team",
       customerType: {
         label: "Who are your customers, mostly?",
-        options: ["Corporate", "Business", "Individual"],
+        options: ["Corporate (large companies)", "Business (small and medium companies)", "Individual"],
       },
       industry: {
         label: "Industry",
