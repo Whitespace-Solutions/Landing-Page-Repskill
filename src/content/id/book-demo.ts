@@ -31,7 +31,10 @@ export const idBookDemoPage: BookDemoPage = {
     },
     team: {
       title: "Tentang tim Anda",
-      businessModel: { label: "Model bisnis", options: ["B2B", "B2C", "B2B dan B2C"] },
+      customerType: {
+        label: "Siapa pelanggan utama Anda?",
+        options: ["Perusahaan besar", "Usaha kecil dan menengah", "Perorangan"],
+      },
       industry: {
         label: "Industri",
         options: [
@@ -66,7 +69,7 @@ export const idBookDemoPage: BookDemoPage = {
       firstName: "Isi nama depan Anda.",
       lastName: "Isi nama belakang Anda.",
       company: "Isi nama perusahaan Anda.",
-      businessModel: "Pilih model bisnis Anda.",
+      customerType: "Pilih pelanggan utama Anda.",
       industry: "Pilih industri Anda.",
       reps: "Pilih jumlah sales Anda.",
     },
