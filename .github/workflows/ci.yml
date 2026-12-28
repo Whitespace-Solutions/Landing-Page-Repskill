@@ -53,6 +53,10 @@ jobs:
           loc=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' http://localhost:8080/login)
           echo "/login -> $loc"
           [ "$loc" = "308 https://app.repskill.ai/login" ]
+          # Railway's own address must never serve the site itself (it showed up in Google).
+          loc=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' -H 'Host: landing-production-13a2a9fe.up.railway.app' http://localhost:8080/about/)
+          echo "railway host /about/ -> $loc"
+          [ "$loc" = "301 https://repskill.ai/about/" ]
 
       - name: Show container logs on failure
         if: failure()

@@ -130,32 +130,16 @@ sendiri. Talk to Us (`/enterprise/#talk`) hanya mengirim email, tanpa jadwal.
 `line` (Cool Gray) · `surface`
 → contoh: `bg-brand-orange`, `text-brand-charcoal`, `border-line`. Sumber: `docs/brand/repskill-brand-guidelines.pdf`.
 
-## Deployment (GitHub Actions)
-
-> **Hosting utama sekarang Railway** — lihat bagian **Auto deploy ke Railway** di bawah. Alur GitHub Pages di bagian ini
-> tinggal cadangan manual (`deploy-pages.yml`, Actions → Run workflow) dan tidak jalan otomatis lagi.
-
-Alur GitHub Pages: lint → typecheck → build → publish ke **GitHub Pages**.
-
-Setup sekali:
-
-1. Push repo ini ke GitHub.
-2. Repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. (Opsional, custom domain) Settings → Pages → Custom domain → isi domain, lalu arahkan DNS sesuai petunjuk GitHub.
-   Tambahkan juga variable repo `SITE_URL` (Settings → Secrets and variables → Actions → Variables), mis. `https://repskill.ai`.
-
-Progress deploy bisa dilihat di tab **Actions**. Deploy manual: Actions → Deploy → **Run workflow**.
-
-> Hasil build adalah HTML/CSS/JS statis di `out/`, jadi bisa dipindah ke hosting lain (Cloudflare Pages, Netlify, Vercel,
-> cPanel/FTP, S3) cukup dengan mengganti job `deploy` di `.github/workflows/deploy.yml`.
-
 ## Hosting di Railway
 
-Selain GitHub Pages, situs ini bisa dijalankan di Railway lewat `Dockerfile` (build Next.js static export, lalu disajikan
-Caddy memakai `Caddyfile`). Project Railway: **repskill-landing**, service **landing**.
+Situs ini jalan di Railway lewat `Dockerfile` (build Next.js static export, lalu disajikan Caddy memakai `Caddyfile`).
+Project Railway: **repskill-landing**, service **landing**.
+
+**Satu alamat publik: `https://repskill.ai`.** Alamat bawaan Railway (`*.up.railway.app`) dialihkan 301 oleh `Caddyfile`,
+dan alamat GitHub Pages yang lama hanya berisi pengalihan (`deploy-pages.yml`, Actions → Run workflow).
 
 - Variable service `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_LOGIN_URL`, `NEXT_PUBLIC_FORM_ENDPOINT`, `NEXT_PUBLIC_WEB3FORMS_KEY`
-  dipakai saat build (sama dengan GitHub variable di atas). Ubah variable lalu **redeploy**, karena nilainya ditanam saat build.
+  dipakai saat build. Ubah variable lalu **redeploy**, karena nilainya ditanam saat build.
 - Harga di `/pricing/` dan `/id/pricing/` tidak ada di kode: dimuat dari `GET https://app.repskill.ai/api/public/pricing` (daftar harga yang Super Admin publikasikan), sekali saat build (supaya ada di HTML untuk mesin pencari) dan sekali di browser (supaya pengunjung selalu melihat harga terbaru). Setelah harga diubah, deploy ulang supaya angka di HTML ikut berubah. Backend tidak terjangkau saat build = build tetap jalan, HTML tanpa angka. Untuk menunjuk ke backend lain (mis. staging) isi `NEXT_PUBLIC_PRICING_API_URL` saat build atau dev; belum ada harga yang dipublikasikan = halaman menampilkan Talk to Us.
 - Deploy manual dari komputer: `railway up --service landing`.
 - Jalankan container lokal: `docker build -t repskill-web . && docker run -p 8080:8080 repskill-web`.
