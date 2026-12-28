@@ -95,13 +95,13 @@ export function SiteHeader() {
             <LanguageLink
               short
               onClick={closeAll}
-              className="hidden rounded-lg px-2.5 py-2.5 text-nav font-medium text-brand-charcoal transition-colors hover:text-brand-orange lg:inline-flex"
+              className="hidden rounded-lg px-2.5 py-2.5 text-nav font-medium text-brand-charcoal transition-colors hover:text-brand-orange-deep lg:inline-flex"
             />
             {/* Log in: aksi sekunder (teks), oranye tetap khusus untuk Book Demo */}
             <LoginLink
               href={loginLink.href}
               onClick={closeAll}
-              className="hidden rounded-lg px-2.5 py-2.5 text-nav font-medium whitespace-nowrap text-brand-charcoal transition-colors hover:text-brand-orange lg:inline-flex xl:px-3"
+              className="hidden rounded-lg px-2.5 py-2.5 text-nav font-medium whitespace-nowrap text-brand-charcoal transition-colors hover:text-brand-orange-deep lg:inline-flex xl:px-3"
             >
               {loginLink.label}
             </LoginLink>
@@ -159,8 +159,8 @@ function NavTopLink({
     <Link
       href={href}
       className={cn(
-        "relative rounded-lg px-2.5 py-2.5 text-nav font-medium whitespace-nowrap transition-colors hover:text-brand-orange xl:px-3",
-        active ? "text-brand-orange" : "text-brand-charcoal",
+        "relative rounded-lg px-2.5 py-2.5 text-nav font-medium whitespace-nowrap transition-colors hover:text-brand-orange-deep xl:px-3",
+        active ? "text-brand-orange-deep" : "text-brand-charcoal",
       )}
     >
       {children}
@@ -232,8 +232,8 @@ function DesktopDropdown({
         }}
         aria-expanded={open}
         className={cn(
-          "relative flex items-center gap-1.5 rounded-lg px-2.5 py-2.5 text-nav font-medium whitespace-nowrap transition-colors hover:text-brand-orange xl:px-3",
-          active || open ? "text-brand-orange" : "text-brand-charcoal",
+          "relative flex items-center gap-1.5 rounded-lg px-2.5 py-2.5 text-nav font-medium whitespace-nowrap transition-colors hover:text-brand-orange-deep xl:px-3",
+          active || open ? "text-brand-orange-deep" : "text-brand-charcoal",
         )}
       >
         {item.label}
@@ -287,7 +287,7 @@ function DesktopDropdown({
                         </span>
                       )}
                       {child.kicker && (
-                        <span className="text-[11px] font-bold tracking-[0.12em] text-brand-orange">
+                        <span className="text-[11px] font-bold tracking-[0.12em] text-brand-orange-deep">
                           {child.kicker}
                         </span>
                       )}
@@ -379,7 +379,7 @@ function MobileMenu({ pathname, onNavigate }: { pathname: string; onNavigate: ()
                       <Link
                         href={item.overview.href}
                         onClick={onNavigate}
-                        className="py-3 pl-3.5 font-semibold text-brand-orange"
+                        className="py-3 pl-3.5 font-semibold text-brand-orange-deep"
                       >
                         {item.overview.label}
                       </Link>
@@ -391,7 +391,7 @@ function MobileMenu({ pathname, onNavigate }: { pathname: string; onNavigate: ()
                           onClick={onNavigate}
                           className={cn(
                             "flex min-h-11 items-center gap-3 pl-3.5 font-semibold text-brand-grey",
-                            isActive(pathname, child.href) && "text-brand-orange",
+                            isActive(pathname, child.href) && "text-brand-orange-deep",
                           )}
                         >
                           {child.icon && (

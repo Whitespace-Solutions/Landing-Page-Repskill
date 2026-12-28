@@ -31,7 +31,7 @@ export function BookDemoPageView({ page }: { page: BookDemoPage }) {
             <p className="text-center text-lead text-pretty text-brand-charcoal lg:text-left">{page.lead}</p>
           </StaggerItem>
           <StaggerItem className="mt-2 flex flex-col gap-3 border-t border-line pt-6 lg:mt-1 lg:pt-5">
-            <span className="text-eyebrow text-brand-orange">{page.expectationsLabel}</span>
+            <span className="text-eyebrow text-brand-orange-deep">{page.expectationsLabel}</span>
             <ul className="flex flex-col gap-3">
               {page.expectations.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-brand-grey">

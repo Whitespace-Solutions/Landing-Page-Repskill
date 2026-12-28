@@ -67,7 +67,7 @@ export function StoryArticle({ story }: { story: SuccessStory }) {
             <ol className="flex flex-col gap-3">
               {story.challenge.points.map((point, i) => (
                 <li key={point} className="flex gap-4 border-l-2 border-line pl-4">
-                  <span className="font-bold text-brand-orange">{i + 1}.</span>
+                  <span className="font-bold text-brand-orange-deep">{i + 1}.</span>
                   <span>{point}</span>
                 </li>
               ))}

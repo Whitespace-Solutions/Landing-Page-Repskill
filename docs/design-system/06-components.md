@@ -54,7 +54,7 @@ Pakai komponen yang sudah ada sebelum membuat yang baru. Komponen baru yang reus
 
 | Varian         | Tampilan                                          | Kapan                                    |
 | -------------- | ------------------------------------------------- | ---------------------------------------- |
-| `primary`      | Oranye, teks putih                                | **Satu** aksi utama per area (Book Demo) |
+| `primary`      | Oranye, teks Shadow Grey                          | **Satu** aksi utama per area (Book Demo) |
 | `outline`      | Putih, border Shadow Grey → hover isi Shadow Grey | Aksi sekunder di background terang       |
 | `outline-dark` | Transparan, border putih 20%                      | Aksi sekunder di background gelap        |
 
@@ -63,7 +63,7 @@ mengarah maju.
 
 ## Eyebrow
 
-UPPERCASE, `text-eyebrow`. Warna `text-brand-orange` di background terang, `text-brand-amber` di background gelap.
+UPPERCASE, `text-eyebrow`. Warna `text-brand-orange-deep` di background terang, `text-brand-amber` di background gelap.
 Tanpa aksen strip miring di depannya, termasuk di hero (keputusan 2026-10-07).
 
 ## Kartu
@@ -81,7 +81,7 @@ Tanpa aksen strip miring di depannya, termasuk di hero (keputusan 2026-10-07).
 | Chip netral (tag skill) | `rounded-md bg-line px-2.5 py-1 text-xs font-semibold text-brand-charcoal`   |
 | Chip AI / fitur         | `rounded-md bg-brand-linen px-2 py-1 text-xs font-semibold text-brand-grey`  |
 | Badge outline           | `rounded-full border border-line bg-white px-2.5 py-1 text-xs font-semibold` |
-| Badge aksi / "now"      | `rounded-full bg-brand-orange px-2.5 py-1 text-xs font-semibold text-white`  |
+| Badge aksi / "now"      | `rounded-full bg-brand-orange px-2.5 py-1 text-xs font-semibold text-brand-grey`  |
 
 State dalam list/progress: **done** = amber · **now/sedang berjalan** = oranye (background `bg-brand-orange/10`) ·
 **todo** = `line`.

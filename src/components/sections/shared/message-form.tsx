@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { primaryButton } from "@/components/ui/button";
 import {
   FormError,
   FormSuccess,
@@ -11,6 +12,7 @@ import {
   useFormWords,
 } from "@/components/ui/form-field";
 import type { MessageFormData } from "@/content/types";
+import { cn } from "@/lib/cn";
 import { submitForm } from "@/lib/submit-form";
 import { useReloadDraft } from "@/lib/use-reload-draft";
 
@@ -127,7 +129,10 @@ export function MessageForm({ copy }: { copy: MessageFormData }) {
             <button
               type="submit"
               disabled={state === "sending"}
-              className="inline-flex items-center justify-center gap-2 self-start rounded-button bg-brand-orange px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-brand-orange-hover disabled:opacity-60 max-sm:self-stretch"
+              className={cn(
+                "inline-flex items-center justify-center gap-2 self-start rounded-button px-6 py-4 text-base font-semibold transition-colors max-sm:self-stretch",
+                primaryButton,
+              )}
             >
               {state === "sending" ? sending : copy.submit}
             </button>

@@ -7,8 +7,8 @@
 @theme {
   /* Primary */
   --color-brand-orange: #ff6d00; /* Primary Orange — action / performance */
-  --color-brand-orange-hover: #e86300;
-  --color-brand-orange-deep: #c25200; /* teks oranye di atas latar oranye muda */
+  --color-brand-orange-hover: #ed6600; /* teks brand-grey di atasnya tetap di atas 4,5:1 */
+  --color-brand-orange-deep: #c25200; /* teks oranye kecil di latar terang (4,67:1 di atas putih) */
   --color-brand-grey: #252729; /* Shadow Grey — trust / expertise, teks utama, latar gelap */
 
   /* Secondary */
@@ -164,7 +164,7 @@
   }
 
   ::selection {
-    @apply bg-brand-orange text-white;
+    @apply bg-brand-orange text-brand-grey;
   }
 }
 

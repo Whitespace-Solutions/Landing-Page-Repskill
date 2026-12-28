@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE_OUT } from "@/components/motion/reveal";
-import { ArrowRight } from "@/components/ui/button";
+import { ArrowRight, primaryButton } from "@/components/ui/button";
 import { FormError, FormSuccess, SelectField, showErrors, TextField } from "@/components/ui/form-field";
 import { bookDemoPage, type BookDemoPage } from "@/content/book-demo";
 import { cn } from "@/lib/cn";
@@ -286,7 +286,10 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
                       />
                       <button
                         type="submit"
-                        className="mt-2 inline-flex items-center justify-center gap-2 self-start rounded-button bg-brand-orange px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-brand-orange-hover lg:py-3.5"
+                        className={cn(
+                          "mt-2 inline-flex items-center justify-center gap-2 self-start rounded-button px-6 py-4 text-base font-semibold transition-colors lg:py-3.5",
+                          primaryButton,
+                        )}
                       >
                         {form.contact.next}
                         <ArrowRight />
@@ -341,7 +344,10 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
                         <button
                           type="submit"
                           disabled={state === "sending"}
-                          className="inline-flex items-center justify-center gap-2 rounded-button bg-brand-orange px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-brand-orange-hover disabled:opacity-60 lg:py-3.5"
+                          className={cn(
+                            "inline-flex items-center justify-center gap-2 rounded-button px-6 py-4 text-base font-semibold transition-colors lg:py-3.5",
+                            primaryButton,
+                          )}
                         >
                           {state === "sending" ? form.sending : form.team.submit}
                           {state !== "sending" && <ArrowRight />}

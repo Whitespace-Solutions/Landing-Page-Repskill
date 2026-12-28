@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
+/** Warna tombol oranye, juga untuk `<button>` kirim formulir. Teksnya Shadow Grey: putih di atas oranye hanya 2,82:1. */
+export const primaryButton =
+  "bg-brand-orange text-brand-grey hover:bg-brand-orange-hover disabled:bg-brand-orange/60";
+
 const variants = {
-  primary: "bg-brand-orange text-white hover:bg-brand-orange-hover",
+  primary: primaryButton,
   outline: "border-[1.5px] border-brand-grey bg-white text-brand-grey hover:bg-brand-grey hover:text-white",
   "outline-dark": "border border-white/20 bg-white/5 text-white hover:bg-white/15",
 } as const;

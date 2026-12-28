@@ -17,11 +17,11 @@ Selalu pakai token Tailwind, jangan hex mentah.
 
 Token turunan (khusus web, bukan dari PDF):
 
-| Token                | Hex       | Dipakai untuk                                 |
-| -------------------- | --------- | --------------------------------------------- |
-| `brand-orange-hover` | `#E86300` | Hover tombol oranye                           |
-| `brand-orange-deep`  | `#C25200` | Teks oranye di atas latar oranye muda (`/10`) |
-| `surface`            | `#F6F7F7` | Latar section netral (Cool Gray ±40%)         |
+| Token                | Hex       | Dipakai untuk                           |
+| -------------------- | --------- | --------------------------------------- |
+| `brand-orange-hover` | `#ED6600` | Hover tombol oranye                     |
+| `brand-orange-deep`  | `#C25200` | Semua teks oranye kecil di latar terang |
+| `surface`            | `#F6F7F7` | Latar section netral (Cool Gray ±40%)   |
 
 ## Proporsi (per halaman)
 
@@ -66,7 +66,10 @@ Amber Gold adalah warna **isian**, bukan warna teks di latar terang (kontrasnya 
 ## Teks & kontras
 
 - Judul: `text-brand-grey`. Paragraf / teks sekunder: `text-brand-charcoal`.
-- Eyebrow & label kecil di latar terang: `text-brand-orange` (seperti label di guideline).
+- Eyebrow & label kecil di latar terang: `text-brand-orange-deep` (4,67:1 di atas putih; `brand-orange` hanya 2,82:1).
+  `text-brand-orange` untuk teks hanya di judul besar dan di latar `brand-grey` (5,31:1).
+- Teks & ikon di atas oranye, termasuk tombol: `text-brand-grey` (5,31:1), **bukan putih**. Tombol: `primaryButton` di
+  `src/components/ui/button.tsx`.
 - Di latar gelap (`brand-grey` / `brand-charcoal`): judul `text-white`, paragraf `text-line`, eyebrow `text-brand-amber`.
 - Chip / tag: `bg-brand-linen text-brand-grey`. Chip status AI: `bg-brand-amber/25 text-brand-grey`.
 
@@ -93,11 +96,11 @@ progres · ✓ Background mostly neutral
 `brand-slate`, `brand-teal`, `brand-cyan`, `brand-cyan-soft`, `surface-ice`, dan `ink` sudah dihapus. ESLint akan **error**
 bila token ini dipakai lagi (aturan di `eslint.config.mjs`). Padanannya:
 
-| Lama                                  | Baru                                                     |
-| ------------------------------------- | -------------------------------------------------------- |
-| `text-ink`, `bg-/border-brand-slate`  | `brand-grey`                                             |
-| `text-brand-slate` (paragraf)         | `text-brand-charcoal`                                    |
-| `bg-brand-teal`, `brand-cyan` (isian) | `brand-amber` (teks di atasnya `text-brand-grey`)        |
-| `text-brand-teal` (eyebrow/label)     | `text-brand-orange` · chip/label data: `text-brand-grey` |
-| `surface-ice`, `bg-brand-cyan-soft`   | `brand-linen`                                            |
-| `text-brand-cyan` (di latar gelap)    | `text-brand-amber`                                       |
+| Lama                                  | Baru                                                          |
+| ------------------------------------- | ------------------------------------------------------------- |
+| `text-ink`, `bg-/border-brand-slate`  | `brand-grey`                                                  |
+| `text-brand-slate` (paragraf)         | `text-brand-charcoal`                                         |
+| `bg-brand-teal`, `brand-cyan` (isian) | `brand-amber` (teks di atasnya `text-brand-grey`)             |
+| `text-brand-teal` (eyebrow/label)     | `text-brand-orange-deep` · chip/label data: `text-brand-grey` |
+| `surface-ice`, `bg-brand-cyan-soft`   | `brand-linen`                                                 |
+| `text-brand-cyan` (di latar gelap)    | `text-brand-amber`                                            |
