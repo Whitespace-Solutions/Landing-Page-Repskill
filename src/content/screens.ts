@@ -10,6 +10,7 @@ import captureGaps from "@/assets/images/app/capture-gaps.webp";
 import captureInterview from "@/assets/images/app/capture-interview.webp";
 import captureInterviewPhone from "@/assets/images/app/capture-interview-phone.webp";
 import captureUpload from "@/assets/images/app/capture-upload.webp";
+import captureUploadPhone from "@/assets/images/app/capture-upload-phone.webp";
 import learnChat from "@/assets/images/app/learn-chat.webp";
 import learnChatPhone from "@/assets/images/app/learn-chat-phone.webp";
 import learnKnowledge from "@/assets/images/app/learn-knowledge.webp";
@@ -49,6 +50,7 @@ export const screens = {
   },
   upload: {
     image: captureUpload,
+    phone: captureUploadPhone,
     alt: "Repskill Add Content: drop files, let the AI prepare drafts, then review and send them.",
   },
   approval: {

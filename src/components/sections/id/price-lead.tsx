@@ -2,7 +2,7 @@
 
 import { usePublicPricing } from "@/components/sections/pricing/pricing-data";
 import { idPricingPage } from "@/content/id/pricing";
-import { formatCredits, formatIdr } from "@/lib/public-pricing";
+import { formatIdr } from "@/lib/public-pricing";
 
 /** Kalimat harga di hero `/id/pricing/`, disusun dari daftar harga yang dipublikasikan (dari build, lalu yang terbaru). */
 export function PriceLead() {
@@ -16,8 +16,6 @@ export function PriceLead() {
       ? price
           .replace("{monthly}", formatIdr(monthly.perMonthIdr))
           .replace("{annualPerMonth}", formatIdr(annual.perMonthIdr))
-          .replace("{annualTotal}", formatIdr(annual.periodTotalIdr))
-          .replace("{ppn}", pricing.ppnBps === null ? "" : ` ${formatCredits(pricing.ppnBps / 100, ".")}%`)
       : fallback;
   return `${answer} ${scope}`;
 }

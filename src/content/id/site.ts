@@ -3,6 +3,7 @@
  * terstruktur, supaya mesin pencari dan asisten AI selalu membaca penjelasan yang sama.
  */
 export const idSite = {
+  tagline: "Buat keahlian sales mudah dibagikan",
   title: "Repskill: Latihan Sales dengan AI untuk Tim di Indonesia",
   description:
     "Repskill adalah platform tempat tim sales di Indonesia berlatih menjual dengan AI, belajar dari pengetahuan perusahaannya sendiri, dan mendapat masukan dari percakapan penjualan yang nyata, dalam Bahasa Indonesia dan Inggris.",

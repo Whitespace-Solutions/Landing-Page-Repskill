@@ -14,6 +14,7 @@ import {
   type NavLink,
 } from "../navigation";
 import { idHome, idHref, idPages } from "./routes";
+import { idSite } from "./site";
 
 export const idPrimaryCta: NavLink = { label: "Jadwalkan Demo", href: idHref(englishCta.href) };
 export const idTalkToUs: NavLink = { label: "Hubungi Kami", href: idHref(englishTalk.href) };
@@ -70,7 +71,7 @@ export const idHeaderNav: HeaderNav = {
 
 export const idFooterNav: FooterNav = {
   home,
-  tagline: "Buat keahlian sales mudah dibagikan",
+  tagline: idSite.tagline,
   groups: [
     { title: "FITUR", links: idFeatures },
     { title: "PERUSAHAAN", links: [about, enterprise, pricing] },

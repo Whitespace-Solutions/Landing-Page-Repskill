@@ -38,17 +38,17 @@ export const idAboutPage: AboutPage = {
   },
   philosophy: {
     eyebrow: "Filosofi kami",
-    title: "Separuh mentor, separuh pembangun",
-    body: "Kami membimbing orang seperti pelatih yang dipercaya, dan membangun kemampuan seperti sistem yang baik: tersusun, bisa diulang, dan siap diperluas.",
+    title: "Membimbing sekaligus membangun",
+    body: "Kami membimbing orang seperti pelatih yang dipercaya, dan membangun kemampuan dengan sistem yang rapi: tersusun, bisa diulang, dan siap diperluas.",
     archetypes: [
       {
         ...mentor,
-        name: "Sang mentor",
+        name: "Membimbing",
         line: "Membantu setiap sales makin baik dalam percakapan yang penting.",
       },
       {
         ...builder,
-        name: "Sang pembangun",
+        name: "Membangun",
         line: "Menjadikan bimbingan itu sistem yang bisa dipakai seluruh tim.",
       },
     ],

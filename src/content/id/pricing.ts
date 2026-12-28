@@ -22,9 +22,9 @@ export const idPricingPage = {
   /** Kalimat jawaban di hero; `{…}` diisi angka dari daftar harga. Tanpa daftar harga dipakai `fallback`. */
   lead: {
     price:
-      "Repskill berharga Rp\u00a0{monthly} per bulan bila dibayar bulanan, atau Rp\u00a0{annualPerMonth} per bulan bila dibayar tahunan (Rp\u00a0{annualTotal} setahun), belum termasuk PPN{ppn}.",
+      "Harga Repskill Rp\u00a0{monthly} per bulan, atau Rp\u00a0{annualPerMonth} per bulan kalau dibayar tahunan.",
     fallback: "Repskill memakai harga berlangganan yang dibayar bulanan atau tahunan, belum termasuk PPN.",
-    scope: "Satu harga itu berlaku untuk seluruh perusahaan, tanpa batas jumlah anggota tim.",
+    scope: "Satu harga untuk seluruh perusahaan, tanpa batas jumlah anggota tim.",
   },
   plans: {
     title: "Berapa harga langganan Repskill?",
@@ -53,7 +53,7 @@ export const idPricingPage = {
       annual: {
         name: "Tahunan",
         billing: "ditagih setahun sekali",
-        credits: "**{credits}** kredit per tahun, dibuka setiap bulan",
+        credits: "**{credits}** kredit per tahun, dibagi rata setiap bulan",
         cta: "Pilih Tahunan",
       },
       saveYear: "Hemat Rp\u00a0{amount} setahun ({pct}%)",
@@ -68,21 +68,13 @@ export const idPricingPage = {
         unit: "kredit",
       },
       thousands: ".",
-      features: {
-        "**Unlimited** team members": "Anggota tim **tanpa batas**",
-        "Knowledge Universe & Learning Path": "Pustaka Pengetahuan & Jalur Belajar",
-        "Role Play & Reflection Studio": "Role Play & Studio Refleksi",
-        "Standard chat and email support": "Dukungan standar lewat chat dan email",
-        "Everything in Monthly, plus:": "Semua yang ada di Bulanan, ditambah:",
-        "Team Dashboard & usage analytics": "Dasbor Tim & analisis pemakaian",
-        "Priority support & onboarding call": "Dukungan prioritas & panggilan orientasi",
-      },
+      indonesian: true,
       href: idPrimaryCta.href,
     },
   } satisfies PlansText,
   comparison: {
     eyebrow: "Perbandingan",
-    title: "Pelatihan biasa dan membangun kemampuan",
+    title: "Apa bedanya dengan pelatihan biasa?",
     lead: "Pelatihan membagikan informasi. Repskill membangun keterampilan yang terlihat dalam percakapan sales nyata.",
     topic: "Yang dibandingkan",
     columns: ["Pelatihan biasa", "Repskill"],
@@ -97,7 +89,7 @@ export const idPricingPage = {
         label: "Masukan",
         values: [
           "Umum, di akhir kelas",
-          "Setelah setiap panggilan, dengan bagian mana yang perlu diperbaiki",
+          "Setelah setiap panggilan, lengkap dengan bagian yang perlu diperbaiki",
         ],
       },
       {
@@ -106,7 +98,7 @@ export const idPricingPage = {
       },
       {
         label: "Setelah sesi",
-        values: ["Selesai bersama kelasnya", "Sales terus berlatih, manajer melihat kemajuannya"],
+        values: ["Berhenti begitu kelas selesai", "Sales terus berlatih, manajer melihat kemajuannya"],
       },
     ],
   } satisfies ComparisonText,
@@ -126,7 +118,7 @@ export const idPricingPage = {
       {
         question: "Apa itu kredit?",
         answer:
-          "Kredit membayar pekerjaan yang dilakukan AI, seperti jawaban di obrolan, role play, analisis panggilan, dan draf konten.",
+          "Kredit dipakai untuk pekerjaan AI, seperti jawaban di obrolan, role play, analisis panggilan, dan draf konten.",
       },
       {
         question: "Apa yang paling banyak memakai kredit?",
@@ -141,7 +133,7 @@ export const idPricingPage = {
       {
         question: "Apakah kredit bisa hangus?",
         answer:
-          "Kredit paket berlaku satu bulan, dan sisanya hangus di akhir bulan. Di paket Tahunan, seperduabelas jumlahnya dibuka setiap bulan. Kredit tambahan tidak hangus setiap bulan, tetapi berakhir saat langganan berakhir.",
+          "Kredit paket berlaku satu bulan, dan sisanya hangus di akhir bulan. Di paket Tahunan, jumlahnya dibagi dua belas dan masuk setiap bulan. Kredit tambahan tidak hangus setiap bulan, tetapi berakhir saat langganan berakhir.",
       },
       {
         question: "Apakah ada pilihan untuk perusahaan yang butuh solusi khusus?",
@@ -151,7 +143,7 @@ export const idPricingPage = {
       {
         question: "Bagaimana cara memulai?",
         answer:
-          "Pilih paket, lalu jadwalkan pembicaraan singkat. Kami menjawab pertanyaan Anda, menyiapkan ruang kerja, dan mengundang admin pertama Anda.",
+          "Pilih paket, lalu jadwalkan pembicaraan singkat. Kami menjawab pertanyaan Anda, menyiapkan workspace, dan mengundang admin pertama Anda.",
       },
     ],
   } satisfies FaqData,
@@ -159,7 +151,7 @@ export const idPricingPage = {
     eyebrow: "Mulai",
     title: "Belum yakin paket mana yang cocok?",
     highlight: "paket mana yang cocok?",
-    body: "Ceritakan tim Anda. Kami beri tahu paket mana yang cukup, termasuk kalau Bulanan sudah cukup.",
+    body: "Ceritakan tentang tim Anda. Kami beri tahu paket mana yang cukup, termasuk kalau Bulanan sudah cukup.",
     primary: idPrimaryCta,
   } satisfies CtaData,
   ctaVisual: { image: learnPortrait, layout: "learn" as const },

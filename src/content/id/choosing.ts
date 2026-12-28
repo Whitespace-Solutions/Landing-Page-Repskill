@@ -88,7 +88,7 @@ export const idChoosingPage = {
     items: [
       {
         title: "Bahasa",
-        body: "Pelanggan AI berbicara dalam Bahasa Indonesia yang wajar atau dalam bahasa Inggris, dan dapat menyapa sales Anda dengan Pak atau Bu.",
+        body: "Pembeli AI berbicara dalam Bahasa Indonesia yang wajar atau dalam bahasa Inggris, dan dapat menyapa sales Anda dengan Pak atau Bu.",
       },
       {
         title: "Suara",
@@ -96,7 +96,7 @@ export const idChoosingPage = {
       },
       {
         title: "Pengetahuan perusahaan",
-        body: "AI memakai materi yang sudah disetujui pengelola konten Anda. Di obrolan, jawaban dari materi Anda menampilkan sumbernya.",
+        body: "AI memakai materi yang sudah disetujui manajer konten Anda. Di obrolan, jawaban dari materi Anda menampilkan sumbernya.",
       },
       {
         title: "Penilaian",

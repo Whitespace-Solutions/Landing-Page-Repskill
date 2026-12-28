@@ -71,10 +71,10 @@ export const idPracticePage: FeaturePage = {
       id: "ai-role-play",
       eyebrow: "AI Role Play",
       title: "Latih panggilannya dengan pembeli AI sebelum yang sungguhan",
-      body: "Ini percakapan suara sungguhan. Anda menjual, AI berperan sebagai pembeli yang membantah, dan panggilan Anda diberi nilai.",
+      body: "Ini percakapan suara sungguhan. Anda menjual, AI berperan sebagai pembeli yang menyanggah, dan panggilan Anda diberi nilai.",
       points: [
         "Berbicara dalam Bahasa Indonesia atau Inggris",
-        "Pembelinya memakai artikel Anda sendiri, bukan naskah umum",
+        "Pembeli AI bicara berdasarkan artikel Anda sendiri, bukan naskah umum",
         "Bertukar peran: Anda menjadi pelanggan, AI menjadi sales",
         "Lihat yang perlu diperbaiki lebih dulu dan tepat di bagian mana itu terjadi",
       ],
@@ -92,7 +92,7 @@ export const idPracticePage: FeaturePage = {
       body: "Unggah rekaman pertemuan nyata. AI menguraikannya, dan bagian yang lemah menjadi skenario latihan berikutnya.",
       points: [
         "Presentasi sales: kekuatan, kekurangan, dan momen penting",
-        "Coaching empat mata: masukan yang tidak pernah dilihat orang yang Anda bimbing",
+        "Coaching empat mata: masukan khusus untuk Anda, tidak terlihat oleh orang yang Anda bimbing",
         "Rapat tim: keputusan dan tindak lanjut, tanpa nilai",
         "Tanyakan apa saja tentang sesi itu kepada AI",
       ],
@@ -212,8 +212,8 @@ export const idLearnPage: FeaturePage = {
   },
   hero: {
     eyebrow: "Fitur · Pelajari Pengetahuan",
-    title: "Ubah pengetahuan menjadi pembelajaran yang bisa dikembangkan",
-    highlight: "pembelajaran",
+    title: "Ubah pengetahuan jadi bahan belajar seluruh tim",
+    highlight: "bahan belajar",
     lead: "Pustaka pengetahuan dan e-learning di satu tempat: panduan penjualan Anda, obrolan AI yang menjawab dari pengetahuan perusahaan, dan jalur belajar dengan tes serta latihan nyata.",
     visual: scene(learnPage, {
       quote: {
@@ -222,7 +222,7 @@ export const idLearnPage: FeaturePage = {
         role: "Dari panduan penjualan Anda",
         parts: [
           { text: "Buka dengan kendala operasional mereka, lalu " },
-          { text: "tutup dengan langkah berikutnya yang bertanggal.", highlight: true },
+          { text: "tutup dengan langkah berikutnya yang jelas tanggalnya.", highlight: true },
         ],
         footerLabel: "SUMBER",
         tags: ["Panduan penjualan · 94%"],
@@ -251,7 +251,7 @@ export const idLearnPage: FeaturePage = {
       id: "chat",
       eyebrow: "Obrolan AI",
       title: "Obrolan AI yang mengenal perusahaan Anda",
-      body: "Sales bertanya dengan bahasa sehari-hari dan, secara bawaan, mendapat jawaban dari pengetahuan yang sudah Anda setujui.",
+      body: "Sales bertanya dengan bahasa sehari-hari. Jawabannya diambil dari pengetahuan yang sudah Anda setujui, kecuali pengaturannya diubah.",
       points: [
         "Jawaban dari pengetahuan Anda menampilkan sumber dan tingkat kecocokannya",
         "Pengetahuan umum diberi tanda yang jelas",
@@ -268,7 +268,7 @@ export const idLearnPage: FeaturePage = {
       points: [
         "Konten, tes, dan role play yang dinilai dalam satu jalur",
         "Batas waktu dengan pengingat otomatis",
-        "Kemajuan menunjukkan apa yang dikerjakan berikutnya",
+        "Halaman kemajuan menunjukkan apa yang perlu dikerjakan berikutnya",
       ],
       visual: tour(["Jalur", "path"]),
     },

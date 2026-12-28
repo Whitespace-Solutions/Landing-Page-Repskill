@@ -21,9 +21,18 @@ const words = {
     title: `${siteConfig.name}: AI Sales Role Play and Coaching for Indonesian Teams`,
     description: siteConfig.description,
     ogLocale: siteConfig.locale,
+    ogImage: { url: "/og-image.png", alt: `${siteConfig.name} — ${siteConfig.tagline}` },
   },
-  id: { title: idSite.title, description: idSite.description, ogLocale: idSite.ogLocale },
-} satisfies Record<Locale, { title: string; description: string; ogLocale: string }>;
+  id: {
+    title: idSite.title,
+    description: idSite.description,
+    ogLocale: idSite.ogLocale,
+    ogImage: { url: "/og-image-id.png", alt: `${siteConfig.name} — ${idSite.tagline}` },
+  },
+} satisfies Record<
+  Locale,
+  { title: string; description: string; ogLocale: string; ogImage: { url: string; alt: string } }
+>;
 
 /** Metadata bawaan satu bahasa; tiap halaman mengisi judul dan deskripsinya sendiri di atas ini. */
 export const rootMetadata = (locale: Locale): Metadata => ({
@@ -40,11 +49,9 @@ export const rootMetadata = (locale: Locale): Metadata => ({
     url: "./",
     siteName: siteConfig.name,
     locale: words[locale].ogLocale,
-    images: [
-      { url: "/og-image.png", width: 1200, height: 630, alt: `${siteConfig.name} — ${siteConfig.tagline}` },
-    ],
+    images: [{ ...words[locale].ogImage, width: 1200, height: 630 }],
   },
-  twitter: { card: "summary_large_image", images: ["/og-image.png"] },
+  twitter: { card: "summary_large_image", images: [words[locale].ogImage] },
 });
 
 /**
@@ -53,7 +60,8 @@ export const rootMetadata = (locale: Locale): Metadata => ({
  */
 export function RootDocument({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   return (
-    <html lang={locale} className={jakarta.variable}>
+    // `suppressHydrationWarning`: `languageOfferScript` menambah satu atribut di <html> sebelum React siap
+    <html lang={locale} className={jakarta.variable} suppressHydrationWarning>
       <body>
         <JsonLd
           data={{

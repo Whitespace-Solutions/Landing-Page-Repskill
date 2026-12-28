@@ -71,7 +71,7 @@ const guides: Guide[] = [
             blocks: [
               {
                 type: "p",
-                text: "Akses diatur lewat peran. Semua orang berlatih dan belajar; supervisor juga mengikuti perkembangan timnya; manajer konten bertanggung jawab atas pustaka pengetahuan. Secara bawaan sebuah topik terbuka untuk semua orang, dan Anda bisa membatasinya untuk kelompok atau orang tertentu. Setelah dibatasi, Obrolan tidak pernah memakainya untuk menjawab orang lain, kecuali admin, yang bisa membaca semua topik.",
+                text: "Akses diatur lewat peran. Semua orang berlatih dan belajar; supervisor juga mengikuti perkembangan timnya; manajer konten bertanggung jawab atas pustaka pengetahuan. Awalnya setiap topik terbuka untuk semua orang, dan Anda bisa membatasinya untuk kelompok atau orang tertentu. Setelah dibatasi, Obrolan tidak pernah memakainya untuk menjawab orang lain, kecuali admin, yang bisa membaca semua topik.",
               },
               {
                 type: "steps",
@@ -305,7 +305,7 @@ const guides: Guide[] = [
             blocks: [
               {
                 type: "p",
-                text: "Dengan role play Anda bisa melatih percakapan sulit secara lisan, menghadapi AI yang berperan sebagai pembeli dan membantah seperti pembeli sungguhan.",
+                text: "Dengan role play Anda bisa melatih percakapan sulit secara lisan, menghadapi AI yang berperan sebagai pembeli dan menyanggah seperti pembeli sungguhan.",
               },
               { type: "h2", text: "Langkah-langkah" },
               {
@@ -349,7 +349,7 @@ const guides: Guide[] = [
                   "Buka **Studio Refleksi** dan unggah rekaman panggilannya.",
                   "Sebutkan jenis percakapannya dan jawab dua pertanyaan singkat, supaya hasilnya dibaca dalam konteks yang benar.",
                   "Pastikan nama pembicaranya benar saat diminta.",
-                  "Tunggu analisisnya. Ketepatan lebih penting daripada kecepatan, jadi prosesnya perlu waktu sebentar.",
+                  "Tunggu analisisnya. Ketepatan lebih penting daripada kecepatan, jadi prosesnya perlu waktu sedikit lebih lama.",
                 ],
               },
               {
@@ -394,6 +394,16 @@ const guides: Guide[] = [
 export const idGuide = buildGuide({
   home: "/id/guide/",
   guides,
+  sameWords: [
+    ["kata sandi", "password", "reset password", "lupa password", "lupa kata sandi"],
+    ["masuk", "login", "log in", "sign in"],
+    ["undang", "mengundang", "undangan", "diundang", "invite"],
+    ["unggah", "mengunggah", "upload"],
+    ["berkas", "dokumen", "file"],
+    ["obrolan", "chat"],
+    ["dasbor", "dashboard"],
+    ["role play", "roleplay"],
+  ],
   page: {
     metadata: {
       title: "Panduan",

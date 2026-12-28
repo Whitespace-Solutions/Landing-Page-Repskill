@@ -48,7 +48,15 @@
 	handle_errors {
 		@own {
 			expression {err.status_code} == 404
-			path_regexp (?i)^/(features|guide|pricing|enterprise|about|book-demo|id)(/|$)
+			path_regexp (?i)^/(features|guide|pricing|enterprise|about|book-demo)(/|$)
+		}
+		@own_id {
+			expression {err.status_code} == 404
+			path_regexp (?i)^/id(/|$)
+		}
+		handle @own_id {
+			rewrite * /id/tidak-ditemukan/index.html
+			file_server
 		}
 		handle @own {
 			rewrite * /404.html
