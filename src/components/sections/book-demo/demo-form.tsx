@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Cal from "@calcom/embed-react";
+import Cal, { getCalApi, type EmbedEvent } from "@calcom/embed-react";
 import { AnimatePresence, motion } from "motion/react";
+import { useLocale, type Locale } from "@/components/locale";
 import { EASE_OUT } from "@/components/motion/reveal";
 import { ArrowRight, primaryButton } from "@/components/ui/button";
 import { FormError, FormSuccess, SelectField, showErrors, TextField } from "@/components/ui/form-field";
@@ -93,18 +94,36 @@ function leadPayload(v: Values) {
   };
 }
 
+/** "Rabu, 30 Desember 2026, 14.00–14.30 WIB". Tanpa `timeZone`: zona waktu browser, sama dengan kalendernya. */
+function bookedTime(start: string, end: string, locale: Locale, timeZone?: string) {
+  const language = locale === "id" ? "id-ID" : "en-US";
+  const from = new Date(start);
+  const date = new Intl.DateTimeFormat(language, { dateStyle: "full", timeZone });
+  const time = new Intl.DateTimeFormat(language, {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
+    timeZone,
+  });
+  return `${date.format(from)}, ${time.formatRange(from, new Date(end))}`;
+}
+
 /**
  * Book Demo tiga langkah: (1) email & nama → (2) pertanyaan tim → kirim lead → (3) halaman booking Cal.com, nama dan
  * email sudah terisi dari langkah 1.
  * Lead sudah terkirim di akhir langkah 2, jadi tidak hilang walau pengunjung tidak memilih jadwal.
+ * Setelah jadwal terpesan, indikator dan judul langkah 3 berubah; konfirmasi Cal.com tetap tampil di bawahnya.
  */
 export function DemoForm({ page }: { page: BookDemoPage }) {
   const { form, booking } = page;
+  const locale = useLocale();
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "error">("idle");
   const [done, setDone] = useState<{ title: string; body: string } | null>(null);
+  /** Tanggal dan jam yang sudah terpesan di Cal.com */
+  const [booked, setBooked] = useState<string | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
 
@@ -131,7 +150,7 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
 
   const { team } = form;
   const draft: Draft | null =
-    done || values === EMPTY
+    done || booked || values === EMPTY
       ? null
       : {
           step,
@@ -148,6 +167,24 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
     setValues({ ...saved.values, ...Object.fromEntries(chosen) });
     setStep(saved.step);
   });
+
+  const timeZone = booking.intro?.timeZone;
+  useEffect(() => {
+    if (step !== 2) return;
+    const action = "bookingSuccessfulV2";
+    const callback = ({ detail }: EmbedEvent<typeof action>) => {
+      const { status, startTime, endTime } = detail.data;
+      // PENDING = masih menunggu konfirmasi kami: belum terpesan, jadi hanya layar Cal.com yang menjelaskannya
+      if (status !== "ACCEPTED" || !startTime || !endTime) return;
+      moved.current = true;
+      setBooked(bookedTime(startTime, endTime, locale, timeZone));
+    };
+    const api = getCalApi();
+    api.then((cal) => cal("on", { action, callback }));
+    return () => {
+      api.then((cal) => cal("off", { action, callback }));
+    };
+  }, [step, locale, timeZone]);
 
   const set = <K extends Field>(field: K, value: Values[K]) => {
     setValues((v) => ({ ...v, [field]: value }));
@@ -202,7 +239,12 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
         <FormSuccess title={done.title} body={done.body} className="min-h-[420px]" />
       ) : (
         <div className="flex flex-col gap-8 lg:gap-6">
-          <StepIndicator steps={form.steps} progress={form.progress} current={step} />
+          <StepIndicator
+            steps={form.steps}
+            progress={form.progress}
+            current={step}
+            done={booked ? booking.booked.step : undefined}
+          />
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={step}
@@ -214,8 +256,15 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
               {step === 2 ? (
                 <div data-booking className="flex flex-col gap-6">
                   <div className="flex flex-col gap-2">
-                    <StepTitle ref={onStepTitle}>{form.steps[2]}</StepTitle>
-                    {booking.intro && <p className="text-brand-charcoal">{booking.intro.text}</p>}
+                    {/* `key`: judul baru = fokus pindah ke sana, sama seperti saat pindah langkah */}
+                    <StepTitle key={booked} ref={onStepTitle}>
+                      {booked ? booking.booked.title : form.steps[2]}
+                    </StepTitle>
+                    {(booked || booking.intro) && (
+                      <p className="text-brand-charcoal">
+                        {booked ? booking.booked.text.replace("{time}", booked) : booking.intro?.text}
+                      </p>
+                    )}
                   </div>
                   {/* Tinggi dipesan sejak awal: Cal.com kosong sampai skripnya dimuat, dan posisi panel dihitung sebelum itu */}
                   <div className="min-h-[560px]">
@@ -231,13 +280,15 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
                       className="w-full"
                     />
                   </div>
-                  <button
-                    type="button"
-                    onClick={onSkip}
-                    className="self-center text-sm font-semibold text-brand-charcoal underline-offset-4 hover:text-brand-grey hover:underline"
-                  >
-                    {booking.skip}
-                  </button>
+                  {!booked && (
+                    <button
+                      type="button"
+                      onClick={onSkip}
+                      className="self-center text-sm font-semibold text-brand-charcoal underline-offset-4 hover:text-brand-grey hover:underline"
+                    >
+                      {booking.skip}
+                    </button>
+                  )}
                 </div>
               ) : (
                 <form method="post" onSubmit={onSubmit} noValidate className="flex flex-col gap-5 lg:gap-4">
@@ -369,13 +420,23 @@ function StepTitle({ children, ref }: { children: React.ReactNode; ref: React.Re
   );
 }
 
-/** `progress` ("Step 1 of 3") + tiga segmen: selesai = amber, sekarang = oranye, belum = line. */
-function StepIndicator({ steps, progress, current }: { steps: string[]; progress: string; current: number }) {
+/** `progress` ("Step 1 of 3") + tiga segmen: selesai = amber, sekarang = oranye, belum = line. `done` = nama langkah terakhir setelah selesai. */
+function StepIndicator({
+  steps,
+  progress,
+  current,
+  done,
+}: {
+  steps: string[];
+  progress: string;
+  current: number;
+  done?: string;
+}) {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-caption font-semibold text-brand-charcoal">
         {progress.replace("{n}", String(current + 1)).replace("{total}", String(steps.length))} ·{" "}
-        <span className="text-brand-grey">{steps[current]}</span>
+        <span className="text-brand-grey">{done ?? steps[current]}</span>
       </p>
       <ol className="grid gap-2" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
         {steps.map((label, i) => (
@@ -384,7 +445,7 @@ function StepIndicator({ steps, progress, current }: { steps: string[]; progress
             aria-current={i === current ? "step" : undefined}
             className={cn(
               "h-1.5 rounded-full transition-colors duration-300",
-              i < current ? "bg-brand-amber" : i === current ? "bg-brand-orange" : "bg-line",
+              i < current || done ? "bg-brand-amber" : i === current ? "bg-brand-orange" : "bg-line",
             )}
           >
             <span className="sr-only">{label}</span>

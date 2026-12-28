@@ -84,6 +84,11 @@ export const idBookDemoPage: BookDemoPage = {
   booking: {
     ...bookDemoPage.booking,
     skip: "Lewati dulu, hubungi saya lewat email",
+    booked: {
+      step: "Selesai",
+      title: "Jadwal demo Anda sudah tercatat",
+      text: "{time}. Undangannya sudah dikirim ke email Anda.",
+    },
     intro: {
       text: "Demo 30 menit lewat Google Meet. Pilih tanggal, lalu jamnya. Semua jam dalam WIB.",
       timeZone: "Asia/Jakarta",
