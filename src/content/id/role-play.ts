@@ -162,7 +162,7 @@ export const idRolePlayPage = {
       },
       {
         title: "Rekamannya pribadi",
-        body: "Awalnya hanya sales itu sendiri yang bisa memutar rekamannya. Perusahaan dapat mengizinkan atasan mendengarkan, dan sales diberi tahu sebelum panggilan dimulai.",
+        body: "Hanya sales itu sendiri yang bisa memutar rekamannya, kecuali perusahaan mengizinkan atasan mendengarkan. Sales diberi tahu sebelum panggilan dimulai.",
       },
       {
         title: "Skenario bisa dipakai bersama",

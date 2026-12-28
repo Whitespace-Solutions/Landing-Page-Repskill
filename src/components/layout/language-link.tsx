@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useLocale } from "@/components/locale";
+import { useLocale, useOtherLanguageHref } from "@/components/locale";
 import { otherLanguageHref } from "@/content/id/routes";
 import { closeLanguageOffer } from "@/lib/language-offer";
 
@@ -26,7 +26,8 @@ export function LanguageLink({
 }) {
   const { lang, name, short: code } = other[useLocale()];
   const pathname = usePathname();
-  const href = otherLanguageHref(pathname);
+  const fixed = useOtherLanguageHref();
+  const href = fixed ?? otherLanguageHref(pathname);
   return (
     <Link
       href={href}

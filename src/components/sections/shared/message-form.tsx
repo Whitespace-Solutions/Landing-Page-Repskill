@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/form-field";
 import type { MessageFormData } from "@/content/types";
 import { submitForm } from "@/lib/submit-form";
+import { useReloadDraft } from "@/lib/use-reload-draft";
 
 type Field = "name" | "email" | "company" | "message";
 type Values = Record<Field, string>;
@@ -38,6 +39,8 @@ export function MessageForm({ copy }: { copy: MessageFormData }) {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+
+  useReloadDraft(`${copy.type}-draft`, state === "done" || values === EMPTY ? null : values, setValues);
 
   const set = (field: Field, value: string) => {
     setValues((v) => ({ ...v, [field]: value }));

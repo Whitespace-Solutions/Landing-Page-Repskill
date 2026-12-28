@@ -178,7 +178,7 @@ export const idEnterprisePage: EnterprisePage = {
         email: "Email Kantor",
         company: "Perusahaan",
         message: "Apa yang Anda butuhkan?",
-        messagePlaceholder: "Misalnya: 200 sales di 12 cabang, dan sambungan ke CRM kami",
+        messagePlaceholder: "Misalnya: 200 sales di 12 cabang, dan integrasi dengan CRM kami",
       },
       errors: {
         name: "Isi nama Anda.",

@@ -39,7 +39,11 @@ export function GuideShell({ content, children }: { content: GuideContent; child
   const mobileNavOpen = navOpenOn === pathname;
   const setMobileNavOpen = (open: boolean) => setNavOpenOn(open ? pathname : null);
 
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean).join(" ");
+  const words = query
+    .toLowerCase()
+    .split(/[\s?!.,"“”]+/)
+    .filter(Boolean)
+    .join(" ");
   // Teks yang dicari per artikel, disiapkan sekali
   const searchIndex = useMemo(
     () =>

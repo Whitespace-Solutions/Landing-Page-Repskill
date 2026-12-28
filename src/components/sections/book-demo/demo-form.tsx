@@ -9,6 +9,7 @@ import { FormError, FormSuccess, SelectField, showErrors, TextField } from "@/co
 import { bookDemoPage, type BookDemoPage } from "@/content/book-demo";
 import { cn } from "@/lib/cn";
 import { submitForm } from "@/lib/submit-form";
+import { useReloadDraft } from "@/lib/use-reload-draft";
 
 // Tanpa link Cal.com langkah 3 kosong: lebih baik build gagal daripada situs publik menampilkan langkah yang rusak.
 if (!bookDemoPage.booking.calLink)
@@ -77,42 +78,7 @@ const CHOICES = {
 } as const;
 const choiceFields = Object.keys(CHOICES) as (keyof typeof CHOICES)[];
 
-/** Isian disimpan di tab ini saja, supaya tidak hilang saat bahasa diganti (halaman dimuat ulang) atau halaman disegarkan. */
-const DRAFT_KEY = "book-demo-draft";
 type Draft = { step: number; values: Values; choices: Record<string, number> };
-
-function saveDraft(step: number, values: Values, team: BookDemoPage["form"]["team"]) {
-  const choices = Object.fromEntries(
-    choiceFields.map((field) => [field, team[CHOICES[field]].options.indexOf(values[field])]),
-  );
-  try {
-    sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ step, values, choices } satisfies Draft));
-  } catch {
-    // Penyimpanan browser diblokir: formulir tetap jalan, hanya isiannya tidak ikut saat bahasa diganti
-  }
-}
-
-function readDraft(team: BookDemoPage["form"]["team"]): Pick<Draft, "step" | "values"> | null {
-  try {
-    const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null") as Draft | null;
-    if (!draft) return null;
-    const chosen = choiceFields.map((field) => [
-      field,
-      team[CHOICES[field]].options[draft.choices[field]] ?? "",
-    ]);
-    return { step: draft.step, values: { ...EMPTY, ...draft.values, ...Object.fromEntries(chosen) } };
-  } catch {
-    return null;
-  }
-}
-
-function clearDraft() {
-  try {
-    sessionStorage.removeItem(DRAFT_KEY);
-  } catch {
-    // Penyimpanan browser diblokir: tidak ada draf yang perlu dihapus
-  }
-}
 
 /** Data lead sebagai teks datar untuk email. */
 function leadPayload(v: Values) {
@@ -163,19 +129,25 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
     if (done) showPanel();
   }, [done, showPanel]);
 
-  useEffect(() => {
-    const draft = readDraft(form.team);
-    if (!draft) return;
-    // Hanya bisa dibaca setelah halaman terpasang: HTML dari build tidak tahu isi penyimpanan browser
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setValues(draft.values);
-    setStep(draft.step);
-  }, [form.team]);
-
-  useEffect(() => {
-    if (done) clearDraft();
-    else if (values !== EMPTY) saveDraft(step, values, form.team);
-  }, [done, step, values, form.team]);
+  const { team } = form;
+  const draft: Draft | null =
+    done || values === EMPTY
+      ? null
+      : {
+          step,
+          values,
+          choices: Object.fromEntries(
+            choiceFields.map((field) => [field, team[CHOICES[field]].options.indexOf(values[field])]),
+          ),
+        };
+  useReloadDraft("book-demo-draft", draft, (saved) => {
+    const chosen = choiceFields.map((field) => [
+      field,
+      team[CHOICES[field]].options[saved.choices[field]] ?? "",
+    ]);
+    setValues({ ...saved.values, ...Object.fromEntries(chosen) });
+    setStep(saved.step);
+  });
 
   useEffect(() => {
     if (step !== 2 || !booking.intro) return;

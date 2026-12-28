@@ -349,7 +349,7 @@ const guides: Guide[] = [
                   "Buka **Studio Refleksi** dan unggah rekaman panggilannya.",
                   "Sebutkan jenis percakapannya dan jawab dua pertanyaan singkat, supaya hasilnya dibaca dalam konteks yang benar.",
                   "Pastikan nama pembicaranya benar saat diminta.",
-                  "Tunggu analisisnya. Ketepatan lebih penting daripada kecepatan, jadi prosesnya agak lebih lama.",
+                  "Tunggu analisisnya. Ketepatan lebih penting daripada kecepatan, jadi prosesnya perlu waktu sedikit lebih lama.",
                 ],
               },
               {
