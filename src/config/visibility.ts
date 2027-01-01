@@ -7,8 +7,9 @@
  *
  * `showClients`: section "Our Clients" (marquee logo) di Home.
  *
- * `showLegalLinks`: Terms of Service dan Privacy Policy di footer. Halamannya membalas 200 tapi berisi "Page not found" sampai
- * teksnya diterbitkan di aplikasi, jadi buka dan baca dulu sebelum mengubah ini ke `true`.
+ * `showLegalLinks`: Terms of Service dan Privacy Policy di footer, dan Privacy Policy di dekat tombol kirim formulir.
+ * Halamannya membalas 200 tapi berisi "Page not found" sampai teksnya diterbitkan di aplikasi, jadi buka dan baca dulu
+ * sebelum mengubah ini ke `true`.
  */
 export const showSuccessStories = false;
 export const showClients = false;

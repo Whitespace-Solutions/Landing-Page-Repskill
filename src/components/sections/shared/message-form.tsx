@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { primaryButton } from "@/components/ui/button";
 import {
   FormError,
+  FormNote,
   FormSuccess,
   showErrors,
   TextAreaField,
@@ -136,7 +137,7 @@ export function MessageForm({ copy }: { copy: MessageFormData }) {
             >
               {state === "sending" ? sending : copy.submit}
             </button>
-            {copy.consent && <p className="text-caption text-brand-charcoal">{copy.consent}</p>}
+            <FormNote>{copy.consent}</FormNote>
           </motion.form>
         )}
       </AnimatePresence>
