@@ -3,6 +3,9 @@
 import { motion } from "motion/react";
 import { flushSync } from "react-dom";
 import { useLocale } from "@/components/locale";
+import { showLegalLinks } from "@/config/visibility";
+import { idFooterNav } from "@/content/id/navigation";
+import { siteFooterNav } from "@/content/navigation";
 import { cn } from "@/lib/cn";
 
 const control =
@@ -175,6 +178,31 @@ export function FormError({ children }: { children: React.ReactNode }) {
       className="rounded-xl bg-brand-orange/10 px-4 py-3 text-sm font-medium text-brand-orange-deep"
     >
       {children}
+    </p>
+  );
+}
+
+/**
+ * Baris di dekat tombol kirim: kalimat persetujuan dihubungi, lalu tautan Kebijakan Privasi. Tautannya ikut saklar yang sama
+ * dengan footer (`showLegalLinks`), dan membuka tab baru supaya isian formulir tidak hilang.
+ */
+export function FormNote({ children }: { children?: string }) {
+  const nav = useLocale() === "id" ? idFooterNav : siteFooterNav;
+  const privacy = nav.legal.find((link) => link.href.endsWith("/privacy"));
+  if (!children && !showLegalLinks) return null;
+  return (
+    <p className="text-caption text-brand-charcoal">
+      {children}{" "}
+      {showLegalLinks && privacy && (
+        <a
+          href={privacy.href}
+          target="_blank"
+          rel="noopener"
+          className="font-semibold whitespace-nowrap underline underline-offset-4 hover:text-brand-grey"
+        >
+          {privacy.label}
+        </a>
+      )}
     </p>
   );
 }

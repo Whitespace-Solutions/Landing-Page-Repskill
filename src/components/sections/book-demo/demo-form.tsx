@@ -6,7 +6,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { useLocale, type Locale } from "@/components/locale";
 import { EASE_OUT } from "@/components/motion/reveal";
 import { ArrowRight, primaryButton } from "@/components/ui/button";
-import { FormError, FormSuccess, SelectField, showErrors, TextField } from "@/components/ui/form-field";
+import {
+  FormError,
+  FormNote,
+  FormSuccess,
+  SelectField,
+  showErrors,
+  TextField,
+} from "@/components/ui/form-field";
 import { bookDemoPage, type BookDemoPage } from "@/content/book-demo";
 import { cn } from "@/lib/cn";
 import { submitForm } from "@/lib/submit-form";
@@ -427,7 +434,7 @@ export function DemoForm({ page }: { page: BookDemoPage }) {
                           {state !== "sending" && <ArrowRight />}
                         </button>
                       </div>
-                      <p className="text-caption text-brand-charcoal">{form.consent}</p>
+                      <FormNote>{form.consent}</FormNote>
                     </>
                   )}
                 </form>
